@@ -11,6 +11,7 @@ use App\Http\Controllers\Api\Admin\AdminUserController;
 use App\Http\Controllers\Api\Admin\AdminWithdrawalController;
 
 use App\Http\Controllers\Api\AuthController;
+use App\Http\Controllers\Api\ChatController;
 
 use App\Http\Controllers\Api\Bca\BcaVaController;
 
@@ -20,8 +21,6 @@ use App\Http\Controllers\Api\Customer\OrderController;
 use App\Http\Controllers\Api\Customer\PaymentController;
 use App\Http\Controllers\Api\Customer\ReviewController;
 use App\Http\Controllers\Api\Customer\SurveyRequestController;
-
-use App\Http\Controllers\Api\Chat\ChatController;
 use App\Http\Controllers\Api\Chat\MessageController;
 use App\Http\Controllers\Api\Chat\NotificationController;
 
@@ -39,7 +38,7 @@ use App\Http\Controllers\Api\Tukang\JobSurveyController;
 use App\Http\Controllers\Api\Tukang\PartnerDashboardController;
 use App\Http\Controllers\Api\Tukang\TukangLocationController;
 use App\Http\Controllers\Api\Tukang\TukangProfileController;
-use App\Http\Controllers\Api\Tukang\WithdrawalController;
+use App\Http\Controllers\Api\Tukang\WithdrawalController as TukangWithdrawalController;
 
 use App\Http\Controllers\VirtualAccountController;
 
@@ -632,9 +631,9 @@ Route::middleware('auth:sanctum')->group(function () {
         Route::get('/earnings/summary', [EarningController::class, 'summary']);
 
         // Withdrawals
-        Route::get('/withdrawals',              [WithdrawalController::class, 'index']);
-        Route::post('/withdrawals',             [WithdrawalController::class, 'store']);
-        Route::get('/withdrawals/{withdrawal}', [WithdrawalController::class, 'show']);
+        Route::get('/withdrawals',              [TukangWithdrawalController::class, 'index']);
+        Route::post('/withdrawals',             [TukangWithdrawalController::class, 'store']);
+        Route::get('/withdrawals/{withdrawal}', [TukangWithdrawalController::class, 'show']);
     });
 
     // ── /tukang/* — Route lama (backward compat, jangan dihapus) ─
@@ -672,9 +671,9 @@ Route::middleware('auth:sanctum')->group(function () {
         Route::get('/earnings',         [EarningController::class, 'index']);
         Route::get('/earnings/summary', [EarningController::class, 'summary']);
 
-        Route::get('/withdrawals',              [WithdrawalController::class, 'index']);
-        Route::post('/withdrawals',             [WithdrawalController::class, 'store']);
-        Route::get('/withdrawals/{withdrawal}', [WithdrawalController::class, 'show']);
+        Route::get('/withdrawals',              [TukangWithdrawalController::class, 'index']);
+        Route::post('/withdrawals',             [TukangWithdrawalController::class, 'store']);
+        Route::get('/withdrawals/{withdrawal}', [TukangWithdrawalController::class, 'show']);
     });
 
 

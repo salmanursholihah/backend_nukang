@@ -6,15 +6,18 @@ use App\Http\Controllers\Controller;
 use App\Models\Order;
 use App\Models\User;
 use Illuminate\Http\Request;
+use Illuminate\View\View;
 
 class ReportController extends Controller
 {
-    public function index()
+    // GET /admin/reports
+    public function index(): View
     {
         return view('admin.reports.index');
     }
 
-    public function orders(Request $request)
+    // GET /admin/reports/orders
+    public function orders(Request $request): View
     {
         $dateFrom = $request->get('date_from', now()->startOfMonth()->format('Y-m-d'));
         $dateTo   = $request->get('date_to', now()->format('Y-m-d'));
@@ -37,7 +40,8 @@ class ReportController extends Controller
         return view('admin.reports.orders', compact('orders', 'summary', 'dateFrom', 'dateTo'));
     }
 
-    public function revenue(Request $request)
+    // GET /admin/reports/revenue
+    public function revenue(Request $request): View
     {
         $year = $request->get('year', now()->year);
 
@@ -55,7 +59,8 @@ class ReportController extends Controller
         return view('admin.reports.revenue', compact('monthlyRevenue', 'totalRevenue', 'year'));
     }
 
-    public function tukangs(Request $request)
+    // GET /admin/reports/tukangs
+    public function tukangs(Request $request): View
     {
         $tukangs = User::where('role', 'tukang')
             ->with('tukangProfile:user_id,rating,total_jobs,total_reviews,is_verified,city')

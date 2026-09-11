@@ -1,267 +1,164 @@
-@extends('layouts.app')
+@extends('layouts.admin')
 
-@section('title', 'Detail User')
+@section('title', 'Detail Pengguna')
+@section('page-title', $user->name)
+@section('page-subtitle', ucfirst($user->role) . ' &middot; bergabung ' . $user->created_at->format('d M Y'))
 
-@section('main')
-    <div class="main-content">
-        <section class="section">
+@section('content')
 
-            <div class="section-header">
-                <h1>Detail User</h1>
-                <div class="section-header-breadcrumb">
-                    <div class="breadcrumb-item"><a href="{{ route('admin.dashboard') }}">Dashboard</a></div>
-                    <div class="breadcrumb-item"><a href="{{ route('admin.users.index') }}">Users</a></div>
-                    <div class="breadcrumb-item active">Detail</div>
+<a href="{{ route('admin.users.index') }}" style="color:var(--gray-mid); font-size:0.88rem; display:inline-block; margin-bottom:12px;">&larr; Kembali ke daftar pengguna</a>
+
+<div class="form-grid" style="align-items:start; grid-template-columns: 1fr 2fr;">
+    <div>
+        <div class="card">
+            <div class="card-body" style="text-align:center;">
+                @if($user->avatar ?? false)
+                    <img src="{{ asset($user->avatar) }}" alt="" style="width:90px;height:90px;border-radius:50%;object-fit:cover;margin:0 auto 12px;">
+                @else
+                    <div class="avatar-fallback" style="width:90px;height:90px;font-size:1.8rem;margin:0 auto 12px;">{{ strtoupper(substr($user->name,0,1)) }}</div>
+                @endif
+                <h3 style="font-size:1.1rem;">{{ $user->name }}</h3>
+                <p style="color:var(--gray-mid); font-size:0.88rem;">{{ $user->email }}</p>
+                <div style="display:flex; gap:6px; justify-content:center; margin-top:10px; flex-wrap:wrap;">
+                    <span class="badge badge-neutral">{{ ucfirst($user->role) }}</span>
+                    @if($user->is_active)
+                        <span class="badge badge-success">Aktif</span>
+                    @else
+                        <span class="badge badge-danger">Nonaktif</span>
+                    @endif
                 </div>
             </div>
+            <div class="card-body" style="border-top:1px solid #F0F0F0; display:flex; flex-direction:column; gap:10px;">
+                <a href="{{ route('admin.users.edit', $user->id) }}" class="btn btn-outline btn-block btn-sm">Edit Data</a>
 
-            @if (session('success'))
-                <div class="alert alert-success alert-dismissible fade show">
-                    <i class="fas fa-check-circle mr-2"></i> {{ session('success') }}
-                    <button type="button" class="close" data-dismiss="alert"><span>&times;</span></button>
-                </div>
-            @endif
-            @if (session('error'))
-                <div class="alert alert-danger alert-dismissible fade show">
-                    <i class="fas fa-exclamation-circle mr-2"></i> {{ session('error') }}
-                    <button type="button" class="close" data-dismiss="alert"><span>&times;</span></button>
-                </div>
-            @endif
+                <form action="{{ route('admin.users.toggle', $user->id) }}" method="POST">
+                    @csrf @method('PUT')
+                    <button type="submit" class="btn {{ $user->is_active ? 'btn-danger' : 'btn-success' }} btn-block btn-sm">
+                        {{ $user->is_active ? 'Nonaktifkan Akun' : 'Aktifkan Akun' }}
+                    </button>
+                </form>
 
-            <div class="section-body">
-                <div class="row">
+                @if($user->role === 'tukang')
+                <form action="{{ route('admin.users.verify', $user->id) }}" method="POST">
+                    @csrf @method('PUT')
+                    <button type="submit" class="btn {{ ($user->tukangProfile->is_verified ?? false) ? 'btn-ghost' : 'btn-primary' }} btn-block btn-sm">
+                        {{ ($user->tukangProfile->is_verified ?? false) ? 'Batalkan Verifikasi' : 'Verifikasi Mitra' }}
+                    </button>
+                </form>
+                @endif
 
-                    {{-- Info User --}}
-                    <div class="col-md-4">
-                        <div class="card">
-                            <div class="card-body text-center">
-                                @if ($user->avatar)
-                                    <img src="{{ asset($user->avatar) }}" class="rounded-circle mb-3" width="100"
-                                        height="100" style="object-fit:cover;">
-                                @else
-                                    <div class="rounded-circle bg-primary text-white d-flex align-items-center justify-content-center mx-auto mb-3"
-                                        style="width:100px;height:100px;font-size:36px;">
-                                        {{ strtoupper(substr($user->name, 0, 1)) }}
-                                    </div>
-                                @endif
-
-                                <h5 class="mb-1">{{ $user->name }}</h5>
-                                <div class="mb-2">
-                                    @php $roleBadge = ['admin' => 'danger', 'tukang' => 'warning', 'customer' => 'primary']; @endphp
-                                    <span class="badge badge-{{ $roleBadge[$user->role] ?? 'secondary' }}">
-                                        {{ ucfirst($user->role) }}
-                                    </span>
-                                    <span class="badge badge-{{ $user->is_active ? 'success' : 'danger' }} ml-1">
-                                        {{ $user->is_active ? 'Aktif' : 'Nonaktif' }}
-                                    </span>
-                                </div>
-                                <p class="text-muted mb-1"><i class="fas fa-envelope mr-1"></i> {{ $user->email }}</p>
-                                <p class="text-muted mb-3"><i class="fas fa-phone mr-1"></i> {{ $user->phone ?? '-' }}</p>
-                                <p class="text-muted small">Bergabung: {{ $user->created_at->format('d M Y') }}</p>
-
-                                <div class="mt-3">
-                                    <a href="{{ route('admin.users.edit', $user) }}" class="btn btn-warning btn-sm">
-                                        <i class="fas fa-edit"></i> Edit
-                                    </a>
-
-                                    {{-- Toggle Aktif --}}
-                                    <form method="POST" action="{{ route('admin.users.toggle', $user) }}"
-                                        class="d-inline">
-                                        @csrf @method('PUT')
-                                        <button type="submit"
-                                            class="btn btn-sm btn-{{ $user->is_active ? 'secondary' : 'success' }}"
-                                            onclick="return confirm('{{ $user->is_active ? 'Nonaktifkan' : 'Aktifkan' }} user ini?')">
-                                            <i class="fas fa-{{ $user->is_active ? 'ban' : 'check' }}"></i>
-                                            {{ $user->is_active ? 'Nonaktifkan' : 'Aktifkan' }}
-                                        </button>
-                                    </form>
-
-                                    {{-- Verifikasi tukang --}}
-                                    @if ($user->isTukang())
-                                        <form method="POST" action="{{ route('admin.users.verify', $user) }}"
-                                            class="d-inline mt-1">
-                                            @csrf @method('PUT')
-                                            <button type="submit"
-                                                class="btn btn-sm btn-{{ $user->tukangProfile?->is_verified ? 'danger' : 'success' }}"
-                                                onclick="return confirm('{{ $user->tukangProfile?->is_verified ? 'Batalkan verifikasi' : 'Verifikasi' }} tukang ini?')">
-                                                <i
-                                                    class="fas fa-{{ $user->tukangProfile?->is_verified ? 'times' : 'check-double' }}"></i>
-                                                {{ $user->tukangProfile?->is_verified ? 'Batalkan Verifikasi' : 'Verifikasi' }}
-                                            </button>
-                                        </form>
-                                    @endif
-                                </div>
-                            </div>
-                        </div>
-
-                        {{-- Statistik --}}
-                        @if ($orderStats)
-                            <div class="card">
-                                <div class="card-header">
-                                    <h4>Statistik</h4>
-                                </div>
-                                <div class="card-body p-0">
-                                    <ul class="list-group list-group-flush">
-                                        <li class="list-group-item d-flex justify-content-between">
-                                            <span>Total Order</span>
-                                            <strong>{{ $orderStats['total'] }}</strong>
-                                        </li>
-                                        <li class="list-group-item d-flex justify-content-between">
-                                            <span>Selesai</span>
-                                            <strong class="text-success">{{ $orderStats['completed'] }}</strong>
-                                        </li>
-                                        <li class="list-group-item d-flex justify-content-between">
-                                            <span>Dibatalkan</span>
-                                            <strong class="text-danger">{{ $orderStats['cancelled'] }}</strong>
-                                        </li>
-                                        @if ($user->isCustomer())
-                                            <li class="list-group-item d-flex justify-content-between">
-                                                <span>Total Belanja</span>
-                                                <strong>Rp {{ number_format($orderStats['spent'], 0, ',', '.') }}</strong>
-                                            </li>
-                                        @else
-                                            <li class="list-group-item d-flex justify-content-between">
-                                                <span>Total Penghasilan</span>
-                                                <strong class="text-success">Rp
-                                                    {{ number_format($orderStats['earned'], 0, ',', '.') }}</strong>
-                                            </li>
-                                        @endif
-                                    </ul>
-                                </div>
-                            </div>
-                        @endif
-                    </div>
-
-                    {{-- Info Tukang (jika role tukang) --}}
-                    <div class="col-md-8">
-                        @if ($user->isTukang() && $user->tukangProfile)
-                            @php $profile = $user->tukangProfile; @endphp
-                            <div class="card">
-                                <div class="card-header">
-                                    <h4>Profil Tukang</h4>
-                                </div>
-                                <div class="card-body">
-                                    <div class="row">
-                                        <div class="col-md-6">
-                                            <table class="table table-sm table-borderless">
-                                                <tr>
-                                                    <th width="140">Kota</th>
-                                                    <td>{{ $profile->city ?? '-' }}</td>
-                                                </tr>
-                                                <tr>
-                                                    <th>Provinsi</th>
-                                                    <td>{{ $profile->province ?? '-' }}</td>
-                                                </tr>
-                                                <tr>
-                                                    <th>Alamat</th>
-                                                    <td>{{ $profile->address ?? '-' }}</td>
-                                                </tr>
-                                                <tr>
-                                                    <th>Radius Kerja</th>
-                                                    <td>{{ $profile->radius_km }} km</td>
-                                                </tr>
-                                            </table>
-                                        </div>
-                                        <div class="col-md-6">
-                                            <table class="table table-sm table-borderless">
-                                                <tr>
-                                                    <th width="140">Rating</th>
-                                                    <td><i class="fas fa-star text-warning"></i> {{ $profile->rating }}
-                                                    </td>
-                                                </tr>
-                                                <tr>
-                                                    <th>Total Job</th>
-                                                    <td>{{ $profile->total_jobs }}</td>
-                                                </tr>
-                                                <tr>
-                                                    <th>Total Review</th>
-                                                    <td>{{ $profile->total_reviews }}</td>
-                                                </tr>
-                                                <tr>
-                                                    <th>Status</th>
-                                                    <td>
-                                                        <span
-                                                            class="badge badge-{{ $profile->is_verified ? 'success' : 'warning' }}">
-                                                            {{ $profile->is_verified ? 'Terverifikasi' : 'Belum Verifikasi' }}
-                                                        </span>
-                                                    </td>
-                                                </tr>
-                                            </table>
-                                        </div>
-                                    </div>
-
-                                    @if ($profile->bio)
-                                        <div class="mt-2">
-                                            <strong>Bio:</strong>
-                                            <p class="text-muted mt-1">{{ $profile->bio }}</p>
-                                        </div>
-                                    @endif
-
-                                    {{-- Foto KTP --}}
-                                    @if ($profile->id_card_photo)
-                                        <div class="mt-3">
-                                            <strong>Foto KTP:</strong><br>
-                                            <img src="{{ asset($profile->id_card_photo) }}" class="img-fluid mt-2 rounded"
-                                                style="max-width:300px;">
-                                        </div>
-                                    @endif
-                                </div>
-                            </div>
-
-                            {{-- Services --}}
-                            @if ($user->tukangServices->count() > 0)
-                                <div class="card">
-                                    <div class="card-header">
-                                        <h4>Keahlian / Services</h4>
-                                    </div>
-                                    <div class="card-body p-0">
-                                        <div class="table-responsive">
-                                            <table class="table table-sm mb-0">
-                                                <thead>
-                                                    <tr>
-                                                        <th>Service</th>
-                                                        <th>Kategori</th>
-                                                        <th>Harga Dasar</th>
-                                                        <th>Harga Custom</th>
-                                                    </tr>
-                                                </thead>
-                                                <tbody>
-                                                    @foreach ($user->tukangServices as $service)
-                                                        <tr>
-                                                            <td>{{ $service->name }}</td>
-                                                            <td>{{ $service->category?->name ?? '-' }}</td>
-                                                            <td>Rp {{ number_format($service->base_price, 0, ',', '.') }}
-                                                            </td>
-                                                            <td>
-                                                                {{ $service->pivot->custom_price ? 'Rp ' . number_format($service->pivot->custom_price, 0, ',', '.') : '-' }}
-                                                            </td>
-                                                        </tr>
-                                                    @endforeach
-                                                </tbody>
-                                            </table>
-                                        </div>
-                                    </div>
-                                </div>
-                            @endif
-                        @else
-                            <div class="card">
-                                <div class="card-body text-center text-muted py-5">
-                                    <i class="fas fa-user fa-3x mb-3 d-block"></i>
-                                    <p>Tidak ada data profil tambahan untuk user ini.</p>
-                                </div>
-                            </div>
-                        @endif
-
-                        <div class="mt-3">
-                            <a href="{{ route('admin.users.index') }}" class="btn btn-secondary">
-                                <i class="fas fa-arrow-left"></i> Kembali
-                            </a>
-                        </div>
-                    </div>
-
-                </div>
+                <form action="{{ route('admin.users.destroy', $user->id) }}" method="POST" onsubmit="return confirm('Hapus akun ini secara permanen?');">
+                    @csrf @method('DELETE')
+                    <button type="submit" class="btn btn-danger btn-block btn-sm">Hapus Akun</button>
+                </form>
             </div>
-
-        </section>
+        </div>
     </div>
+
+    <div>
+        <div class="card">
+            <div class="card-header"><h3>Informasi Kontak</h3></div>
+            <div class="card-body">
+                <div class="form-grid">
+                    <div>
+                        <div class="form-hint">Email</div>
+                        <div class="cell-strong">{{ $user->email }}</div>
+                    </div>
+                    <div>
+                        <div class="form-hint">Nomor HP</div>
+                        <div class="cell-strong">{{ $user->phone ?? '-' }}</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        @if($orderStats)
+        <div class="card">
+            <div class="card-header"><h3>Statistik {{ $user->role === 'tukang' ? 'Pekerjaan' : 'Pesanan' }}</h3></div>
+            <div class="card-body">
+                <div class="stat-grid" style="grid-template-columns: repeat(auto-fit, minmax(120px,1fr));">
+                    <div class="stat-card">
+                        <div class="stat-value">{{ $orderStats['total'] }}</div>
+                        <div class="stat-label">Total</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value">{{ $orderStats['completed'] }}</div>
+                        <div class="stat-label">Selesai</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value">{{ $orderStats['cancelled'] }}</div>
+                        <div class="stat-label">Dibatalkan</div>
+                    </div>
+                    @if($user->role === 'tukang')
+                    <div class="stat-card">
+                        <div class="stat-value">Rp {{ number_format($orderStats['earned'] ?? 0,0,',','.') }}</div>
+                        <div class="stat-label">Total Pendapatan</div>
+                    </div>
+                    @else
+                    <div class="stat-card">
+                        <div class="stat-value">Rp {{ number_format($orderStats['spent'] ?? 0,0,',','.') }}</div>
+                        <div class="stat-label">Total Belanja</div>
+                    </div>
+                    @endif
+                </div>
+            </div>
+        </div>
+        @endif
+
+        @if($user->role === 'tukang')
+        @php $profile = $user->tukangProfile; @endphp
+        <div class="card">
+            <div class="card-header"><h3>Profil Mitra</h3></div>
+            <div class="card-body">
+                <div class="form-grid">
+                    <div>
+                        <div class="form-hint">Kota</div>
+                        <div class="cell-strong">{{ $profile->city ?? '-' }}</div>
+                    </div>
+                    <div>
+                        <div class="form-hint">Radius Layanan</div>
+                        <div class="cell-strong">{{ $profile->radius_km ?? '-' }} km</div>
+                    </div>
+                    <div>
+                        <div class="form-hint">Rating</div>
+                        <div class="cell-strong">{{ $profile->rating ?? '-' }} / 5</div>
+                    </div>
+                    <div>
+                        <div class="form-hint">Total Pekerjaan</div>
+                        <div class="cell-strong">{{ $profile->total_jobs ?? 0 }}</div>
+                    </div>
+                </div>
+                @if($profile->bio ?? false)
+                <div class="form-group" style="margin-top:14px; margin-bottom:0;">
+                    <div class="form-hint">Bio</div>
+                    <p style="color:#4B5563;">{{ $profile->bio }}</p>
+                </div>
+                @endif
+                @if($profile->id_card_photo ?? false)
+                <div class="form-group" style="margin-top:14px; margin-bottom:0;">
+                    <div class="form-hint">Foto KTP</div>
+                    <img src="{{ asset($profile->id_card_photo) }}" alt="KTP" style="max-width:280px; border-radius:var(--radius-sm); margin-top:8px;">
+                </div>
+                @endif
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header"><h3>Layanan yang Dikuasai</h3></div>
+            <div class="card-body">
+                @if($user->tukangServices->isEmpty())
+                    <p style="color:var(--gray-mid); font-size:0.88rem;">Belum menambahkan layanan.</p>
+                @else
+                    <div class="filter-bar">
+                        @foreach($user->tukangServices as $ts)
+                            <span class="filter-pill active">{{ $ts->category->name ?? $ts->name ?? 'Layanan' }}</span>
+                        @endforeach
+                    </div>
+                @endif
+            </div>
+        </div>
+        @endif
+    </div>
+</div>
+
 @endsection

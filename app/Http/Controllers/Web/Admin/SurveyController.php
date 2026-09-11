@@ -5,13 +5,15 @@ namespace App\Http\Controllers\Web\Admin;
 use App\Http\Controllers\Controller;
 use App\Models\SurveyRequest;
 use Illuminate\Http\Request;
+use Illuminate\View\View;
 
 class SurveyController extends Controller
 {
-    public function index(Request $request)
+    // GET /admin/surveys
+    public function index(Request $request): View
     {
         $query = SurveyRequest::with([
-            'customer:id,name',
+            'customer:id,name,phone',
             'tukang:id,name',
             'service:id,name',
         ]);
@@ -21,19 +23,19 @@ class SurveyController extends Controller
         }
 
         if ($request->filled('search')) {
-            $query->whereHas(
-                'customer',
-                fn($q) =>
-                $q->where('name', 'like', '%' . $request->search . '%')
-            );
+            $query->whereHas('customer', fn($q) => $q->where('name', 'like', '%' . $request->search . '%'));
         }
 
-        $surveys = $query->latest()->paginate(15)->appends(request()->query());
+        $surveys = $query->latest()->paginate($request->get('per_page', 15))->withQueryString();
 
-        return view('admin.surveys.index', compact('surveys'));
+        return view('admin.surveys.index', [
+            'surveys' => $surveys,
+            'filters' => $request->only(['status', 'search']),
+        ]);
     }
 
-    public function show(SurveyRequest $survey)
+    // GET /admin/surveys/{survey}
+    public function show(SurveyRequest $survey): View
     {
         $survey->load([
             'customer:id,name,phone,email',
@@ -43,6 +45,8 @@ class SurveyController extends Controller
             'order:id,order_number,status',
         ]);
 
-        return view('admin.surveys.show', compact('survey'));
+        return view('admin.surveys.show', [
+            'survey' => $survey,
+        ]);
     }
 }

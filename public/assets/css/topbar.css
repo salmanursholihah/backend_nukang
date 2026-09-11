@@ -1,0 +1,234 @@
+/* =========================================================
+   TOPBAR.CSS — Header global (layouts/app.blade.php)
+   Dipakai di SEMUA halaman, load langsung di <head> layout
+   (bukan lewat @push, karena bukan khusus 1 halaman)
+   Pakai variable yang sama dengan style.css
+   ========================================================= */
+
+.app-topbar {
+  position: sticky;
+  top: 0;
+  z-index: 900;
+  background-color: var(--white);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+  box-shadow: var(--shadow-sm);
+}
+.app-topbar-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  height: 72px;
+}
+
+.app-nav-links {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  flex: 1;
+  justify-content: center;
+}
+.app-nav-links a {
+  font-weight: 500;
+  font-size: 0.92rem;
+  color: var(--dark);
+  transition: color var(--transition);
+}
+.app-nav-links a:hover {
+  color: var(--primary);
+}
+
+.app-topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* Icon buttons (notifikasi, chat) */
+.icon-btn {
+  position: relative;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--gray-mid);
+  transition: var(--transition);
+}
+.icon-btn:hover {
+  background-color: var(--gray-light);
+  color: var(--primary);
+}
+.icon-btn svg {
+  width: 20px;
+  height: 20px;
+}
+.icon-badge {
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  min-width: 16px;
+  height: 16px;
+  padding: 0 4px;
+  background-color: var(--primary);
+  color: var(--white);
+  font-size: 0.62rem;
+  font-weight: 700;
+  border-radius: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+}
+
+/* User menu (dropdown) */
+.user-menu {
+  position: relative;
+}
+.user-menu-trigger {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 10px 6px 6px;
+  border-radius: 30px;
+  transition: var(--transition);
+}
+.user-menu-trigger:hover {
+  background-color: var(--gray-light);
+}
+.user-avatar {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background-color: var(--primary);
+  color: var(--white);
+  font-weight: 700;
+  font-size: 0.9rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+.user-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.user-name-txt {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--dark);
+  max-width: 120px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.chevron {
+  width: 16px;
+  height: 16px;
+  color: var(--gray-mid);
+  transition: transform var(--transition);
+  flex-shrink: 0;
+}
+.user-menu.open .chevron,
+.user-menu-trigger[aria-expanded="true"] .chevron {
+  transform: rotate(180deg);
+}
+
+.user-menu-dropdown {
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 0;
+  width: 240px;
+  background-color: var(--white);
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-lg);
+  padding: 8px;
+  display: none;
+  z-index: 950;
+}
+.user-menu.open .user-menu-dropdown,
+.user-menu:focus-within .user-menu-dropdown {
+  display: block;
+}
+
+.dropdown-head {
+  padding: 10px 12px 12px;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+  margin-bottom: 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.dropdown-head strong {
+  font-size: 0.9rem;
+  color: var(--dark);
+}
+.dropdown-head span {
+  font-size: 0.78rem;
+  color: var(--gray-mid);
+}
+
+.user-menu-dropdown a,
+.user-menu-dropdown button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: var(--dark);
+  text-align: left;
+  transition: var(--transition);
+}
+.user-menu-dropdown a svg,
+.user-menu-dropdown button svg {
+  width: 17px;
+  height: 17px;
+  flex-shrink: 0;
+  color: var(--gray-mid);
+}
+.user-menu-dropdown a:hover,
+.user-menu-dropdown button:hover {
+  background-color: var(--gray-light);
+}
+.user-menu-dropdown button.danger {
+  color: #DC2626;
+}
+.user-menu-dropdown button.danger svg {
+  color: #DC2626;
+}
+.user-menu-dropdown button.danger:hover {
+  background-color: #FEF2F2;
+}
+.user-menu-dropdown form {
+  margin: 0;
+}
+
+/* Hamburger (mobile) */
+.app-hamburger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  padding: 6px;
+}
+.app-hamburger .bar {
+  width: 22px;
+  height: 2.5px;
+  background-color: var(--dark);
+  border-radius: 3px;
+}
+
+@media (max-width: 768px) {
+  .app-nav-links {
+    display: none;
+  }
+  .app-hamburger {
+    display: flex;
+  }
+}

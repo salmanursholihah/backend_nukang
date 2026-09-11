@@ -156,7 +156,7 @@ class PaymentController extends Controller
             return response()->json(['status' => false, 'message' => 'Survey tidak ditemukan.'], 404);
         }
 
-        if (!in_array($survey->status, ['approved', 'waiting_payment', 'scheduled'])) {
+        if (!in_array($survey->status, ['approved', 'waiting_payment', 'schedule'])) {
             return response()->json(['status' => false, 'message' => 'Survey belum disetujui tukang atau sudah dibayar.'], 422);
         }
 
@@ -190,7 +190,7 @@ class PaymentController extends Controller
 
             if ($paymentMethod === 'cash') {
                 $payment->update(['status' => 'paid', 'paid_at' => now()]);
-                $survey->update(['status' => 'scheduled']);
+                $survey->update(['status' => 'schedule']);
             }
 
             DB::commit();
@@ -332,6 +332,7 @@ class PaymentController extends Controller
             $transactionStatus = $midtransStatus->transaction_status;
 
             // Update DB jika sudah settlement
+            $payment = null;
             if (in_array($transactionStatus, ['settlement', 'capture'])) {
                 $payment = Payment::where('midtrans_order_id', $orderId)->first();
                 if ($payment && $payment->status !== 'paid') {
@@ -340,22 +341,27 @@ class PaymentController extends Controller
                     // Update survey jika tipe survey
                     if ($payment->type === 'survey' && $payment->survey_id) {
                         SurveyRequest::find($payment->survey_id)
-                            ?->update(['status' => 'scheduled']);
+                            ?->update(['status' => 'schedule']);
                     }
                 }
             }
 
-            if ($payment->type === 'survey' && $payment->survey_id) {
-                $surveyReq = SurveyREquest::find($payment->survey_id);
-                if ($surveyReq && $surveyReq->status !== 'scheduled'){
-                    $surveyReq->update(['status' => 'scheduled']);
+            // FIX: $payment bisa null kalau status bukan settlement/capture
+            // (mis. masih pending) — cek dulu sebelum dipakai.
+            if ($payment && $payment->type === 'survey' && $payment->survey_id) {
+                $surveyReq = SurveyRequest::find($payment->survey_id);
+                // FIX: enum status di DB adalah 'schedule' (tanpa "d"), bukan 'scheduled'
+                if ($surveyReq && $surveyReq->status !== 'schedule') {
+                    $surveyReq->update(['status' => 'schedule']);
 
-                      \App\Models\UserNotification::create([
-                        'user_id' => $surveyReq->tukangid,
+                    \App\Models\UserNotification::create([
+                        // FIX: field relasi yang benar adalah tukang_id (bukan tukangid)
+                        'user_id' => $surveyReq->tukang_id,
                         'type' => 'survey_scheduled',
                         'title' => 'pembayaran survey telah di konfirmasi',
-                        'body' => 'customer telah membayat biaya survey,jadwal survey sudah di konfirmasi',
-                        'data' => json_encode(['survey_id' => $surveyReq>id]),
+                        'body' => 'customer telah membayar biaya survey, jadwal survey sudah di konfirmasi',
+                        // FIX: $surveyReq->id (kurang tanda panah "-" sebelumnya, bikin fatal error)
+                        'data' => json_encode(['survey_id' => $surveyReq->id]),
                         'is_read' => false,
                     ]);
                 }

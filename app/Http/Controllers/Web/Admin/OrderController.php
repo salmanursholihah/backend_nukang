@@ -5,12 +5,19 @@ namespace App\Http\Controllers\Web\Admin;
 use App\Http\Controllers\Controller;
 use App\Models\Order;
 use Illuminate\Http\Request;
+use Illuminate\View\View;
+use Illuminate\Http\RedirectResponse;
 
 class OrderController extends Controller
 {
-    public function index(Request $request)
+    // GET /admin/orders
+    public function index(Request $request): View
     {
-        $query = Order::with(['customer:id,name', 'tukang:id,name', 'payment:id,order_id,status']);
+        $query = Order::with([
+            'customer:id,name,phone',
+            'tukang:id,name',
+            'payment:id,order_id,status,method',
+        ]);
 
         if ($request->filled('status')) {
             $query->where('status', $request->status);
@@ -28,16 +35,20 @@ class OrderController extends Controller
             $query->whereDate('created_at', '<=', $request->date_to);
         }
 
-        $orders = $query->latest()->paginate(15)->appends(request()->query());
+        $orders = $query->latest()->paginate($request->get('per_page', 15))->withQueryString();
 
-        return view('admin.orders.index', compact('orders'));
+        return view('admin.orders.index', [
+            'orders'  => $orders,
+            'filters' => $request->only(['status', 'search', 'date_from', 'date_to']),
+        ]);
     }
 
-    public function show(Order $order)
+    // GET /admin/orders/{order}
+    public function show(Order $order): View
     {
         $order->load([
             'customer:id,name,phone,email,avatar',
-            'tukang:id,name,phone',
+            'tukang:id,name,phone,email',
             'tukang.tukangProfile:user_id,photo,rating',
             'details.service:id,name',
             'progresses',
@@ -45,10 +56,13 @@ class OrderController extends Controller
             'review',
         ]);
 
-        return view('admin.orders.show', compact('order'));
+        return view('admin.orders.show', [
+            'order' => $order,
+        ]);
     }
 
-    public function cancel(Request $request, Order $order)
+    // PUT /admin/orders/{order}/cancel
+    public function cancel(Request $request, Order $order): RedirectResponse
     {
         if (in_array($order->status, ['completed', 'cancelled'])) {
             return back()->with('error', 'Order tidak bisa dibatalkan.');
@@ -63,8 +77,7 @@ class OrderController extends Controller
             'cancel_reason' => $request->cancel_reason,
         ]);
 
-        return redirect()
-            ->route('admin.orders.index')
-            ->with('success', 'Order berhasil dibatalkan.');
+        return redirect()->route('admin.orders.show', $order->id)
+            ->with('success', 'Order berhasil dibatalkan oleh admin.');
     }
 }

@@ -24,12 +24,15 @@ class AppServiceProvider extends ServiceProvider
     /**
      * Bootstrap any application services.
      */
-    public function boot(): void
-    {
+  public function boot(): void
+{
+    // Hanya paksa HTTPS kalau di production (server sungguhan), bukan pas local development
+    if ($this->app->environment('production')) {
         URL::forceScheme('https');
-
-        Review::observe(ReviewObserver::class);
-        Order::observe(OrderObserver::class);
-        SurveyRequest::observe(SurveyRequestObserver::class);
     }
+
+    Review::observe(ReviewObserver::class);
+    Order::observe(OrderObserver::class);
+    SurveyRequest::observe(SurveyRequestObserver::class);
+}
 }

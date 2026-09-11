@@ -9,12 +9,12 @@ use Illuminate\Support\Facades\Log;
 
 class BcaService
 {
-    private string $baseUrl;
-    private string $clientId;
-    private string $clientSecret;
-    private string $apiKey;
-    private string $apiSecret;
-    private string $corpId;
+  private ?string $baseUrl;
+private ?string $clientId;
+private ?string $clientSecret;
+private ?string $apiKey;
+private ?string $apiSecret;
+private ?string $corpId;
 
     public function __construct()
     {

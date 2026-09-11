@@ -1405,4 +1405,3 @@ class SurveyRequestController extends Controller
     // use App\Models\SurveyRequest;
     // use App\Models\UserNotification;
 }
-
