@@ -13,7 +13,7 @@
             <div class="form-hint">No. Order</div>
             <div class="cell-strong">#{{ $order->order_number ?? $order->id }}</div>
         </div>
-        @include('partials.status-badge', ['status' => $order->status])
+        @include('partials.customer-status-badge', ['status' => $order->status])
     </div>
     <div class="card-body" style="border-top:1px solid #F0F0F0;">
         <div class="cell-user" style="margin-bottom:14px;">

@@ -14,7 +14,7 @@
             <select name="status" class="form-control" style="max-width:190px;" onchange="this.form.submit()">
                 <option value="">Semua Status</option>
                 @foreach(['requested'=>'Diminta','accepted'=>'Diterima','approved'=>'Disetujui','on_survey'=>'Berlangsung','completed'=>'Selesai','survey_priced'=>'Estimasi
-                Terkirim','rejected'=>'Ditolak'] as $val=>$label)
+                Terkirim','estimation_rejected'=>'Estimasi Ditolak','rejected'=>'Ditolak'] as $val=>$label)
                 <option value="{{ $val }}" {{ ($filters['status'] ?? '')==$val?'selected':'' }}>{{ $label }}</option>
                 @endforeach
             </select>
