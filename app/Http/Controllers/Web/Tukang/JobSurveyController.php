@@ -247,10 +247,19 @@ $updateData = ['status' => 'done'];
 
         abort_unless($survey->tukang_id === $request->user()->id, 404, 'Survey tidak ditemukan.');
 
-        $allowedStatuses = ['done', 'on_survey', 'approved', 'scheduled', 'schedule'];
+        // FIX: tambah 'estimation_rejected' — status ini yang di-set rejectEstimation()
+        // saat customer menolak, dan tukang HARUS bisa merevisi estimasi dari status ini.
+        // Tanpa ini, alur "tukang isi estimasi → customer tolak → tukang revisi" buntu total.
+        $allowedStatuses = ['done', 'on_survey', 'approved', 'scheduled', 'schedule', 'estimation_rejected'];
 
         if (!in_array($survey->status, $allowedStatuses)) {
             return back()->withInput()->with('error', 'Survey belum bisa diisi estimasi (status: ' . $survey->status . ').');
+        }
+
+        // FIX: cegah tukang mengubah estimasi lagi kalau customer SUDAH approve dan
+        // Order sudah terbentuk dari survey ini — di titik itu harga sudah final/dibayar.
+        if ($survey->order()->exists()) {
+            return back()->withInput()->with('error', 'Estimasi tidak bisa diubah lagi karena customer sudah menyetujuinya dan Order sudah dibuat.');
         }
 
         DB::beginTransaction();

@@ -32,21 +32,21 @@ class TukangLocationController extends Controller
     // PUT /tukang/location/toggle
     public function toggle(Request $request): RedirectResponse
     {
-        $request->validate([
-            'is_online' => 'required|boolean',
-        ]);
+   $request->validate([
+    'is_online' => 'nullable|boolean',
+]);
 
-        TukangLocation::updateOrCreate(
-            ['tukang_id' => $request->user()->id],
-            [
-                'is_online'    => $request->is_online,
-                'last_seen_at' => now(),
-            ]
-        );
+TukangLocation::updateOrCreate(
+    ['tukang_id' => $request->user()->id],
+    [
+        'is_online'    => $request->boolean('is_online'),
+        'last_seen_at' => now(),
+    ]
+);
 
-        $request->user()->tukangProfile()->update([
-            'is_available' => $request->is_online,
-        ]);
+$request->user()->tukangProfile()->update([
+    'is_available' => $request->boolean('is_online'),
+]);
 
         $status = $request->is_online ? 'Online' : 'Offline';
 

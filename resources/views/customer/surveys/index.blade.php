@@ -17,6 +17,8 @@
                 class="filter-pill {{ request('status')=='on_survey' ? 'active' : '' }}">Berlangsung</a>
             <a href="{{ route('customer.surveys.index', ['status'=>'survey_priced']) }}"
                 class="filter-pill {{ request('status')=='survey_priced' ? 'active' : '' }}">Estimasi Diterima</a>
+            <a href="{{ route('customer.surveys.index', ['status'=>'estimation_rejected']) }}"
+                class="filter-pill {{ request('status')=='estimation_rejected' ? 'active' : '' }}">Menunggu Revisi</a>
             <a href="{{ route('customer.surveys.index', ['status'=>'approved']) }}"
                 class="filter-pill {{ request('status')=='approved' ? 'active' : '' }}">Disetujui</a>
             <a href="{{ route('customer.surveys.index', ['status'=>'rejected']) }}"

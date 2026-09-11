@@ -21,6 +21,8 @@
                 class="filter-pill {{ request('status')=='on_survey' ? 'active' : '' }}">Berlangsung</a>
             <a href="{{ route('tukang.surveys.index', ['status'=>'survey_priced']) }}"
                 class="filter-pill {{ request('status')=='survey_priced' ? 'active' : '' }}">Estimasi Terkirim</a>
+            <a href="{{ route('tukang.surveys.index', ['status'=>'estimation_rejected']) }}"
+                class="filter-pill {{ request('status')=='estimation_rejected' ? 'active' : '' }}">Perlu Revisi</a>
             <a href="{{ route('tukang.surveys.index', ['status'=>'rejected']) }}"
                 class="filter-pill {{ request('status')=='rejected' ? 'active' : '' }}">Ditolak</a>
         </div>

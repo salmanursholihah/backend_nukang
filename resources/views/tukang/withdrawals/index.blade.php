@@ -6,6 +6,14 @@
 
 @section('content')
 
+<div class="stat-grid">
+    <div class="stat-card">
+        <div class="stat-label">Saldo Tersedia</div>
+        <div class="stat-value" style="color: var(--primary);">Rp {{ number_format($availableBalance, 0, ',', '.') }}
+        </div>
+    </div>
+</div>
+
 <div class="card">
     <div class="card-header">
         <h3>Riwayat Penarikan</h3>

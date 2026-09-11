@@ -60,12 +60,20 @@ class EarningController extends Controller
             ')
             ->first();
 
-        // Saldo yang bisa dicairkan = settled (sudah selesai tapi belum withdraw)
-        $withdrawn = \App\Models\Withdrawal::where('tukang_id', $tukangId)
-            ->whereIn('status', ['pending', 'processing', 'success'])
+        // FIX: samakan dengan Tukang\WithdrawalController::calculateAvailableBalance().
+        // Rumus lama (total_settled - withdrawn termasuk yang 'success') bisa jadi negatif
+        // begitu earning lunas total (pindah status ke 'paid', hilang dari total_settled),
+        // padahal withdrawal 'success'-nya masih ikut dikurangi lagi di sini.
+        $totalRemaining = PartnerEarning::where('tukang_id', $tukangId)
+            ->whereIn('status', ['settled', 'paid'])
+            ->get()
+            ->sum(fn ($e) => $e->remaining_amount);
+
+        $pendingWithdrawal = \App\Models\Withdrawal::where('tukang_id', $tukangId)
+            ->whereIn('status', ['pending', 'processing'])
             ->sum('amount');
 
-        $availableBalance = ($totals->total_settled ?? 0) - $withdrawn;
+        $availableBalance = $totalRemaining - $pendingWithdrawal;
 
         return response()->json([
             'status' => true,

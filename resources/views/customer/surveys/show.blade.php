@@ -37,7 +37,7 @@
             </div>
         </div>
 
-        @if($survey->status === 'survey_priced' && $survey->surveyServices->isNotEmpty())
+        @if(in_array($survey->status, ['survey_priced', 'estimation_rejected']) && $survey->surveyServices->isNotEmpty())
         <div class="card">
             <div class="card-header">
                 <h3>Estimasi dari Mitra</h3>
@@ -76,6 +76,20 @@
                     <span>{{ $survey->estimated_days }} hari</span>
                 </div>
                 @endif
+            </div>
+        </div>
+        @endif
+
+        @if($survey->status === 'estimation_rejected')
+        <div class="card" style="border-left:3px solid var(--warning, #d97706);">
+            <div class="card-header">
+                <h3 style="color:var(--warning, #d97706);">Kamu Menolak Estimasi Ini</h3>
+            </div>
+            <div class="card-body">
+                <p style="color:#4B5563; margin:0;">
+                    {{ $survey->rejection_notes ?: 'Kamu menolak estimasi di atas tanpa memberikan alasan.' }}
+                    Mitra akan mengirimkan estimasi baru untuk kamu tinjau kembali.
+                </p>
             </div>
         </div>
         @endif
@@ -137,6 +151,10 @@
                 </form>
                 <button type="button" class="btn btn-warning btn-block"
                     data-confirm-target="#reject-estimation-modal">Tolak Estimasi</button>
+                <button type="button" class="btn btn-danger btn-block" data-confirm-target="#cancel-modal">Batalkan
+                    Survey</button>
+                @elseif($survey->status === 'estimation_rejected')
+                <p style="color:var(--gray-mid); font-size:0.88rem; margin:0;">Estimasi sudah kamu tolak. Menunggu mitra mengirim estimasi baru.</p>
                 <button type="button" class="btn btn-danger btn-block" data-confirm-target="#cancel-modal">Batalkan
                     Survey</button>
                 @elseif(!in_array($survey->status, ['approved', 'cancelled', 'rejected', 'completed']))

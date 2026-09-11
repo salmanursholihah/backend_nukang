@@ -115,6 +115,7 @@
                 <form action="{{ route('tukang.location.toggle') }}" method="POST" id="status-toggle-form">
                     @csrf
                     @method('PUT')
+                    <input type="hidden" name="is_online" value="0">
                     <div class="dash-status-toggle">
                         <span class="label">
                             <span class="dot {{ $isOnline ? 'online' : 'offline' }}"></span>
@@ -123,7 +124,7 @@
                         <label class="switch">
                             <input type="checkbox" name="is_online" value="1" data-status-toggle
                                 {{ $isOnline ? 'checked' : '' }}>
-                            <span class="slider"></span>
+                            <span class="toggle-slider"></span>
                         </label>
                     </div>
                 </form>

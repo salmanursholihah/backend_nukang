@@ -2137,19 +2137,32 @@ class JobSurveyController extends Controller
             return response()->json(['status' => false, 'message' => 'Survey tidak ditemukan.'], 404);
         }
 
-        // ✅ FIX UTAMA: tambah 'schedule' (tanpa d) dan semua status pasca-approval
+        // ✅ FIX UTAMA: tambah 'schedule' (tanpa d), semua status pasca-approval,
+        // DAN 'estimation_rejected' — status ini di-set rejectEstimation() saat customer
+        // menolak, dan tukang harus bisa merevisi estimasi dari status ini. Sebelumnya
+        // status ini TIDAK ADA di list, jadi alur "isi estimasi → ditolak → revisi" buntu.
         $allowedStatuses = [
-            'completed',   // alur normal setelah finishSurvey
-            'on_survey',   // jika langsung input tanpa klik selesai
-            'approved',    // jika backend tidak update ke scheduled
-            'scheduled',   // standar
-            'schedule',    // typo dari observer backend (approved → schedule)
+            'completed',           // alur normal setelah finishSurvey
+            'on_survey',           // jika langsung input tanpa klik selesai
+            'approved',            // jika backend tidak update ke scheduled
+            'scheduled',           // standar
+            'schedule',            // typo dari observer backend (approved → schedule)
+            'estimation_rejected', // customer menolak estimasi, tukang merevisi
         ];
 
         if (!in_array($survey->status, $allowedStatuses)) {
             return response()->json([
                 'status'  => false,
                 'message' => 'Survey belum bisa diisi estimasi (status: ' . $survey->status . ').',
+            ], 422);
+        }
+
+        // FIX: cegah tukang mengubah estimasi lagi kalau customer sudah approve dan
+        // Order sudah terbentuk dari survey ini — harga di titik itu sudah final/dibayar.
+        if ($survey->order()->exists()) {
+            return response()->json([
+                'status'  => false,
+                'message' => 'Estimasi tidak bisa diubah lagi karena customer sudah menyetujuinya dan Order sudah dibuat.',
             ], 422);
         }
 

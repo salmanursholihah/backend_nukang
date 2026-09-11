@@ -43,7 +43,8 @@
             </div>
         </div>
 
-        @if(in_array($survey->status, ['survey_priced']) && $survey->surveyServices->isNotEmpty())
+        @if(in_array($survey->status, ['survey_priced', 'estimation_rejected']) &&
+        $survey->surveyServices->isNotEmpty())
         <div class="card">
             <div class="card-header">
                 <h3>Estimasi Pekerjaan</h3>
@@ -83,6 +84,19 @@
                     </div>
                     @endif
                 </div>
+            </div>
+        </div>
+        @endif
+
+        @if($survey->status === 'estimation_rejected')
+        <div class="card" style="border-left:3px solid var(--danger, #dc2626);">
+            <div class="card-header">
+                <h3 style="color:var(--danger, #dc2626);">Estimasi Ditolak Customer</h3>
+            </div>
+            <div class="card-body">
+                <p style="color:#4B5563; margin:0;">
+                    {{ $survey->rejection_notes ?: 'Customer menolak estimasi ini tanpa memberikan alasan.' }}
+                </p>
             </div>
         </div>
         @endif
@@ -157,6 +171,12 @@
                 <a href="{{ route('tukang.surveys.price.edit', $survey->id) }}" class="btn btn-outline btn-block">Edit
                     Estimasi</a>
                 <p style="color:var(--gray-mid); font-size:0.85rem; margin:0;">Menunggu keputusan customer.</p>
+
+                @elseif($survey->status === 'estimation_rejected')
+                <a href="{{ route('tukang.surveys.price.edit', $survey->id) }}" class="btn btn-primary btn-block">Revisi
+                    Estimasi</a>
+                <p style="color:var(--gray-mid); font-size:0.85rem; margin:0;">Customer menolak estimasi sebelumnya.
+                    Perbaiki dan kirim ulang.</p>
 
                 @else
                 <p style="color:var(--gray-mid); font-size:0.88rem; margin:0;">Tidak ada tindakan tersedia untuk status

@@ -160,8 +160,15 @@
 
 @push('scripts')
 <script>
-document.addEventListenea('DOMContentLoaded', function() {
-    document.dispatchEvent(new Event('input'));
+document.addEventListener('DOMContentLoaded', function() {
+    // FIX: dispatch 'input' langsung di tiap field qty/harga (bukan di document),
+    // supaya e.target di listener delegated (tukang_dashboard.js) benar-benar
+    // elemen input dan cocok dengan selector [data-price-qty], [data-price-amount].
+    // Ini yang bikin Total Estimasi otomatis terhitung saat halaman dibuka dengan
+    // data lama (revisi estimasi setelah customer menolak, atau saat edit).
+    document.querySelectorAll('[data-price-qty], [data-price-amount]').forEach(function(el) {
+        el.dispatchEvent(new Event('input', { bubbles: true }));
+    });
 });
 </script>
 @endpush
