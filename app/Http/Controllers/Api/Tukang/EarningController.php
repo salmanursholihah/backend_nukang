@@ -56,7 +56,7 @@ class EarningController extends Controller
                 SUM(CASE WHEN status = "settled"  THEN amount ELSE 0 END) as total_settled,
                 SUM(CASE WHEN status = "paid"     THEN amount ELSE 0 END) as total_paid,
                 SUM(platform_fee) as total_platform_fee,
-                COUNT(*) as total_jobs
+                COUNT(CASE WHEN type = "order" THEN 1 END) as total_jobs
             ')
             ->first();
 
@@ -66,6 +66,19 @@ class EarningController extends Controller
             ->sum('amount');
 
         $availableBalance = ($totals->total_settled ?? 0) - $withdrawn;
+
+        // Pendapatan 7 hari terakhir (per tanggal pencatatan earning)
+        $start = now()->subDays(6)->startOfDay();
+        $perDay = PartnerEarning::where('tukang_id', $tukangId)
+            ->where('created_at', '>=', $start)
+            ->selectRaw('DATE(created_at) as d, SUM(amount) as total')
+            ->groupBy('d')
+            ->pluck('total', 'd');
+
+        $last7 = collect(range(6, 0))->map(function ($i) use ($perDay) {
+            $date = now()->subDays($i)->toDateString();
+            return ['date' => $date, 'amount' => (float) ($perDay[$date] ?? 0)];
+        })->values();
 
         return response()->json([
             'status' => true,
@@ -77,6 +90,7 @@ class EarningController extends Controller
                 'total_paid'        => $totals->total_paid        ?? 0, // sudah dicairkan
                 'total_platform_fee' => $totals->total_platform_fee ?? 0,
                 'total_jobs'        => $totals->total_jobs        ?? 0,
+                'last_7_days'       => $last7,
             ],
         ]);
     }
@@ -90,6 +104,7 @@ class EarningController extends Controller
     {
         return [
             'id'           => $earning->id,
+            'type'         => $earning->type ?? 'order',
             'order_amount' => $earning->order_amount,
             'platform_fee' => $earning->platform_fee,
             'amount'       => $earning->amount,

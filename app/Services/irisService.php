@@ -14,9 +14,9 @@ class IrisService
 
     public function __construct()
     {
-        $this->baseUrl      = config('midtrans.iris_base_url');
-        $this->apiKey       = config('midtrans.iris_api_key');
-        $this->merchantKey  = config('midtrans.iris_merchant_key');
+        $this->baseUrl      = (string) config('midtrans.iris_base_url');
+        $this->apiKey       = (string) config('midtrans.iris_api_key');
+        $this->merchantKey  = (string) config('midtrans.iris_merchant_key');
     }
 
     // =========================================================================

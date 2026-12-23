@@ -4,15 +4,8 @@
 
 @push('style')
     <!-- CSS Libraries -->
-<<<<<<< Updated upstream
-    <link rel="stylesheet"
-        href="{{ asset('library/codemirror/lib/codemirror.css') }}">
-    <link rel="stylesheet"
-        href="{{ asset('library/codemirror/theme/duotone-dark.css') }}">
-=======
     <link rel="stylesheet" href="{{ asset('assets/library/codemirror/lib/codemirror.css') }}">
     <link rel="stylesheet" href="{{ asset('assets/library/codemirror/theme/duotone-dark.css') }}">
->>>>>>> Stashed changes
 @endpush
 
 @section('main')
@@ -125,13 +118,8 @@
 
 @push('scripts')
     <!-- JS Libraies -->
-<<<<<<< Updated upstream
-    <script src="{{ asset('library/codemirror/lib/codemirror.js') }}"></script>
-    <script src="{{ asset('library/codemirror/mode/javascript/javascript.js') }}"></script>
-=======
     <script src="{{ asset('assets/library/codemirror/lib/codemirror.js') }}"></script>
     <script src="{{ asset('assets/library/codemirror/mode/javascript/javascript.js') }}"></script>
->>>>>>> Stashed changes
 
     <!-- Page Specific JS File -->
     <script src="{{ asset('js/page/features-setting-detail.js') }}"></script>

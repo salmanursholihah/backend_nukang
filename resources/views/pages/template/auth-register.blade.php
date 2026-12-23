@@ -4,12 +4,7 @@
 
 @push('style')
     <!-- CSS Libraries -->
-<<<<<<< Updated upstream
-    <link rel="stylesheet"
-        href="{{ asset('library/selectric/public/selectric.css') }}">
-=======
     <link rel="stylesheet" href="{{ asset('assets/library/selectric/public/selectric.css') }}">
->>>>>>> Stashed changes
 @endpush
 
 @section('main')

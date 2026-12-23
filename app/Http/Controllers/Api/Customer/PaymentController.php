@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Api\Customer;
 
 use App\Http\Controllers\Controller;
+use App\Http\Controllers\Api\MidtransWebhookController;
 use App\Models\Order;
 use App\Models\Payment;
 use App\Models\SurveyRequest;
@@ -88,6 +89,9 @@ class PaymentController extends Controller
         if ($payment->customer_id !== $request->user()->id) {
             return response()->json(['status' => false, 'message' => 'Pembayaran tidak ditemukan.'], 404);
         }
+
+        app(MidtransWebhookController::class)->syncFromMidtrans($payment);
+        $payment->refresh();
 
         if ($payment->type !== 'survey' && $payment->order_id) {
             $payment->load('order:id,order_number,status,total_price');
@@ -190,7 +194,7 @@ class PaymentController extends Controller
 
             if ($paymentMethod === 'cash') {
                 $payment->update(['status' => 'paid', 'paid_at' => now()]);
-                $survey->update(['status' => 'scheduled']);
+                $survey->update(['status' => 'schedule']);
             }
 
             DB::commit();
@@ -323,55 +327,22 @@ class PaymentController extends Controller
     // =========================================================
     public function checkStatus(Request $request, $orderId): JsonResponse
     {
-        Config::$serverKey    = config('midtrans.server_key');
-        Config::$isProduction = config('midtrans.is_production');
+        $payment = Payment::where('midtrans_order_id', $orderId)
+            ->where('customer_id', $request->user()->id)
+            ->first();
 
-        try {
-            // Cek ke Midtrans langsung
-            $midtransStatus = \Midtrans\Transaction::status($orderId);
-            $transactionStatus = $midtransStatus->transaction_status;
-
-            // Update DB jika sudah settlement
-            if (in_array($transactionStatus, ['settlement', 'capture'])) {
-                $payment = Payment::where('midtrans_order_id', $orderId)->first();
-                if ($payment && $payment->status !== 'paid') {
-                    $payment->update(['status' => 'paid', 'paid_at' => now()]);
-
-                    // Update survey jika tipe survey
-                    if ($payment->type === 'survey' && $payment->survey_id) {
-                        SurveyRequest::find($payment->survey_id)
-                            ?->update(['status' => 'scheduled']);
-                    }
-                }
-            }
-
-            if ($payment->type === 'survey' && $payment->survey_id) {
-                $surveyReq = SurveyREquest::find($payment->survey_id);
-                if ($surveyReq && $surveyReq->status !== 'scheduled'){
-                    $surveyReq->update(['status' => 'scheduled']);
-
-                      \App\Models\UserNotification::create([
-                        'user_id' => $surveyReq->tukangid,
-                        'type' => 'survey_scheduled',
-                        'title' => 'pembayaran survey telah di konfirmasi',
-                        'body' => 'customer telah membayat biaya survey,jadwal survey sudah di konfirmasi',
-                        'data' => json_encode(['survey_id' => $surveyReq>id]),
-                        'is_read' => false,
-                    ]);
-                }
-            }
-
-            return response()->json([
-                'status'             => true,
-                'transaction_status' => $transactionStatus,
-                'payment_status'     => in_array($transactionStatus, ['settlement', 'capture']) ? 'paid' : $transactionStatus,
-            ]);
-        } catch (\Exception $e) {
-            return response()->json([
-                'status'  => false,
-                'message' => $e->getMessage(),
-            ], 500);
+        if (!$payment) {
+            return response()->json(['status' => false, 'message' => 'Pembayaran tidak ditemukan.'], 404);
         }
+
+        app(MidtransWebhookController::class)->syncFromMidtrans($payment);
+        $status = $payment->fresh()->status;
+
+        return response()->json([
+            'status'             => true,
+            'transaction_status' => $status,
+            'payment_status'     => $status,
+        ]);
     }
 
     // =========================================================
@@ -591,6 +562,14 @@ class PaymentController extends Controller
             ], 422);
         }
 
+        // Order yang sudah dibayar tidak boleh dibayar lagi.
+        if (Payment::where('order_id', $order->id)->where('status', 'paid')->exists()) {
+            return response()->json([
+                'status'  => false,
+                'message' => 'Order ini sudah dibayar.',
+            ], 422);
+        }
+
         // Buat atau ambil payment pending
         $payment = Payment::firstOrCreate(
             ['order_id' => $order->id, 'status' => 'pending'],
@@ -616,9 +595,11 @@ class PaymentController extends Controller
         Config::$isSanitized  = true;
         Config::$is3ds        = true;
 
+        $midtransOrderId = 'PAY-' . $payment->id . '-' . time();
+
         $params = [
             'transaction_details' => [
-                'order_id'     => 'PAY-' . $payment->id . '-' . time(),
+                'order_id'     => $midtransOrderId,
                 'gross_amount' => (int) $order->total_price,
             ],
             'customer_details' => [
@@ -638,7 +619,11 @@ class PaymentController extends Controller
             ], 500);
         }
 
-        $payment->update(['snap_token' => $snapToken]);
+        // Simpan midtrans_order_id supaya webhook dan sync bisa menemukan payment ini.
+        $payment->update([
+            'snap_token'        => $snapToken,
+            'midtrans_order_id' => $midtransOrderId,
+        ]);
 
         return response()->json([
             'status'  => true,

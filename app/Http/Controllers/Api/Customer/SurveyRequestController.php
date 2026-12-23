@@ -797,6 +797,26 @@ class SurveyRequestController extends Controller
     // STORE — Customer kirim request survey ke tukang
     // =========================================================
 
+    // GET /api/customer/survey-slots/{tukang}?date=YYYY-MM-DD
+    public function slots(Request $request, int $tukang): JsonResponse
+    {
+        $request->validate(['date' => 'required|date_format:Y-m-d']);
+
+        return response()->json(['status' => true, 'data' => $this->takenSlots($tukang, $request->date)]);
+    }
+
+    private function takenSlots(int $tukang, string $date): array
+    {
+        $surveys = DB::table('survey_requests')->where('tukang_id', $tukang)
+            ->whereDate('survey_date', $date)
+            ->whereNotIn('status', ['rejected', 'cancelled'])->pluck('survey_date');
+        $orders = DB::table('orders')->where('tukang_id', $tukang)
+            ->whereDate('service_date', $date)
+            ->where('status', '!=', 'cancelled')->pluck('service_date');
+
+        return $surveys->merge($orders)->map(fn ($d) => substr($d, 11, 5))->unique()->values()->all();
+    }
+
     public function store(Request $request): JsonResponse
     {
         $request->validate([
@@ -835,6 +855,11 @@ class SurveyRequestController extends Controller
                 ],
                 422,
             );
+        }
+
+        $when = \Carbon\Carbon::parse($request->survey_date);
+        if (in_array($when->format('H:i'), $this->takenSlots((int) $request->tukang_id, $when->toDateString()), true)) {
+            return response()->json(['status' => false, 'message' => 'Jam ini sudah terisi. Pilih jam lain.'], 422);
         }
 
         $survey = SurveyRequest::create([
@@ -1404,5 +1429,32 @@ class SurveyRequestController extends Controller
     // use Illuminate\Http\Request;
     // use App\Models\SurveyRequest;
     // use App\Models\UserNotification;
-}
 
+    // =========================================================
+    // GET /api/customer/survey-requests/{survey}/progress
+    // Laporan progres survei dari tukang (read-only)
+    // =========================================================
+    public function progress(Request $request, SurveyRequest $survey): JsonResponse
+    {
+        if ($survey->customer_id !== $request->user()->id) {
+            return response()->json(['status' => false, 'message' => 'Survey tidak ditemukan.'], 404);
+        }
+
+        $reports = $survey->progressReports()->with('photos')->orderBy('reported_at')->orderBy('id')->get();
+
+        return response()->json([
+            'status' => true,
+            'data'   => $reports->map(fn ($r) => [
+                'id'          => $r->id,
+                'survey_id'   => $r->survey_request_id,
+                'percent'     => (int) $r->percent,
+                'notes'       => $r->notes,
+                'reported_at' => $r->reported_at?->toDateTimeString(),
+                'photos'      => $r->photos->map(fn ($p) => [
+                    'id'        => $p->id,
+                    'photo_url' => $p->photo_url,
+                ])->values(),
+            ])->values(),
+        ]);
+    }
+}

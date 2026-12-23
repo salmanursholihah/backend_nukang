@@ -1,0 +1,12 @@
+Isi folder ini (salin ke root project, timpa file lama, struktur folder sama):
+
+  routes\api.php
+  routes\web.php
+  app\Http\Kernel.php
+  app\Http\Middleware\VerifyCsrfToken.php
+  app\Services\IrisService.php
+  database\migrations\2026_12_09_000001_drop_virtual_accounts_table.php
+
+Lalu jalankan dari root project:
+  powershell -ExecutionPolicy Bypass -File .\hapus_bca.ps1
+  php artisan migrate

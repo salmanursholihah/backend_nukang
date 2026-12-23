@@ -11,17 +11,17 @@ use App\Http\Controllers\Api\Admin\AdminUserController;
 use App\Http\Controllers\Api\Admin\AdminWithdrawalController;
 
 use App\Http\Controllers\Api\AuthController;
+use App\Http\Controllers\Api\ReferralController;
+use App\Http\Controllers\Api\UserAddressController;
+use App\Http\Controllers\Api\Public\SearchController;
 
-use App\Http\Controllers\Api\Bca\BcaVaController;
-
-use App\Http\Controllers\Api\Customer\CategoryController;
-use App\Http\Controllers\Api\Customer\DashboardController;
 use App\Http\Controllers\Api\Customer\OrderController;
 use App\Http\Controllers\Api\Customer\PaymentController;
 use App\Http\Controllers\Api\Customer\ReviewController;
+use App\Http\Controllers\Api\Customer\TipController;
 use App\Http\Controllers\Api\Customer\SurveyRequestController;
 
-use App\Http\Controllers\Api\Chat\ChatController;
+use App\Http\Controllers\Api\ChatController;
 use App\Http\Controllers\Api\Chat\MessageController;
 use App\Http\Controllers\Api\Chat\NotificationController;
 
@@ -41,7 +41,6 @@ use App\Http\Controllers\Api\Tukang\TukangLocationController;
 use App\Http\Controllers\Api\Tukang\TukangProfileController;
 use App\Http\Controllers\Api\Tukang\WithdrawalController;
 
-use App\Http\Controllers\VirtualAccountController;
 
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
@@ -410,24 +409,6 @@ use Illuminate\Support\Facades\Route;
 // =============================================================
 
 
-///integrasi va bank bca ////
-Route::post('/callback', [BcaVaController::class, 'callback']);
-Route::get('/bca-token',[BcaVaController::class, 'token ']);
-Route::post('/bca-va', [BcaVaController::class, 'createVa']);
-
-//integrasi bca fix
-Route::prefix('payment')->group(function () {
-    Route::post('/va/create', [VirtualAccountController::class, 'create']);
-    Route::get('/va/{vaNumber}', [VirtualAccountController::class, 'status']);
-});
-
-// Route::post('/bca/callback', [VirtualAccountController::class, 'callback'])
-//     ->middleware('verify.bca.callback');
-
-Route::post('/bca/callback', [VirtualAccountController::class, 'callback']);
-
-////
-
 Route::middleware('auth:sanctum')->get('/user', function (Request $request) {
     return $request->user();
 });
@@ -445,8 +426,8 @@ Route::post('/register', [AuthController::class, 'register']);
 Route::post('/login',    [AuthController::class, 'login']);
 
 // Kategori & Service publik
-Route::get('/categories',                [CategoryController::class, 'index']);
-Route::get('/categories/{category}',     [CategoryController::class, 'show']);
+Route::get('/categories',                [PublicCategoryController::class, 'index']);
+Route::get('/categories/{category}',     [PublicCategoryController::class, 'show']);
 Route::get('/services',                  [ServiceController::class, 'index']);
 Route::get('/services/{service}',        [ServiceController::class, 'show']);
 
@@ -456,34 +437,27 @@ Route::get('/tukangs/{tukang}',          [TukangController::class, 'show']);
 Route::get('/tukangs/{tukang}/reviews',  [TukangController::class, 'reviews']);
 Route::get('/tukangs/{tukang}/services', [TukangController::class, 'services']);
 
+// Pencarian tukang & layanan (publik, dibatasi 30 permintaan/menit per IP)
+Route::get('/search', [SearchController::class, 'index'])->middleware('throttle:30,1');
+
 // Webhook Midtrans — tanpa auth, verifikasi via signature
-Route::post('/payment/notification',  [ApiNotificationController::class, 'handle']);
+Route::post('/payment/notification',  [MidtransWebhookController::class, 'handle']); // alias
 Route::post('/payment/notifications', [MidtransWebhookController::class, 'handle']);
 
 ///irish webhook
-Route::post('/iris/webhook', [TukangWithdrawalController::class, 'irisWebhook'])
+Route::post('/iris/webhook', [WithdrawalController::class, 'irisWebhook'])
     ->name('iris.webhook');
 
 
-// ── API Tukang (dengan auth) ──────────────────────────────────────────────────
-Route::middleware('auth:sanctum')->prefix('tukang')->group(function () {
-    // Withdrawal
-    Route::get('/withdrawals',              [TukangWithdrawalController::class, 'index']);
-    Route::post('/withdrawals',             [TukangWithdrawalController::class, 'store']);
-    Route::get('/withdrawals/{withdrawal}', [TukangWithdrawalController::class, 'show']);
+// (Route /tukang/* ada di grup role:tukang di bawah.)
 
-
-
-    ///earning
-    Route::get('/earnings', [EarningController::class, 'index']);
-    Route::get('/earnings/summary', [EarningController::class, 'summary']);
-});
 // =============================================================
 // CHAT — Universal (semua role yang sudah login)
 // =============================================================
 
 Route::middleware('auth:sanctum')->prefix('chat')->group(function () {
     Route::get('/users',                              [ChatController::class, 'listUsers']);
+    Route::get('/support',                            [ChatController::class, 'supportAdmin']);
     Route::get('/conversations',                      [ChatController::class, 'conversations']);
     Route::post('/conversations',                     [ChatController::class, 'openConversation']);
     Route::get('/conversations/{id}/messages',        [ChatController::class, 'messages']);
@@ -506,6 +480,16 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::put('/me',          [AuthController::class, 'updateProfile']);
     Route::put('/me/password', [AuthController::class, 'updatePassword']);
     Route::post('/me/avatar',  [AuthController::class, 'updateAvatar']);
+
+    // ── Referral & bonus ─────────────────────────────────────
+    Route::get('/referral',    [ReferralController::class, 'index']);
+
+    // ── Alamat saya ──────────────────────────────────────────
+    Route::get('/addresses',                [UserAddressController::class, 'index']);
+    Route::post('/addresses',               [UserAddressController::class, 'store']);
+    Route::put('/addresses/{id}',           [UserAddressController::class, 'update']);
+    Route::put('/addresses/{id}/default',   [UserAddressController::class, 'setDefault']);
+    Route::delete('/addresses/{id}',        [UserAddressController::class, 'destroy']);
 
     // ── FCM Token ────────────────────────────────────────────
     Route::post('/user/fcm-token', function (\Illuminate\Http\Request $request) {
@@ -556,21 +540,27 @@ Route::middleware('auth:sanctum')->group(function () {
         Route::post('/payments/{payment}/callback', [PaymentController::class, 'callback']);
 
         // Survey Requests
+        Route::get('/survey-slots/{tukang}',            [SurveyRequestController::class, 'slots']);
         Route::get('/survey-requests',                  [SurveyRequestController::class, 'index']);
         Route::post('/survey-requests',                 [SurveyRequestController::class, 'store']);
         Route::get('/survey-requests/{survey}',         [SurveyRequestController::class, 'show']);
+        Route::get('/survey-requests/{survey}/progress', [SurveyRequestController::class, 'progress']);
         Route::put('/survey-requests/{survey}/approve', [SurveyRequestController::class, 'approve']);
         Route::delete('/survey-requests/{survey}',      [SurveyRequestController::class, 'cancel']);
-        Route::get('/surveys/{survey}/payment',         [SurveyRequestController::class, 'paymentDetail']);
-        Route::post('/surveys/{survey}/payment/callback', [SurveyRequestController::class, 'paySurveyFee']);
+        Route::post('/survey-requests/{survey}/reject', [SurveyRequestController::class, 'cancel']); // dipanggil Flutter (rejectSurvey)
         Route::post('surveys/{survey}/payment',         [PaymentController::class, 'storeSurveyFee']);
-        Route::post('surveys/{survey}/payment/callback', [PaymentController::class, 'surveyCallback']);
+        Route::get('survey/{survey}',                   [SurveyRequestController::class, 'show']); // alias dipakai Flutter (booking)
         Route::post('survey/{id}/approve-estimation',   [SurveyRequestController::class, 'approveEstimation']);
         Route::post('survey/{id}/reject-estimation',    [SurveyRequestController::class, 'rejectEstimation']);
 
         // Reviews
         Route::get('/reviews',  [ReviewController::class, 'index']);
         Route::post('/reviews', [ReviewController::class, 'store']);
+
+        // Tip untuk tukang (dibayar lewat Midtrans Snap, order_id berawalan TIP-)
+        Route::post('/orders/{order}/tip', [TipController::class, 'store']);
+        Route::get('/orders/{order}/tip',  [TipController::class, 'show']);
+        Route::get('/tips/{tip}/sync',     [TipController::class, 'sync']);
     });
 
 
@@ -620,12 +610,12 @@ Route::middleware('auth:sanctum')->group(function () {
         Route::put('/surveys/{survey}/accept',    [JobSurveyController::class, 'accept']);
         Route::put('/surveys/{survey}/reject',    [JobSurveyController::class, 'reject']);
         Route::put('/surveys/{survey}/set-price', [JobSurveyController::class, 'setPrice']);
-        Route::put('/surveys/{survey}/approve', [JobSurveyController::class, 'approve']); // pakai {survey}        Route::post('survey/{id}/estimation',     [JobSurveyController::class, 'inputEstimation']);
-        Route::post('surveys/{id}/estimation',    [JobSurveyController::class, 'inputEstimation']);
-        Route::get('surveys/{id}/estimation',     [JobSurveyController::class, 'getEstimation']);
-        Route::put('surveys/{id}/set-price', [JobSurveyController::class,'setPrice']);
-        Route::post('/partner/surveys/{id}/start', [JobSurveyController::class, 'startSurvey']);
-        Route::post('/partner/surveys/{id}/finish', [JobSurveyController::class, 'finishSurvey']);
+        Route::put('/surveys/{survey}/approve',   [JobSurveyController::class, 'approve']);
+        // Flutter memakai PATCH; POST dipertahankan untuk kompatibilitas
+        Route::match(['post', 'patch'], '/surveys/{id}/start',  [JobSurveyController::class, 'startSurvey']);
+        Route::match(['post', 'patch'], '/surveys/{id}/finish', [JobSurveyController::class, 'finishSurvey']);
+        Route::post('/surveys/{id}/progress',  [JobSurveyController::class, 'addProgress']);
+        Route::get('/surveys/{id}/progress',   [JobSurveyController::class, 'progressIndex']);
 
         // Earnings
         Route::get('/earnings',         [EarningController::class, 'index']);
@@ -666,7 +656,6 @@ Route::middleware('auth:sanctum')->group(function () {
         Route::put('/surveys/{survey}/accept',    [JobSurveyController::class, 'accept']);
         Route::put('/surveys/{survey}/reject',    [JobSurveyController::class, 'reject']);
         Route::put('/surveys/{survey}/set-price', [JobSurveyController::class, 'setPrice']);
-        Route::get('survey/{id}/estimation',      [JobSurveyController::class, 'getEstimation']);
         // Di dalam group middleware auth/partner yang sudah ada
 
         Route::get('/earnings',         [EarningController::class, 'index']);

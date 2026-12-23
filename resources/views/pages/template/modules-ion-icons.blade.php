@@ -4,12 +4,7 @@
 
 @push('style')
     <!-- CSS Libraries -->
-<<<<<<< Updated upstream
-    <link rel="stylesheet"
-        href="{{ asset('library/ionicons201/css/ionicons.min.css') }}">
-=======
     <link rel="stylesheet" href="{{ asset('assets/library/ionicons201/css/ionicons.min.css') }}">
->>>>>>> Stashed changes
 @endpush
 
 @section('main')

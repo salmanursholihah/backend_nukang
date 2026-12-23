@@ -4,15 +4,8 @@
 
 @push('style')
     <!-- CSS Libraries -->
-<<<<<<< Updated upstream
-    <link rel="stylesheet"
-        href="{{ asset('library/summernote/dist/summernote-bs4.css') }}">
-    <link rel="stylesheet"
-        href="{{ asset('library/chocolat/dist/css/chocolat.css') }}">
-=======
     <link rel="stylesheet" href="{{ asset('assets/library/summernote/dist/summernote-bs4.css') }}">
     <link rel="stylesheet" href="{{ asset('assets/library/chocolat/dist/css/chocolat.css') }}">
->>>>>>> Stashed changes
 @endpush
 
 @section('main')
@@ -149,13 +142,8 @@
 
 @push('scripts')
     <!-- JS Libraies -->
-<<<<<<< Updated upstream
-    <script src="{{ asset('library/summernote/dist/summernote-bs4.js') }}"></script>
-    <script src="{{ asset('library/chocolat/dist/js/jquery.chocolat.min.js') }}"></script>
-=======
     <script src="{{ asset('assets/library/summernote/dist/summernote-bs4.js') }}"></script>
     <script src="{{ asset('assets/library/chocolat/dist/js/jquery.chocolat.min.js') }}"></script>
->>>>>>> Stashed changes
 
     <!-- Page Specific JS File -->
 @endpush

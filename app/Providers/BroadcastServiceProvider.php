@@ -8,11 +8,15 @@ use Illuminate\Support\ServiceProvider;
 class BroadcastServiceProvider extends ServiceProvider
 {
     /**
-     * Bootstrap any application services.
+     * Endpoint auth channel private: POST /api/broadcasting/auth
+     * Memakai Bearer token Sanctum (bukan session/web) karena client-nya aplikasi Flutter.
      */
     public function boot(): void
     {
-        Broadcast::routes();
+        Broadcast::routes([
+            'prefix'     => 'api',
+            'middleware' => ['auth:sanctum'],
+        ]);
 
         require base_path('routes/channels.php');
     }

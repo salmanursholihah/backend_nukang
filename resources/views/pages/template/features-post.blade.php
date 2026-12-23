@@ -4,12 +4,7 @@
 
 @push('style')
     <!-- CSS Libraries -->
-<<<<<<< Updated upstream
-    <link rel="stylesheet"
-        href="{{ asset('library/selectric/public/selectric.css') }}">
-=======
     <link rel="stylesheet" href="{{ asset('assets/library/selectric/public/selectric.css') }}">
->>>>>>> Stashed changes
 @endpush
 
 @section('main')
@@ -313,11 +308,7 @@
 
 @push('scripts')
     <!-- JS Libraies -->
-<<<<<<< Updated upstream
-    <script src="{{ asset('library/selectric/public/jquery.selectric.min.js') }}"></script>
-=======
     <script src="{{ asset('assets/library/selectric/public/jquery.selectric.min.js') }}"></script>
->>>>>>> Stashed changes
 
     <!-- Page Specific JS File -->
     <script src="{{ asset('js/page/features-posts.js') }}"></script>

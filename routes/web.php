@@ -11,8 +11,7 @@ use App\Http\Controllers\Web\Superadmin\EarningsController;
 use App\Http\Controllers\Web\Superadmin\TukangController;
 // use App\Http\Controllers\Web\Superadmin\UserController;
 use App\Models\PartnerEarning;
-use App\Services\Bca\TokenService;
-use App\Services\Bca\VirtualAccountService;
+use App\Http\Controllers\Web\Landing\NukangLandingController;
 use App\Http\Controllers\Web\Admin\CategoryController;
 use App\Http\Controllers\Web\Admin\DashboardController;
 use App\Http\Controllers\Web\Admin\EarningController;
@@ -32,10 +31,12 @@ use Illuminate\Support\Facades\Route;
 
 
 Route::get('/', [NukangLandingController::class, 'index'])->name('home');
-Route::resource('landing', NukangLandingController::class)->only(['index']);
+Route::get('/landing', [NukangLandingController::class, 'index'])->name('landing.index');
+
+// /admin (tanpa path) -> dashboard admin
+Route::get('/admin', fn() => redirect()->route('admin.dashboard'))->middleware('auth');
 
 
-Route::get('/', fn() => redirect()->route('admin.dashboard'));
 
 // ── Auth ──────────────────────────────────────────────────────
 Route::get('/login',  [AuthController::class, 'showLogin'])->name('login');
@@ -92,14 +93,6 @@ Route::middleware('auth')->group(function () {
 
         Route::get('/', function () {
     return redirect()->route('login');
-});
-
-////integrasi va bca
-Route::get('/test-token', function () {
-    return app(TokenService::class)->getToken();
-});
-Route::get('/test-va', function () {
-    return app(VirtualAccountService::class)->createVA();
 });
 
 Route::get('/login', [AuthController::class, 'showLogin'])->name('login');

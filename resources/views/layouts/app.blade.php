@@ -3,22 +3,12 @@
 
 <head>
     <meta charset="UTF-8">
-<<<<<<< HEAD
-    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, shrink-to-fit=no">
-    <title>@yield('title', 'Nukang Admin')</title>
-=======
     <meta content="width=device-width, initial-scale=1, maximum-scale=1, shrink-to-fit=no" name="viewport">
     <title>@yield('title', 'Dashboard') &mdash; Nukang Admin</title>
->>>>>>> 7ce728f3b5a40b966c12bbd32c474593d4a3e292
 
     <!-- CSS -->
     <link rel="stylesheet" href="{{ asset('assets/library/bootstrap/dist/css/bootstrap.min.css') }}">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.1.1/css/all.min.css">
-<<<<<<< HEAD
-
-    <!-- Custom Style -->
-=======
->>>>>>> 7ce728f3b5a40b966c12bbd32c474593d4a3e292
     <link rel="stylesheet" href="{{ asset('assets/css/style.css') }}">
     <link rel="stylesheet" href="{{ asset('assets/css/components.css') }}">
 
@@ -32,15 +22,8 @@
             @include('components.header')
             @include('components.sidebar')
 
-<<<<<<< HEAD
-            <!-- Main Content -->
-            <div class="main-content">
-                @yield('main')
-            </div>
-=======
             {{-- Main Content --}}
             @yield('main')
->>>>>>> 7ce728f3b5a40b966c12bbd32c474593d4a3e292
 
             @include('components.footer')
 

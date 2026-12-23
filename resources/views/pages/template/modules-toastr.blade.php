@@ -4,12 +4,7 @@
 
 @push('style')
     <!-- CSS Libraries -->
-<<<<<<< Updated upstream
-    <link rel="stylesheet"
-        href="{{ asset('library/izitoast/dist/css/iziToast.min.css') }}">
-=======
     <link rel="stylesheet" href="{{ asset('assets/library/izitoast/dist/css/iziToast.min.css') }}">
->>>>>>> Stashed changes
 @endpush
 
 @section('main')
@@ -104,11 +99,7 @@
 
 @push('scripts')
     <!-- JS Libraies -->
-<<<<<<< Updated upstream
-    <script src="{{ asset('library/izitoast/dist/js/iziToast.min.js') }}"></script>
-=======
     <script src="{{ asset('assets/library/izitoast/dist/js/iziToast.min.js') }}"></script>
->>>>>>> Stashed changes
 
     <!-- Page Specific JS File -->
     <script src="{{ asset('js/page/modules-toastr.js') }}"></script>

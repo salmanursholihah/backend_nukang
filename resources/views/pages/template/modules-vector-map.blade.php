@@ -4,18 +4,9 @@
 
 @push('style')
     <!-- CSS Libraries -->
-<<<<<<< Updated upstream
-    <link rel="stylesheet"
-        href="{{ asset('library/izitoast/dist/css/iziToast.min.css') }}">
-    <link rel="stylesheet"
-        href="{{ asset('library/jqvmap/dist/jqvmap.min.css') }}">
-    <link rel="stylesheet"
-        href="{{ asset('library/flag-icon-css/css/flag-icon.min.css') }}">
-=======
     <link rel="stylesheet" href="{{ asset('assets/library/izitoast/dist/css/iziToast.min.css') }}">
     <link rel="stylesheet" href="{{ asset('assets/library/jqvmap/dist/jqvmap.min.css') }}">
     <link rel="stylesheet" href="{{ asset('assets/library/flag-icon-css/css/flag-icon.min.css') }}">
->>>>>>> Stashed changes
 @endpush
 
 @section('main')
@@ -91,17 +82,10 @@
 
 @push('scripts')
     <!-- JS Libraies -->
-<<<<<<< Updated upstream
-    <script src="{{ asset('library/izitoast/dist/js/iziToast.js') }}"></script>
-    <script src="{{ asset('library/jqvmap/dist/jquery.vmap.min.js') }}"></script>
-    <script src="{{ asset('library/jqvmap/dist/maps/jquery.vmap.world.js') }}"></script>
-    <script src="{{ asset('library/jqvmap/dist/maps/jquery.vmap.indonesia.js') }}"></script>
-=======
     <script src="{{ asset('assets/library/izitoast/dist/js/iziToast.js') }}"></script>
     <script src="{{ asset('assets/library/jqvmap/dist/jquery.vmap.min.js') }}"></script>
     <script src="{{ asset('assets/library/jqvmap/dist/maps/jquery.vmap.world.js') }}"></script>
     <script src="{{ asset('assets/library/jqvmap/dist/maps/jquery.vmap.indonesia.js') }}"></script>
->>>>>>> Stashed changes
 
     <!-- Page Specific JS File -->
     <script src="{{ asset('js/page/modules-vector-map.js') }}"></script>

@@ -31,4 +31,10 @@ return [
         'region' => env('AWS_DEFAULT_REGION', 'us-east-1'),
     ],
 
+
+    // Firebase Cloud Messaging HTTP v1 (service account dari Firebase Console)
+    'fcm' => [
+        'credentials' => env('FCM_CREDENTIALS', storage_path('app/firebase/service-account.json')),
+    ],
+
 ];

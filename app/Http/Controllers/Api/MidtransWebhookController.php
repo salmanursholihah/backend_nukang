@@ -143,6 +143,11 @@ class MidtransWebhookController extends Controller
                 'fraud_status'       => $fraudStatus,
             ]);
 
+            // Transaksi tip (TIP-...) diproses terpisah; jalur PAY- dan survei tidak tersentuh.
+            if (str_starts_with((string) $orderId, 'TIP-')) {
+                return $this->handleTipNotification((string) $orderId, (string) $transactionStatus, (string) $fraudStatus);
+            }
+
             // Tentukan status payment lokal
             $isPaid = in_array($transactionStatus, ['settlement', 'capture'])
                 && $fraudStatus !== 'deny';
@@ -190,12 +195,73 @@ class MidtransWebhookController extends Controller
     }
 
     // =========================================================
+    // Notifikasi tip: order_id berformat TIP-{tip_id}-{timestamp}
+    // =========================================================
+    private function handleTipNotification(string $orderId, string $transactionStatus, string $fraudStatus)
+    {
+        $tip = \App\Models\OrderTip::where('midtrans_order_id', $orderId)->first();
+
+        if (!$tip) {
+            Log::info('[Webhook] Tip tidak ditemukan untuk order_id: ' . $orderId);
+            return response()->json(['status' => 'ok']); // Midtrans tetap butuh 200
+        }
+
+        try {
+            \App\Services\TipService::applyStatus($tip->id, $transactionStatus, $fraudStatus);
+        } catch (\Throwable $e) {
+            Log::error('[Webhook] Error memproses tip: ' . $e->getMessage());
+        }
+
+        return response()->json(['status' => 'ok']);
+    }
+
+    // =========================================================
     // Saat order dibayar → buat PartnerEarning (status: pending)
     //
     // Earning status "pending" artinya: uang sudah masuk ke platform,
     // tapi tukang belum bisa tarik karena order belum selesai dikerjakan.
     // Status akan berubah ke "settled" saat order completed.
     // =========================================================
+    /**
+     * Ambil status terbaru langsung dari Midtrans.
+     * Dipakai saat webhook tidak bisa sampai ke server (mis. server lokal).
+     */
+    public function syncFromMidtrans(Payment $payment): void
+    {
+        if ($payment->status !== 'pending' || !$payment->midtrans_order_id) {
+            return;
+        }
+
+        Config::$serverKey    = config('midtrans.server_key');
+        Config::$isProduction = config('midtrans.is_production');
+
+        try {
+            $status = (object) \Midtrans\Transaction::status($payment->midtrans_order_id);
+            $transaction = $status->transaction_status ?? 'pending';
+            $fraud       = $status->fraud_status ?? 'accept';
+
+            DB::transaction(function () use ($payment, $transaction, $fraud) {
+                $locked = Payment::lockForUpdate()->find($payment->id);
+                if (!$locked || $locked->status !== 'pending') {
+                    return;
+                }
+
+                if (in_array($transaction, ['settlement', 'capture']) && $fraud !== 'deny') {
+                    $locked->update(['status' => 'paid', 'paid_at' => now()]);
+                    if ($locked->type === 'survey' && $locked->survey_id) {
+                        $this->handleSurveyPaymentPaid($locked);
+                    } elseif ($locked->order_id) {
+                        $this->handleOrderPaymentPaid($locked);
+                    }
+                } elseif (in_array($transaction, ['cancel', 'deny', 'expire'])) {
+                    $locked->update(['status' => 'failed']);
+                }
+            });
+        } catch (\Exception $e) {
+            Log::warning('[Sync] Gagal cek status Midtrans: ' . $e->getMessage());
+        }
+    }
+
     private function handleOrderPaymentPaid(Payment $payment): void
     {
         $order = Order::find($payment->order_id);
@@ -224,9 +290,8 @@ class MidtransWebhookController extends Controller
         ]);
 
         // Update status order jika masih pending (sudah dibayar → bisa diproses)
-        if ($order->status === 'pending') {
-            $order->update(['status' => 'paid']); // opsional: tambah status 'paid' di enum Order
-        }
+        // Status order sengaja tidak diubah di sini: mitra baru bisa menerima
+        // order yang masih 'pending' (JobOrderController::accept).
 
         // Notifikasi ke tukang: ada order yang sudah dibayar
         UserNotification::send(

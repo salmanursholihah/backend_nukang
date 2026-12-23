@@ -1821,6 +1821,7 @@ use App\Http\Controllers\Controller;
 use App\Models\SurveyRequest;
 use App\Models\SurveyRequestService;
 use App\Models\UserNotification;
+use App\Traits\ImageUploadTrait;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -1828,6 +1829,8 @@ use Illuminate\Support\Facades\Schema;
 
 class JobSurveyController extends Controller
 {
+    use ImageUploadTrait;
+
     // =========================================================
     // GET /api/partner/surveys
     // Daftar survey milik tukang
@@ -1875,7 +1878,10 @@ class JobSurveyController extends Controller
 
         return response()->json([
             'status' => true,
-            'data'   => $this->formatSurveyDetail($survey),
+            'data'   => $this->formatSurveyDetail($survey) + [
+                'order_paid' => $survey->order !== null && \Illuminate\Support\Facades\DB::table('payments')
+                    ->where('order_id', $survey->order->id)->where('status', 'paid')->exists(),
+            ],
         ]);
     }
 
@@ -2229,6 +2235,35 @@ class JobSurveyController extends Controller
 
             $survey->load(['customer', 'service', 'surveyServices']);
 
+            // Laporan hasil dikirim = survei selesai: catat progres 100% otomatis
+            // (kalau belum ada) supaya riwayat progres dan notifikasi customer lengkap.
+            $has100 = \App\Models\SurveyProgressReport::where('survey_request_id', $survey->id)
+                ->where('percent', 100)->exists();
+            if (!$has100) {
+                $report100 = \App\Models\SurveyProgressReport::create([
+                    'survey_request_id' => $survey->id,
+                    'tukang_id'         => $request->user()->id,
+                    'percent'           => 100,
+                    'notes'             => 'Survei selesai, laporan hasil dikirim.',
+                    'reported_at'       => now(),
+                ]);
+
+                UserNotification::create([
+                    'user_id'         => $survey->customer_id,
+                    'type'            => 'survey_progress',
+                    'title'           => 'Progres Survey 100%',
+                    'body'            => 'Survei selesai. Laporan hasil survei sedang dikirim.',
+                    'notifiable_type' => SurveyRequest::class,
+                    'notifiable_id'   => $survey->id,
+                    'data'            => json_encode([
+                        'survey_id' => $survey->id,
+                        'report_id' => $report100->id,
+                        'percent'   => 100,
+                    ]),
+                    'is_read'         => false,
+                ]);
+            }
+
             // Notifikasi ke customer
             UserNotification::create([
                 'user_id'         => $survey->customer_id,
@@ -2342,5 +2377,124 @@ class JobSurveyController extends Controller
         ] : null;
 
         return $data;
+    }
+
+    // =========================================================
+    // POST /api/partner/surveys/{id}/progress
+    // Laporan progres survei (persen + catatan + foto).
+    // Boleh dikirim berkali-kali selama status on_survey / completed.
+    // Status survei TIDAK diubah di sini.
+    // =========================================================
+    public function addProgress(Request $request, $id): JsonResponse
+    {
+        $request->validate([
+            'percent'  => 'required|integer|min:0|max:100',
+            'notes'    => 'nullable|string|max:2000',
+            'note'     => 'nullable|string|max:2000',
+            'photos'   => 'nullable|array|max:5',
+            'photos.*' => 'image|mimes:jpg,jpeg,png,webp|max:3072',
+        ]);
+
+        $survey = SurveyRequest::where('tukang_id', $request->user()->id)->findOrFail($id);
+
+        // Survei sudah dibayar customer (schedule/scheduled) tapi belum dimulai:
+        // progres pertama otomatis memulai survei (-> on_survey).
+        // 'approved' sengaja TIDAK dimasukkan karena berarti belum dibayar.
+        if (in_array($survey->status, ['schedule', 'scheduled'])) {
+            $survey->update(['status' => 'on_survey']);
+        }
+
+        if (!in_array($survey->status, ['on_survey', 'completed'])) {
+            return response()->json([
+                'status'  => false,
+                'message' => 'Laporan hanya bisa dikirim saat survey sedang berjalan (status: ' . $survey->status . ').',
+            ], 422);
+        }
+
+        $notes = $request->input('notes', $request->input('note'));
+
+        DB::beginTransaction();
+        try {
+            $report = \App\Models\SurveyProgressReport::create([
+                'survey_request_id' => $survey->id,
+                'tukang_id'         => $request->user()->id,
+                'percent'           => (int) $request->percent,
+                'notes'             => $notes,
+                'reported_at'       => now(),
+            ]);
+
+            if ($request->hasFile('photos')) {
+                foreach ($request->file('photos') as $foto) {
+                    $path = $this->uploadImage($foto, 'surveys');
+                    \App\Models\SurveyProgressPhoto::create([
+                        'survey_progress_report_id' => $report->id,
+                        'photo_path'                => $path,
+                        'photo_url'                 => asset($path),
+                    ]);
+                }
+            }
+
+            UserNotification::create([
+                'user_id'         => $survey->customer_id,
+                'type'            => 'survey_progress',
+                'title'           => 'Progres Survey ' . (int) $request->percent . '%',
+                'body'            => 'Partner mengirim laporan progres survey.',
+                'notifiable_type' => SurveyRequest::class,
+                'notifiable_id'   => $survey->id,
+                'data'            => json_encode([
+                    'survey_id' => $survey->id,
+                    'report_id' => $report->id,
+                    'percent'   => (int) $request->percent,
+                ]),
+                'is_read'         => false,
+            ]);
+
+            DB::commit();
+        } catch (\Throwable $e) {
+            DB::rollBack();
+            \Illuminate\Support\Facades\Log::error('[survey addProgress] ' . $e->getMessage(), ['survey_id' => $survey->id]);
+            return response()->json([
+                'status'  => false,
+                'message' => 'Terjadi kesalahan: ' . $e->getMessage(),
+            ], 500);
+        }
+
+        $survey->load(['customer:id,name,avatar,phone', 'service:id,name,thumbnail']);
+        $report->load('photos');
+
+        return response()->json([
+            'status'  => true,
+            'message' => 'Laporan progres berhasil dikirim.',
+            'data'    => $this->formatSurveyDetail($survey),
+            'report'  => $this->formatProgressReport($report),
+        ], 201);
+    }
+
+    // GET /api/partner/surveys/{id}/progress
+    public function progressIndex(Request $request, $id): JsonResponse
+    {
+        $survey = SurveyRequest::where('tukang_id', $request->user()->id)->findOrFail($id);
+
+        $reports = $survey->progressReports()->with('photos')->orderBy('reported_at')->orderBy('id')->get();
+
+        return response()->json([
+            'status' => true,
+            'data'   => $reports->map(fn ($r) => $this->formatProgressReport($r))->values(),
+        ]);
+    }
+
+    private function formatProgressReport(\App\Models\SurveyProgressReport $r): array
+    {
+        return [
+            'id'          => $r->id,
+            'survey_id'   => $r->survey_request_id,
+            'percent'     => (int) $r->percent,
+            'notes'       => $r->notes,
+            'reported_at' => $r->reported_at?->toDateTimeString(),
+            'photos'      => $r->photos->map(fn ($p) => [
+                'id'        => $p->id,
+                'photo_url' => $p->photo_url,
+            ])->values(),
+        ];
     }
 }
