@@ -5,6 +5,7 @@ namespace App\Models;
 // use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\SoftDeletes;
+use App\Services\ReferralService;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Laravel\Sanctum\HasApiTokens;
@@ -27,6 +28,16 @@ class User extends Authenticatable
         'is_active'         => 'boolean',
         'password'          => 'hashed',
     ];
+
+    // Setiap akun baru otomatis punya kode referral unik (7 karakter).
+    protected static function booted(): void
+    {
+        static::creating(function (User $user) {
+            if (empty($user->referral_code)) {
+                $user->referral_code = ReferralService::generateCode();
+            }
+        });
+    }
 
     // Helpers
     public function isAdmin(): bool

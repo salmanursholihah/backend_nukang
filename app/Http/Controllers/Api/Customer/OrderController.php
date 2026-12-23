@@ -31,6 +31,7 @@ class OrderController extends Controller
             'tukang.tukangProfile:user_id,photo,rating,is_verified',
             'details.service:id,name,thumbnail',
             'payment:id,order_id,status,method,amount',
+            'review:id,order_id,rating,comment',
         ])->where('customer_id', $request->user()->id);
 
         if ($request->filled('status')) {
@@ -457,6 +458,7 @@ class OrderController extends Controller
             'total_price'  => $order->total_price,
             'notes'        => $order->notes,
             'created_at'   => $order->created_at->toDateTimeString(),
+            'completed_at' => $order->completed_at?->toDateTimeString(),
             'tukang'       => $order->tukang ? [
                 'id'          => $order->tukang->id,
                 'name'        => $order->tukang->name,
@@ -479,6 +481,14 @@ class OrderController extends Controller
             'payment_status' => $order->relationLoaded('payment')
                 ? $order->payment?->status
                 : null,
+            // true kalau order ini sudah diulas (null kalau relasi tidak dimuat)
+            'has_review' => $order->relationLoaded('review')
+                ? $order->review !== null
+                : null,
+            // Dipakai Flutter (OrderModel.reviewId) untuk menyembunyikan form ulasan
+            'review_id'      => $order->relationLoaded('review') ? $order->review?->id : null,
+            'review_rating'  => $order->relationLoaded('review') ? $order->review?->rating : null,
+            'review_comment' => $order->relationLoaded('review') ? $order->review?->comment : null,
         ];
     }
 

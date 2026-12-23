@@ -7,7 +7,7 @@
     <title>Nukang - Cari Tukang Profesional Jadi Lebih Mudah</title>
     <meta name="description"
         content="Temukan tukang terpercaya untuk renovasi rumah, listrik, plumbing, AC, pengecatan, dan puluhan layanan lainnya." />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/x-icon" href="{{ asset('favicon.ico') }}" />
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -34,7 +34,7 @@
                 </ul>
                 <div class="nav-actions">
                     <a href="{{ route('login') }}" class="btn btn-outline btn-small">Masuk</a>
-                    <a href="{{ route('register') }}" class="btn btn-primary btn-small">Daftar</a>
+                    <a href="#mitra" class="btn btn-primary btn-small">Daftar</a>
                 </div>
             </div>
 

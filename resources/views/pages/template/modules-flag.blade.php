@@ -39,11 +39,7 @@
                                                 Afghanistan
                                             </div>
                                             <img class="img-fluid"
-<<<<<<< Updated upstream
-                                                src="{{ asset('library/flag-icon-css/flags/4x3/af.svg') }}"
-=======
                                                 src="{{ asset('assets/library/flag-icon-css/flags/4x3/af.svg') }}"
->>>>>>> Stashed changes
                                                 alt="Afghanistan Flag">
                                         </div>
                                     </div>
@@ -54,11 +50,7 @@
                                                 Aland Islands
                                             </div>
                                             <img class="img-fluid"
-<<<<<<< Updated upstream
-                                                src="{{ asset('library/flag-icon-css/flags/4x3/ax.svg') }}"
-=======
                                                 src="{{ asset('assets/library/flag-icon-css/flags/4x3/ax.svg') }}"
->>>>>>> Stashed changes
                                                 alt="Aland Islands Flag">
                                         </div>
                                     </div>
@@ -69,11 +61,7 @@
                                                 Albania
                                             </div>
                                             <img class="img-fluid"
-<<<<<<< Updated upstream
-                                                src="{{ asset('library/flag-icon-css/flags/4x3/al.svg') }}"
-=======
                                                 src="{{ asset('assets/library/flag-icon-css/flags/4x3/al.svg') }}"
->>>>>>> Stashed changes
                                                 alt="Albania Flag">
                                         </div>
                                     </div>
@@ -84,11 +72,7 @@
                                                 Algeria
                                             </div>
                                             <img class="img-fluid"
-<<<<<<< Updated upstream
-                                                src="{{ asset('library/flag-icon-css/flags/4x3/dz.svg') }}"
-=======
                                                 src="{{ asset('assets/library/flag-icon-css/flags/4x3/dz.svg') }}"
->>>>>>> Stashed changes
                                                 alt="Algeria Flag">
                                         </div>
                                     </div>
@@ -99,11 +83,7 @@
                                                 American Samoa
                                             </div>
                                             <img class="img-fluid"
-<<<<<<< Updated upstream
-                                                src="{{ asset('library/flag-icon-css/flags/4x3/as.svg') }}"
-=======
                                                 src="{{ asset('assets/library/flag-icon-css/flags/4x3/as.svg') }}"
->>>>>>> Stashed changes
                                                 alt="American Samoa Flag">
                                         </div>
                                     </div>
@@ -114,11 +94,7 @@
                                                 Andorra
                                             </div>
                                             <img class="img-fluid"
-<<<<<<< Updated upstream
-                                                src="{{ asset('library/flag-icon-css/flags/4x3/ad.svg') }}"
-=======
                                                 src="{{ asset('assets/library/flag-icon-css/flags/4x3/ad.svg') }}"
->>>>>>> Stashed changes
                                                 alt="Andorra Flag">
                                         </div>
                                     </div>
@@ -129,11 +105,7 @@
                                                 Angola
                                             </div>
                                             <img class="img-fluid"
-<<<<<<< Updated upstream
-                                                src="{{ asset('library/flag-icon-css/flags/4x3/ao.svg') }}"
-=======
                                                 src="{{ asset('assets/library/flag-icon-css/flags/4x3/ao.svg') }}"
->>>>>>> Stashed changes
                                                 alt="Angola Flag">
                                         </div>
                                     </div>
@@ -144,11 +116,7 @@
                                                 Anguilla
                                             </div>
                                             <img class="img-fluid"
-<<<<<<< Updated upstream
-                                                src="{{ asset('library/flag-icon-css/flags/4x3/ai.svg') }}"
-=======
                                                 src="{{ asset('assets/library/flag-icon-css/flags/4x3/ai.svg') }}"
->>>>>>> Stashed changes
                                                 alt="Anguilla Flag">
                                         </div>
                                     </div>
@@ -160,11 +128,7 @@
                                                 Antigua and Barbuda
                                             </div>
                                             <img class="img-fluid"
-<<<<<<< Updated upstream
-                                                src="{{ asset('library/flag-icon-css/flags/4x3/ag.svg') }}"
-=======
                                                 src="{{ asset('assets/library/flag-icon-css/flags/4x3/ag.svg') }}"
->>>>>>> Stashed changes
                                                 alt="Antigua and Barbuda Flag">
                                         </div>
                                     </div>
@@ -175,11 +139,7 @@
                                                 Argentina
                                             </div>
                                             <img class="img-fluid"
-<<<<<<< Updated upstream
-                                                src="{{ asset('library/flag-icon-css/flags/4x3/ar.svg') }}"
-=======
                                                 src="{{ asset('assets/library/flag-icon-css/flags/4x3/ar.svg') }}"
->>>>>>> Stashed changes
                                                 alt="Argentina Flag">
                                         </div>
                                     </div>
@@ -190,11 +150,7 @@
                                                 Armenia
                                             </div>
                                             <img class="img-fluid"
-<<<<<<< Updated upstream
-                                                src="{{ asset('library/flag-icon-css/flags/4x3/am.svg') }}"
-=======
                                                 src="{{ asset('assets/library/flag-icon-css/flags/4x3/am.svg') }}"
->>>>>>> Stashed changes
                                                 alt="Armenia Flag">
                                         </div>
                                     </div>
@@ -205,11 +161,7 @@
                                                 Aruba
                                             </div>
                                             <img class="img-fluid"
-<<<<<<< Updated upstream
-                                                src="{{ asset('library/flag-icon-css/flags/4x3/aw.svg') }}"
-=======
                                                 src="{{ asset('assets/library/flag-icon-css/flags/4x3/aw.svg') }}"
->>>>>>> Stashed changes
                                                 alt="Aruba Flag">
                                         </div>
                                     </div>
@@ -220,11 +172,7 @@
                                                 Australia
                                             </div>
                                             <img class="img-fluid"
-<<<<<<< Updated upstream
-                                                src="{{ asset('library/flag-icon-css/flags/4x3/au.svg') }}"
-=======
                                                 src="{{ asset('assets/library/flag-icon-css/flags/4x3/au.svg') }}"
->>>>>>> Stashed changes
                                                 alt="Australia Flag">
                                         </div>
                                     </div>
@@ -235,11 +183,7 @@
                                                 Austria
                                             </div>
                                             <img class="img-fluid"
-<<<<<<< Updated upstream
-                                                src="{{ asset('library/flag-icon-css/flags/4x3/at.svg') }}"
-=======
                                                 src="{{ asset('assets/library/flag-icon-css/flags/4x3/at.svg') }}"
->>>>>>> Stashed changes
                                                 alt="Austria Flag">
                                         </div>
                                     </div>
@@ -250,11 +194,7 @@
                                                 Azerbaijan
                                             </div>
                                             <img class="img-fluid"
-<<<<<<< Updated upstream
-                                                src="{{ asset('library/flag-icon-css/flags/4x3/az.svg') }}"
-=======
                                                 src="{{ asset('assets/library/flag-icon-css/flags/4x3/az.svg') }}"
->>>>>>> Stashed changes
                                                 alt="Azerbaijan Flag">
                                         </div>
                                     </div>
@@ -265,11 +205,7 @@
                                                 Bahamas
                                             </div>
                                             <img class="img-fluid"
-<<<<<<< Updated upstream
-                                                src="{{ asset('library/flag-icon-css/flags/4x3/bs.svg') }}"
-=======
                                                 src="{{ asset('assets/library/flag-icon-css/flags/4x3/bs.svg') }}"
->>>>>>> Stashed changes
                                                 alt="Bahamas Flag">
                                         </div>
                                     </div>
@@ -280,11 +216,7 @@
                                                 Bahrain
                                             </div>
                                             <img class="img-fluid"
-<<<<<<< Updated upstream
-                                                src="{{ asset('library/flag-icon-css/flags/4x3/bh.svg') }}"
-=======
                                                 src="{{ asset('assets/library/flag-icon-css/flags/4x3/bh.svg') }}"
->>>>>>> Stashed changes
                                                 alt="Bahrain Flag">
                                         </div>
                                     </div>
@@ -295,11 +227,7 @@
                                                 Bangladesh
                                             </div>
                                             <img class="img-fluid"
-<<<<<<< Updated upstream
-                                                src="{{ asset('library/flag-icon-css/flags/4x3/bd.svg') }}"
-=======
                                                 src="{{ asset('assets/library/flag-icon-css/flags/4x3/bd.svg') }}"
->>>>>>> Stashed changes
                                                 alt="Bangladesh Flag">
                                         </div>
                                     </div>
@@ -310,11 +238,7 @@
                                                 Barbados
                                             </div>
                                             <img class="img-fluid"
-<<<<<<< Updated upstream
-                                                src="{{ asset('library/flag-icon-css/flags/4x3/bb.svg') }}"
-=======
                                                 src="{{ asset('assets/library/flag-icon-css/flags/4x3/bb.svg') }}"
->>>>>>> Stashed changes
                                                 alt="Barbados Flag">
                                         </div>
                                     </div>
@@ -325,11 +249,7 @@
                                                 Belarus
                                             </div>
                                             <img class="img-fluid"
-<<<<<<< Updated upstream
-                                                src="{{ asset('library/flag-icon-css/flags/4x3/by.svg') }}"
-=======
                                                 src="{{ asset('assets/library/flag-icon-css/flags/4x3/by.svg') }}"
->>>>>>> Stashed changes
                                                 alt="Belarus Flag">
                                         </div>
                                     </div>
@@ -340,11 +260,7 @@
                                                 Belgium
                                             </div>
                                             <img class="img-fluid"
-<<<<<<< Updated upstream
-                                                src="{{ asset('library/flag-icon-css/flags/4x3/be.svg') }}"
-=======
                                                 src="{{ asset('assets/library/flag-icon-css/flags/4x3/be.svg') }}"
->>>>>>> Stashed changes
                                                 alt="Belgium Flag">
                                         </div>
                                     </div>
@@ -355,11 +271,7 @@
                                                 Belize
                                             </div>
                                             <img class="img-fluid"
-<<<<<<< Updated upstream
-                                                src="{{ asset('library/flag-icon-css/flags/4x3/bz.svg') }}"
-=======
                                                 src="{{ asset('assets/library/flag-icon-css/flags/4x3/bz.svg') }}"
->>>>>>> Stashed changes
                                                 alt="Belize Flag">
                                         </div>
                                     </div>
@@ -370,11 +282,7 @@
                                                 Benin
                                             </div>
                                             <img class="img-fluid"
-<<<<<<< Updated upstream
-                                                src="{{ asset('library/flag-icon-css/flags/4x3/bj.svg') }}"
-=======
                                                 src="{{ asset('assets/library/flag-icon-css/flags/4x3/bj.svg') }}"
->>>>>>> Stashed changes
                                                 alt="Benin Flag">
                                         </div>
                                     </div>
@@ -385,11 +293,7 @@
                                                 Bermuda
                                             </div>
                                             <img class="img-fluid"
-<<<<<<< Updated upstream
-                                                src="{{ asset('library/flag-icon-css/flags/4x3/bm.svg') }}"
-=======
                                                 src="{{ asset('assets/library/flag-icon-css/flags/4x3/bm.svg') }}"
->>>>>>> Stashed changes
                                                 alt="Bermuda Flag">
                                         </div>
                                     </div>
@@ -400,11 +304,7 @@
                                                 Bhutan
                                             </div>
                                             <img class="img-fluid"
-<<<<<<< Updated upstream
-                                                src="{{ asset('library/flag-icon-css/flags/4x3/bt.svg') }}"
-=======
                                                 src="{{ asset('assets/library/flag-icon-css/flags/4x3/bt.svg') }}"
->>>>>>> Stashed changes
                                                 alt="Bhutan Flag">
                                         </div>
                                     </div>
@@ -416,11 +316,7 @@
                                                 Bolivia (Plurinational State of)
                                             </div>
                                             <img class="img-fluid"
-<<<<<<< Updated upstream
-                                                src="{{ asset('library/flag-icon-css/flags/4x3/bo.svg') }}"
-=======
                                                 src="{{ asset('assets/library/flag-icon-css/flags/4x3/bo.svg') }}"
->>>>>>> Stashed changes
                                                 alt="Bolivia (Plurinational State of) Flag">
                                         </div>
                                     </div>
@@ -432,11 +328,7 @@
                                                 Bonaire, Sint Eustatius and Saba
                                             </div>
                                             <img class="img-fluid"
-<<<<<<< Updated upstream
-                                                src="{{ asset('library/flag-icon-css/flags/4x3/bq.svg') }}"
-=======
                                                 src="{{ asset('assets/library/flag-icon-css/flags/4x3/bq.svg') }}"
->>>>>>> Stashed changes
                                                 alt="Bonaire, Sint Eustatius and Saba Flag">
                                         </div>
                                     </div>
@@ -447,11 +339,7 @@
                                                 Bosnia and Herzegovina
                                             </div>
                                             <img class="img-fluid"
-<<<<<<< Updated upstream
-                                                src="{{ asset('library/flag-icon-css/flags/4x3/ba.svg') }}"
-=======
                                                 src="{{ asset('assets/library/flag-icon-css/flags/4x3/ba.svg') }}"
->>>>>>> Stashed changes
                                                 alt="Bosnia and Herzegovina Flag">
                                         </div>
                                     </div>
@@ -462,11 +350,7 @@
                                                 Botswana
                                             </div>
                                             <img class="img-fluid"
-<<<<<<< Updated upstream
-                                                src="{{ asset('library/flag-icon-css/flags/4x3/bw.svg') }}"
-=======
                                                 src="{{ asset('assets/library/flag-icon-css/flags/4x3/bw.svg') }}"
->>>>>>> Stashed changes
                                                 alt="Botswana Flag">
                                         </div>
                                     </div>
@@ -477,11 +361,7 @@
                                                 Brazil
                                             </div>
                                             <img class="img-fluid"
-<<<<<<< Updated upstream
-                                                src="{{ asset('library/flag-icon-css/flags/4x3/br.svg') }}"
-=======
                                                 src="{{ asset('assets/library/flag-icon-css/flags/4x3/br.svg') }}"
->>>>>>> Stashed changes
                                                 alt="Brazil Flag">
                                         </div>
                                     </div>
@@ -493,11 +373,7 @@
                                                 British Indian Ocean Territory
                                             </div>
                                             <img class="img-fluid"
-<<<<<<< Updated upstream
-                                                src="{{ asset('library/flag-icon-css/flags/4x3/io.svg') }}"
-=======
                                                 src="{{ asset('assets/library/flag-icon-css/flags/4x3/io.svg') }}"
->>>>>>> Stashed changes
                                                 alt="British Indian Ocean Territory Flag">
                                         </div>
                                     </div>
@@ -508,11 +384,7 @@
                                                 Brunei Darussalam
                                             </div>
                                             <img class="img-fluid"
-<<<<<<< Updated upstream
-                                                src="{{ asset('library/flag-icon-css/flags/4x3/bn.svg') }}"
-=======
                                                 src="{{ asset('assets/library/flag-icon-css/flags/4x3/bn.svg') }}"
->>>>>>> Stashed changes
                                                 alt="Brunei Darussalam Flag">
                                         </div>
                                     </div>
@@ -523,11 +395,7 @@
                                                 Bulgaria
                                             </div>
                                             <img class="img-fluid"
-<<<<<<< Updated upstream
-                                                src="{{ asset('library/flag-icon-css/flags/4x3/bg.svg') }}"
-=======
                                                 src="{{ asset('assets/library/flag-icon-css/flags/4x3/bg.svg') }}"
->>>>>>> Stashed changes
                                                 alt="Bulgaria Flag">
                                         </div>
                                     </div>
@@ -538,11 +406,7 @@
                                                 Burkina Faso
                                             </div>
                                             <img class="img-fluid"
-<<<<<<< Updated upstream
-                                                src="{{ asset('library/flag-icon-css/flags/4x3/bf.svg') }}"
-=======
                                                 src="{{ asset('assets/library/flag-icon-css/flags/4x3/bf.svg') }}"
->>>>>>> Stashed changes
                                                 alt="Burkina Faso Flag">
                                         </div>
                                     </div>
@@ -553,11 +417,7 @@
                                                 Burundi
                                             </div>
                                             <img class="img-fluid"
-<<<<<<< Updated upstream
-                                                src="{{ asset('library/flag-icon-css/flags/4x3/bi.svg') }}"
-=======
                                                 src="{{ asset('assets/library/flag-icon-css/flags/4x3/bi.svg') }}"
->>>>>>> Stashed changes
                                                 alt="Burundi Flag">
                                         </div>
                                     </div>
@@ -568,11 +428,7 @@
                                                 Cabo Verde
                                             </div>
                                             <img class="img-fluid"
-<<<<<<< Updated upstream
-                                                src="{{ asset('library/flag-icon-css/flags/4x3/cv.svg') }}"
-=======
                                                 src="{{ asset('assets/library/flag-icon-css/flags/4x3/cv.svg') }}"
->>>>>>> Stashed changes
                                                 alt="Cabo Verde Flag">
                                         </div>
                                     </div>
@@ -583,11 +439,7 @@
                                                 Cambodia
                                             </div>
                                             <img class="img-fluid"
-<<<<<<< Updated upstream
-                                                src="{{ asset('library/flag-icon-css/flags/4x3/kh.svg') }}"
-=======
                                                 src="{{ asset('assets/library/flag-icon-css/flags/4x3/kh.svg') }}"
->>>>>>> Stashed changes
                                                 alt="Cambodia Flag">
                                         </div>
                                     </div>
@@ -598,11 +450,7 @@
                                                 Cameroon
                                             </div>
                                             <img class="img-fluid"
-<<<<<<< Updated upstream
-                                                src="{{ asset('library/flag-icon-css/flags/4x3/cm.svg') }}"
-=======
                                                 src="{{ asset('assets/library/flag-icon-css/flags/4x3/cm.svg') }}"
->>>>>>> Stashed changes
                                                 alt="Cameroon Flag">
                                         </div>
                                     </div>
@@ -613,11 +461,7 @@
                                                 Canada
                                             </div>
                                             <img class="img-fluid"
-<<<<<<< Updated upstream
-                                                src="{{ asset('library/flag-icon-css/flags/4x3/ca.svg') }}"
-=======
                                                 src="{{ asset('assets/library/flag-icon-css/flags/4x3/ca.svg') }}"
->>>>>>> Stashed changes
                                                 alt="Canada Flag">
                                         </div>
                                     </div>
@@ -628,11 +472,7 @@
                                                 Cayman Islands
                                             </div>
                                             <img class="img-fluid"
-<<<<<<< Updated upstream
-                                                src="{{ asset('library/flag-icon-css/flags/4x3/ky.svg') }}"
-=======
                                                 src="{{ asset('assets/library/flag-icon-css/flags/4x3/ky.svg') }}"
->>>>>>> Stashed changes
                                                 alt="Cayman Islands Flag">
                                         </div>
                                     </div>
@@ -644,11 +484,7 @@
                                                 Central African Republic
                                             </div>
                                             <img class="img-fluid"
-<<<<<<< Updated upstream
-                                                src="{{ asset('library/flag-icon-css/flags/4x3/cf.svg') }}"
-=======
                                                 src="{{ asset('assets/library/flag-icon-css/flags/4x3/cf.svg') }}"
->>>>>>> Stashed changes
                                                 alt="Central African Republic Flag">
                                         </div>
                                     </div>
@@ -659,11 +495,7 @@
                                                 Chad
                                             </div>
                                             <img class="img-fluid"
-<<<<<<< Updated upstream
-                                                src="{{ asset('library/flag-icon-css/flags/4x3/td.svg') }}"
-=======
                                                 src="{{ asset('assets/library/flag-icon-css/flags/4x3/td.svg') }}"
->>>>>>> Stashed changes
                                                 alt="Chad Flag">
                                         </div>
                                     </div>
@@ -674,11 +506,7 @@
                                                 Chile
                                             </div>
                                             <img class="img-fluid"
-<<<<<<< Updated upstream
-                                                src="{{ asset('library/flag-icon-css/flags/4x3/cl.svg') }}"
-=======
                                                 src="{{ asset('assets/library/flag-icon-css/flags/4x3/cl.svg') }}"
->>>>>>> Stashed changes
                                                 alt="Chile Flag">
                                         </div>
                                     </div>
@@ -689,11 +517,7 @@
                                                 China
                                             </div>
                                             <img class="img-fluid"
-<<<<<<< Updated upstream
-                                                src="{{ asset('library/flag-icon-css/flags/4x3/cn.svg') }}"
-=======
                                                 src="{{ asset('assets/library/flag-icon-css/flags/4x3/cn.svg') }}"
->>>>>>> Stashed changes
                                                 alt="China Flag">
                                         </div>
                                     </div>
@@ -704,11 +528,7 @@
                                                 Christmas Island
                                             </div>
                                             <img class="img-fluid"
-<<<<<<< Updated upstream
-                                                src="{{ asset('library/flag-icon-css/flags/4x3/cx.svg') }}"
-=======
                                                 src="{{ asset('assets/library/flag-icon-css/flags/4x3/cx.svg') }}"
->>>>>>> Stashed changes
                                                 alt="Christmas Island Flag">
                                         </div>
                                     </div>
@@ -719,11 +539,7 @@
                                                 Cocos (Keeling) Islands
                                             </div>
                                             <img class="img-fluid"
-<<<<<<< Updated upstream
-                                                src="{{ asset('library/flag-icon-css/flags/4x3/cc.svg') }}"
-=======
                                                 src="{{ asset('assets/library/flag-icon-css/flags/4x3/cc.svg') }}"
->>>>>>> Stashed changes
                                                 alt="Cocos (Keeling) Islands Flag">
                                         </div>
                                     </div>
@@ -734,11 +550,7 @@
                                                 Colombia
                                             </div>
                                             <img class="img-fluid"
-<<<<<<< Updated upstream
-                                                src="{{ asset('library/flag-icon-css/flags/4x3/co.svg') }}"
-=======
                                                 src="{{ asset('assets/library/flag-icon-css/flags/4x3/co.svg') }}"
->>>>>>> Stashed changes
                                                 alt="Colombia Flag">
                                         </div>
                                     </div>
@@ -749,11 +561,7 @@
                                                 Comoros
                                             </div>
                                             <img class="img-fluid"
-<<<<<<< Updated upstream
-                                                src="{{ asset('library/flag-icon-css/flags/4x3/km.svg') }}"
-=======
                                                 src="{{ asset('assets/library/flag-icon-css/flags/4x3/km.svg') }}"
->>>>>>> Stashed changes
                                                 alt="Comoros Flag">
                                         </div>
                                     </div>
@@ -764,11 +572,7 @@
                                                 Cook Islands
                                             </div>
                                             <img class="img-fluid"
-<<<<<<< Updated upstream
-                                                src="{{ asset('library/flag-icon-css/flags/4x3/ck.svg') }}"
-=======
                                                 src="{{ asset('assets/library/flag-icon-css/flags/4x3/ck.svg') }}"
->>>>>>> Stashed changes
                                                 alt="Cook Islands Flag">
                                         </div>
                                     </div>
@@ -779,11 +583,7 @@
                                                 Costa Rica
                                             </div>
                                             <img class="img-fluid"
-<<<<<<< Updated upstream
-                                                src="{{ asset('library/flag-icon-css/flags/4x3/cr.svg') }}"
-=======
                                                 src="{{ asset('assets/library/flag-icon-css/flags/4x3/cr.svg') }}"
->>>>>>> Stashed changes
                                                 alt="Costa Rica Flag">
                                         </div>
                                     </div>
@@ -794,11 +594,7 @@
                                                 Croatia
                                             </div>
                                             <img class="img-fluid"
-<<<<<<< Updated upstream
-                                                src="{{ asset('library/flag-icon-css/flags/4x3/hr.svg') }}"
-=======
                                                 src="{{ asset('assets/library/flag-icon-css/flags/4x3/hr.svg') }}"
->>>>>>> Stashed changes
                                                 alt="Croatia Flag">
                                         </div>
                                     </div>
@@ -809,11 +605,7 @@
                                                 Cuba
                                             </div>
                                             <img class="img-fluid"
-<<<<<<< Updated upstream
-                                                src="{{ asset('library/flag-icon-css/flags/4x3/cu.svg') }}"
-=======
                                                 src="{{ asset('assets/library/flag-icon-css/flags/4x3/cu.svg') }}"
->>>>>>> Stashed changes
                                                 alt="Cuba Flag">
                                         </div>
                                     </div>
@@ -824,11 +616,7 @@
                                                 Curaçao
                                             </div>
                                             <img class="img-fluid"
-<<<<<<< Updated upstream
-                                                src="{{ asset('library/flag-icon-css/flags/4x3/cw.svg') }}"
-=======
                                                 src="{{ asset('assets/library/flag-icon-css/flags/4x3/cw.svg') }}"
->>>>>>> Stashed changes
                                                 alt="Curaçao Flag">
                                         </div>
                                     </div>
@@ -839,11 +627,7 @@
                                                 Cyprus
                                             </div>
                                             <img class="img-fluid"
-<<<<<<< Updated upstream
-                                                src="{{ asset('library/flag-icon-css/flags/4x3/cy.svg') }}"
-=======
                                                 src="{{ asset('assets/library/flag-icon-css/flags/4x3/cy.svg') }}"
->>>>>>> Stashed changes
                                                 alt="Cyprus Flag">
                                         </div>
                                     </div>
@@ -854,11 +638,7 @@
                                                 Czech Republic
                                             </div>
                                             <img class="img-fluid"
-<<<<<<< Updated upstream
-                                                src="{{ asset('library/flag-icon-css/flags/4x3/cz.svg') }}"
-=======
                                                 src="{{ asset('assets/library/flag-icon-css/flags/4x3/cz.svg') }}"
->>>>>>> Stashed changes
                                                 alt="Czech Republic Flag">
                                         </div>
                                     </div>
@@ -869,11 +649,7 @@
                                                 Côte d&#39;Ivoire
                                             </div>
                                             <img class="img-fluid"
-<<<<<<< Updated upstream
-                                                src="{{ asset('library/flag-icon-css/flags/4x3/ci.svg') }}"
-=======
                                                 src="{{ asset('assets/library/flag-icon-css/flags/4x3/ci.svg') }}"
->>>>>>> Stashed changes
                                                 alt="Côte d&#39;Ivoire Flag">
                                         </div>
                                     </div>
@@ -885,11 +661,7 @@
                                                 Democratic Republic of the Congo
                                             </div>
                                             <img class="img-fluid"
-<<<<<<< Updated upstream
-                                                src="{{ asset('library/flag-icon-css/flags/4x3/cd.svg') }}"
-=======
                                                 src="{{ asset('assets/library/flag-icon-css/flags/4x3/cd.svg') }}"
->>>>>>> Stashed changes
                                                 alt="Democratic Republic of the Congo Flag">
                                         </div>
                                     </div>
@@ -900,11 +672,7 @@
                                                 Denmark
                                             </div>
                                             <img class="img-fluid"
-<<<<<<< Updated upstream
-                                                src="{{ asset('library/flag-icon-css/flags/4x3/dk.svg') }}"
-=======
                                                 src="{{ asset('assets/library/flag-icon-css/flags/4x3/dk.svg') }}"
->>>>>>> Stashed changes
                                                 alt="Denmark Flag">
                                         </div>
                                     </div>
@@ -915,11 +683,7 @@
                                                 Djibouti
                                             </div>
                                             <img class="img-fluid"
-<<<<<<< Updated upstream
-                                                src="{{ asset('library/flag-icon-css/flags/4x3/dj.svg') }}"
-=======
                                                 src="{{ asset('assets/library/flag-icon-css/flags/4x3/dj.svg') }}"
->>>>>>> Stashed changes
                                                 alt="Djibouti Flag">
                                         </div>
                                     </div>
@@ -930,11 +694,7 @@
                                                 Dominica
                                             </div>
                                             <img class="img-fluid"
-<<<<<<< Updated upstream
-                                                src="{{ asset('library/flag-icon-css/flags/4x3/dm.svg') }}"
-=======
                                                 src="{{ asset('assets/library/flag-icon-css/flags/4x3/dm.svg') }}"
->>>>>>> Stashed changes
                                                 alt="Dominica Flag">
                                         </div>
                                     </div>
@@ -946,11 +706,7 @@
                                                 Dominican Republic
                                             </div>
                                             <img class="img-fluid"
-<<<<<<< Updated upstream
-                                                src="{{ asset('library/flag-icon-css/flags/4x3/do.svg') }}"
-=======
                                                 src="{{ asset('assets/library/flag-icon-css/flags/4x3/do.svg') }}"
->>>>>>> Stashed changes
                                                 alt="Dominican Republic Flag">
                                         </div>
                                     </div>
@@ -961,11 +717,7 @@
                                                 Ecuador
                                             </div>
                                             <img class="img-fluid"
-<<<<<<< Updated upstream
-                                                src="{{ asset('library/flag-icon-css/flags/4x3/ec.svg') }}"
-=======
                                                 src="{{ asset('assets/library/flag-icon-css/flags/4x3/ec.svg') }}"
->>>>>>> Stashed changes
                                                 alt="Ecuador Flag">
                                         </div>
                                     </div>
@@ -976,11 +728,7 @@
                                                 Egypt
                                             </div>
                                             <img class="img-fluid"
-<<<<<<< Updated upstream
-                                                src="{{ asset('library/flag-icon-css/flags/4x3/eg.svg') }}"
-=======
                                                 src="{{ asset('assets/library/flag-icon-css/flags/4x3/eg.svg') }}"
->>>>>>> Stashed changes
                                                 alt="Egypt Flag">
                                         </div>
                                     </div>
@@ -991,11 +739,7 @@
                                                 El Salvador
                                             </div>
                                             <img class="img-fluid"
-<<<<<<< Updated upstream
-                                                src="{{ asset('library/flag-icon-css/flags/4x3/sv.svg') }}"
-=======
                                                 src="{{ asset('assets/library/flag-icon-css/flags/4x3/sv.svg') }}"
->>>>>>> Stashed changes
                                                 alt="El Salvador Flag">
                                         </div>
                                     </div>
@@ -1006,11 +750,7 @@
                                                 Equatorial Guinea
                                             </div>
                                             <img class="img-fluid"
-<<<<<<< Updated upstream
-                                                src="{{ asset('library/flag-icon-css/flags/4x3/gq.svg') }}"
-=======
                                                 src="{{ asset('assets/library/flag-icon-css/flags/4x3/gq.svg') }}"
->>>>>>> Stashed changes
                                                 alt="Equatorial Guinea Flag">
                                         </div>
                                     </div>
@@ -1021,11 +761,7 @@
                                                 Eritrea
                                             </div>
                                             <img class="img-fluid"
-<<<<<<< Updated upstream
-                                                src="{{ asset('library/flag-icon-css/flags/4x3/er.svg') }}"
-=======
                                                 src="{{ asset('assets/library/flag-icon-css/flags/4x3/er.svg') }}"
->>>>>>> Stashed changes
                                                 alt="Eritrea Flag">
                                         </div>
                                     </div>
@@ -1036,11 +772,7 @@
                                                 Estonia
                                             </div>
                                             <img class="img-fluid"
-<<<<<<< Updated upstream
-                                                src="{{ asset('library/flag-icon-css/flags/4x3/ee.svg') }}"
-=======
                                                 src="{{ asset('assets/library/flag-icon-css/flags/4x3/ee.svg') }}"
->>>>>>> Stashed changes
                                                 alt="Estonia Flag">
                                         </div>
                                     </div>
@@ -1051,11 +783,7 @@
                                                 Ethiopia
                                             </div>
                                             <img class="img-fluid"
-<<<<<<< Updated upstream
-                                                src="{{ asset('library/flag-icon-css/flags/4x3/et.svg') }}"
-=======
                                                 src="{{ asset('assets/library/flag-icon-css/flags/4x3/et.svg') }}"
->>>>>>> Stashed changes
                                                 alt="Ethiopia Flag">
                                         </div>
                                     </div>
@@ -1066,11 +794,7 @@
                                                 Falkland Islands
                                             </div>
                                             <img class="img-fluid"
-<<<<<<< Updated upstream
-                                                src="{{ asset('library/flag-icon-css/flags/4x3/fk.svg') }}"
-=======
                                                 src="{{ asset('assets/library/flag-icon-css/flags/4x3/fk.svg') }}"
->>>>>>> Stashed changes
                                                 alt="Falkland Islands Flag">
                                         </div>
                                     </div>
@@ -1081,11 +805,7 @@
                                                 Faroe Islands
                                             </div>
                                             <img class="img-fluid"
-<<<<<<< Updated upstream
-                                                src="{{ asset('library/flag-icon-css/flags/4x3/fo.svg') }}"
-=======
                                                 src="{{ asset('assets/library/flag-icon-css/flags/4x3/fo.svg') }}"
->>>>>>> Stashed changes
                                                 alt="Faroe Islands Flag">
                                         </div>
                                     </div>
@@ -1097,11 +817,7 @@
                                                 Federated States of Micronesia
                                             </div>
                                             <img class="img-fluid"
-<<<<<<< Updated upstream
-                                                src="{{ asset('library/flag-icon-css/flags/4x3/fm.svg') }}"
-=======
                                                 src="{{ asset('assets/library/flag-icon-css/flags/4x3/fm.svg') }}"
->>>>>>> Stashed changes
                                                 alt="Federated States of Micronesia Flag">
                                         </div>
                                     </div>
@@ -1112,11 +828,7 @@
                                                 Fiji
                                             </div>
                                             <img class="img-fluid"
-<<<<<<< Updated upstream
-                                                src="{{ asset('library/flag-icon-css/flags/4x3/fj.svg') }}"
-=======
                                                 src="{{ asset('assets/library/flag-icon-css/flags/4x3/fj.svg') }}"
->>>>>>> Stashed changes
                                                 alt="Fiji Flag">
                                         </div>
                                     </div>
@@ -1127,11 +839,7 @@
                                                 Finland
                                             </div>
                                             <img class="img-fluid"
-<<<<<<< Updated upstream
-                                                src="{{ asset('library/flag-icon-css/flags/4x3/fi.svg') }}"
-=======
                                                 src="{{ asset('assets/library/flag-icon-css/flags/4x3/fi.svg') }}"
->>>>>>> Stashed changes
                                                 alt="Finland Flag">
                                         </div>
                                     </div>
@@ -1143,11 +851,7 @@
                                                 Former Yugoslav Republic of Macedonia
                                             </div>
                                             <img class="img-fluid"
-<<<<<<< Updated upstream
-                                                src="{{ asset('library/flag-icon-css/flags/4x3/mk.svg') }}"
-=======
                                                 src="{{ asset('assets/library/flag-icon-css/flags/4x3/mk.svg') }}"
->>>>>>> Stashed changes
                                                 alt="Former Yugoslav Republic of Macedonia Flag">
                                         </div>
                                     </div>
@@ -1158,11 +862,7 @@
                                                 France
                                             </div>
                                             <img class="img-fluid"
-<<<<<<< Updated upstream
-                                                src="{{ asset('library/flag-icon-css/flags/4x3/fr.svg') }}"
-=======
                                                 src="{{ asset('assets/library/flag-icon-css/flags/4x3/fr.svg') }}"
->>>>>>> Stashed changes
                                                 alt="France Flag">
                                         </div>
                                     </div>
@@ -1173,11 +873,7 @@
                                                 French Guiana
                                             </div>
                                             <img class="img-fluid"
-<<<<<<< Updated upstream
-                                                src="{{ asset('library/flag-icon-css/flags/4x3/gf.svg') }}"
-=======
                                                 src="{{ asset('assets/library/flag-icon-css/flags/4x3/gf.svg') }}"
->>>>>>> Stashed changes
                                                 alt="French Guiana Flag">
                                         </div>
                                     </div>
@@ -1188,11 +884,7 @@
                                                 French Polynesia
                                             </div>
                                             <img class="img-fluid"
-<<<<<<< Updated upstream
-                                                src="{{ asset('library/flag-icon-css/flags/4x3/pf.svg') }}"
-=======
                                                 src="{{ asset('assets/library/flag-icon-css/flags/4x3/pf.svg') }}"
->>>>>>> Stashed changes
                                                 alt="French Polynesia Flag">
                                         </div>
                                     </div>
@@ -1204,11 +896,7 @@
                                                 French Southern Territories
                                             </div>
                                             <img class="img-fluid"
-<<<<<<< Updated upstream
-                                                src="{{ asset('library/flag-icon-css/flags/4x3/tf.svg') }}"
-=======
                                                 src="{{ asset('assets/library/flag-icon-css/flags/4x3/tf.svg') }}"
->>>>>>> Stashed changes
                                                 alt="French Southern Territories Flag">
                                         </div>
                                     </div>
@@ -1219,11 +907,7 @@
                                                 Gabon
                                             </div>
                                             <img class="img-fluid"
-<<<<<<< Updated upstream
-                                                src="{{ asset('library/flag-icon-css/flags/4x3/ga.svg') }}"
-=======
                                                 src="{{ asset('assets/library/flag-icon-css/flags/4x3/ga.svg') }}"
->>>>>>> Stashed changes
                                                 alt="Gabon Flag">
                                         </div>
                                     </div>
@@ -1234,11 +918,7 @@
                                                 Gambia
                                             </div>
                                             <img class="img-fluid"
-<<<<<<< Updated upstream
-                                                src="{{ asset('library/flag-icon-css/flags/4x3/gm.svg') }}"
-=======
                                                 src="{{ asset('assets/library/flag-icon-css/flags/4x3/gm.svg') }}"
->>>>>>> Stashed changes
                                                 alt="Gambia Flag">
                                         </div>
                                     </div>
@@ -1249,11 +929,7 @@
                                                 Georgia
                                             </div>
                                             <img class="img-fluid"
-<<<<<<< Updated upstream
-                                                src="{{ asset('library/flag-icon-css/flags/4x3/ge.svg') }}"
-=======
                                                 src="{{ asset('assets/library/flag-icon-css/flags/4x3/ge.svg') }}"
->>>>>>> Stashed changes
                                                 alt="Georgia Flag">
                                         </div>
                                     </div>
@@ -1264,11 +940,7 @@
                                                 Germany
                                             </div>
                                             <img class="img-fluid"
-<<<<<<< Updated upstream
-                                                src="{{ asset('library/flag-icon-css/flags/4x3/de.svg') }}"
-=======
                                                 src="{{ asset('assets/library/flag-icon-css/flags/4x3/de.svg') }}"
->>>>>>> Stashed changes
                                                 alt="Germany Flag">
                                         </div>
                                     </div>
@@ -1279,11 +951,7 @@
                                                 Ghana
                                             </div>
                                             <img class="img-fluid"
-<<<<<<< Updated upstream
-                                                src="{{ asset('library/flag-icon-css/flags/4x3/gh.svg') }}"
-=======
                                                 src="{{ asset('assets/library/flag-icon-css/flags/4x3/gh.svg') }}"
->>>>>>> Stashed changes
                                                 alt="Ghana Flag">
                                         </div>
                                     </div>
@@ -1294,11 +962,7 @@
                                                 Gibraltar
                                             </div>
                                             <img class="img-fluid"
-<<<<<<< Updated upstream
-                                                src="{{ asset('library/flag-icon-css/flags/4x3/gi.svg') }}"
-=======
                                                 src="{{ asset('assets/library/flag-icon-css/flags/4x3/gi.svg') }}"
->>>>>>> Stashed changes
                                                 alt="Gibraltar Flag">
                                         </div>
                                     </div>
@@ -1309,11 +973,7 @@
                                                 Greece
                                             </div>
                                             <img class="img-fluid"
-<<<<<<< Updated upstream
-                                                src="{{ asset('library/flag-icon-css/flags/4x3/gr.svg') }}"
-=======
                                                 src="{{ asset('assets/library/flag-icon-css/flags/4x3/gr.svg') }}"
->>>>>>> Stashed changes
                                                 alt="Greece Flag">
                                         </div>
                                     </div>
@@ -1324,11 +984,7 @@
                                                 Greenland
                                             </div>
                                             <img class="img-fluid"
-<<<<<<< Updated upstream
-                                                src="{{ asset('library/flag-icon-css/flags/4x3/gl.svg') }}"
-=======
                                                 src="{{ asset('assets/library/flag-icon-css/flags/4x3/gl.svg') }}"
->>>>>>> Stashed changes
                                                 alt="Greenland Flag">
                                         </div>
                                     </div>
@@ -1339,11 +995,7 @@
                                                 Grenada
                                             </div>
                                             <img class="img-fluid"
-<<<<<<< Updated upstream
-                                                src="{{ asset('library/flag-icon-css/flags/4x3/gd.svg') }}"
-=======
                                                 src="{{ asset('assets/library/flag-icon-css/flags/4x3/gd.svg') }}"
->>>>>>> Stashed changes
                                                 alt="Grenada Flag">
                                         </div>
                                     </div>
@@ -1354,11 +1006,7 @@
                                                 Guadeloupe
                                             </div>
                                             <img class="img-fluid"
-<<<<<<< Updated upstream
-                                                src="{{ asset('library/flag-icon-css/flags/4x3/gp.svg') }}"
-=======
                                                 src="{{ asset('assets/library/flag-icon-css/flags/4x3/gp.svg') }}"
->>>>>>> Stashed changes
                                                 alt="Guadeloupe Flag">
                                         </div>
                                     </div>
@@ -1369,11 +1017,7 @@
                                                 Guam
                                             </div>
                                             <img class="img-fluid"
-<<<<<<< Updated upstream
-                                                src="{{ asset('library/flag-icon-css/flags/4x3/gu.svg') }}"
-=======
                                                 src="{{ asset('assets/library/flag-icon-css/flags/4x3/gu.svg') }}"
->>>>>>> Stashed changes
                                                 alt="Guam Flag">
                                         </div>
                                     </div>
@@ -1384,11 +1028,7 @@
                                                 Guatemala
                                             </div>
                                             <img class="img-fluid"
-<<<<<<< Updated upstream
-                                                src="{{ asset('library/flag-icon-css/flags/4x3/gt.svg') }}"
-=======
                                                 src="{{ asset('assets/library/flag-icon-css/flags/4x3/gt.svg') }}"
->>>>>>> Stashed changes
                                                 alt="Guatemala Flag">
                                         </div>
                                     </div>
@@ -1399,11 +1039,7 @@
                                                 Guernsey
                                             </div>
                                             <img class="img-fluid"
-<<<<<<< Updated upstream
-                                                src="{{ asset('library/flag-icon-css/flags/4x3/gg.svg') }}"
-=======
                                                 src="{{ asset('assets/library/flag-icon-css/flags/4x3/gg.svg') }}"
->>>>>>> Stashed changes
                                                 alt="Guernsey Flag">
                                         </div>
                                     </div>
@@ -1414,11 +1050,7 @@
                                                 Guinea
                                             </div>
                                             <img class="img-fluid"
-<<<<<<< Updated upstream
-                                                src="{{ asset('library/flag-icon-css/flags/4x3/gn.svg') }}"
-=======
                                                 src="{{ asset('assets/library/flag-icon-css/flags/4x3/gn.svg') }}"
->>>>>>> Stashed changes
                                                 alt="Guinea Flag">
                                         </div>
                                     </div>
@@ -1429,11 +1061,7 @@
                                                 Guinea-Bissau
                                             </div>
                                             <img class="img-fluid"
-<<<<<<< Updated upstream
-                                                src="{{ asset('library/flag-icon-css/flags/4x3/gw.svg') }}"
-=======
                                                 src="{{ asset('assets/library/flag-icon-css/flags/4x3/gw.svg') }}"
->>>>>>> Stashed changes
                                                 alt="Guinea-Bissau Flag">
                                         </div>
                                     </div>
@@ -1444,11 +1072,7 @@
                                                 Guyana
                                             </div>
                                             <img class="img-fluid"
-<<<<<<< Updated upstream
-                                                src="{{ asset('library/flag-icon-css/flags/4x3/gy.svg') }}"
-=======
                                                 src="{{ asset('assets/library/flag-icon-css/flags/4x3/gy.svg') }}"
->>>>>>> Stashed changes
                                                 alt="Guyana Flag">
                                         </div>
                                     </div>
@@ -1459,11 +1083,7 @@
                                                 Haiti
                                             </div>
                                             <img class="img-fluid"
-<<<<<<< Updated upstream
-                                                src="{{ asset('library/flag-icon-css/flags/4x3/ht.svg') }}"
-=======
                                                 src="{{ asset('assets/library/flag-icon-css/flags/4x3/ht.svg') }}"
->>>>>>> Stashed changes
                                                 alt="Haiti Flag">
                                         </div>
                                     </div>
@@ -1474,11 +1094,7 @@
                                                 Holy See
                                             </div>
                                             <img class="img-fluid"
-<<<<<<< Updated upstream
-                                                src="{{ asset('library/flag-icon-css/flags/4x3/va.svg') }}"
-=======
                                                 src="{{ asset('assets/library/flag-icon-css/flags/4x3/va.svg') }}"
->>>>>>> Stashed changes
                                                 alt="Holy See Flag">
                                         </div>
                                     </div>
@@ -1489,11 +1105,7 @@
                                                 Honduras
                                             </div>
                                             <img class="img-fluid"
-<<<<<<< Updated upstream
-                                                src="{{ asset('library/flag-icon-css/flags/4x3/hn.svg') }}"
-=======
                                                 src="{{ asset('assets/library/flag-icon-css/flags/4x3/hn.svg') }}"
->>>>>>> Stashed changes
                                                 alt="Honduras Flag">
                                         </div>
                                     </div>
@@ -1504,11 +1116,7 @@
                                                 Hong Kong
                                             </div>
                                             <img class="img-fluid"
-<<<<<<< Updated upstream
-                                                src="{{ asset('library/flag-icon-css/flags/4x3/hk.svg') }}"
-=======
                                                 src="{{ asset('assets/library/flag-icon-css/flags/4x3/hk.svg') }}"
->>>>>>> Stashed changes
                                                 alt="Hong Kong Flag">
                                         </div>
                                     </div>
@@ -1519,11 +1127,7 @@
                                                 Hungary
                                             </div>
                                             <img class="img-fluid"
-<<<<<<< Updated upstream
-                                                src="{{ asset('library/flag-icon-css/flags/4x3/hu.svg') }}"
-=======
                                                 src="{{ asset('assets/library/flag-icon-css/flags/4x3/hu.svg') }}"
->>>>>>> Stashed changes
                                                 alt="Hungary Flag">
                                         </div>
                                     </div>
@@ -1534,11 +1138,7 @@
                                                 Iceland
                                             </div>
                                             <img class="img-fluid"
-<<<<<<< Updated upstream
-                                                src="{{ asset('library/flag-icon-css/flags/4x3/is.svg') }}"
-=======
                                                 src="{{ asset('assets/library/flag-icon-css/flags/4x3/is.svg') }}"
->>>>>>> Stashed changes
                                                 alt="Iceland Flag">
                                         </div>
                                     </div>
@@ -1549,11 +1149,7 @@
                                                 India
                                             </div>
                                             <img class="img-fluid"
-<<<<<<< Updated upstream
-                                                src="{{ asset('library/flag-icon-css/flags/4x3/in.svg') }}"
-=======
                                                 src="{{ asset('assets/library/flag-icon-css/flags/4x3/in.svg') }}"
->>>>>>> Stashed changes
                                                 alt="India Flag">
                                         </div>
                                     </div>
@@ -1564,11 +1160,7 @@
                                                 Indonesia
                                             </div>
                                             <img class="img-fluid"
-<<<<<<< Updated upstream
-                                                src="{{ asset('library/flag-icon-css/flags/4x3/id.svg') }}"
-=======
                                                 src="{{ asset('assets/library/flag-icon-css/flags/4x3/id.svg') }}"
->>>>>>> Stashed changes
                                                 alt="Indonesia Flag">
                                         </div>
                                     </div>
@@ -1580,11 +1172,7 @@
                                                 Iran (Islamic Republic of)
                                             </div>
                                             <img class="img-fluid"
-<<<<<<< Updated upstream
-                                                src="{{ asset('library/flag-icon-css/flags/4x3/ir.svg') }}"
-=======
                                                 src="{{ asset('assets/library/flag-icon-css/flags/4x3/ir.svg') }}"
->>>>>>> Stashed changes
                                                 alt="Iran (Islamic Republic of) Flag">
                                         </div>
                                     </div>
@@ -1595,11 +1183,7 @@
                                                 Iraq
                                             </div>
                                             <img class="img-fluid"
-<<<<<<< Updated upstream
-                                                src="{{ asset('library/flag-icon-css/flags/4x3/iq.svg') }}"
-=======
                                                 src="{{ asset('assets/library/flag-icon-css/flags/4x3/iq.svg') }}"
->>>>>>> Stashed changes
                                                 alt="Iraq Flag">
                                         </div>
                                     </div>
@@ -1610,11 +1194,7 @@
                                                 Ireland
                                             </div>
                                             <img class="img-fluid"
-<<<<<<< Updated upstream
-                                                src="{{ asset('library/flag-icon-css/flags/4x3/ie.svg') }}"
-=======
                                                 src="{{ asset('assets/library/flag-icon-css/flags/4x3/ie.svg') }}"
->>>>>>> Stashed changes
                                                 alt="Ireland Flag">
                                         </div>
                                     </div>
@@ -1625,11 +1205,7 @@
                                                 Isle of Man
                                             </div>
                                             <img class="img-fluid"
-<<<<<<< Updated upstream
-                                                src="{{ asset('library/flag-icon-css/flags/4x3/im.svg') }}"
-=======
                                                 src="{{ asset('assets/library/flag-icon-css/flags/4x3/im.svg') }}"
->>>>>>> Stashed changes
                                                 alt="Isle of Man Flag">
                                         </div>
                                     </div>
@@ -1640,11 +1216,7 @@
                                                 Israel
                                             </div>
                                             <img class="img-fluid"
-<<<<<<< Updated upstream
-                                                src="{{ asset('library/flag-icon-css/flags/4x3/il.svg') }}"
-=======
                                                 src="{{ asset('assets/library/flag-icon-css/flags/4x3/il.svg') }}"
->>>>>>> Stashed changes
                                                 alt="Israel Flag">
                                         </div>
                                     </div>
@@ -1655,11 +1227,7 @@
                                                 Italy
                                             </div>
                                             <img class="img-fluid"
-<<<<<<< Updated upstream
-                                                src="{{ asset('library/flag-icon-css/flags/4x3/it.svg') }}"
-=======
                                                 src="{{ asset('assets/library/flag-icon-css/flags/4x3/it.svg') }}"
->>>>>>> Stashed changes
                                                 alt="Italy Flag">
                                         </div>
                                     </div>
@@ -1670,11 +1238,7 @@
                                                 Jamaica
                                             </div>
                                             <img class="img-fluid"
-<<<<<<< Updated upstream
-                                                src="{{ asset('library/flag-icon-css/flags/4x3/jm.svg') }}"
-=======
                                                 src="{{ asset('assets/library/flag-icon-css/flags/4x3/jm.svg') }}"
->>>>>>> Stashed changes
                                                 alt="Jamaica Flag">
                                         </div>
                                     </div>
@@ -1685,11 +1249,7 @@
                                                 Japan
                                             </div>
                                             <img class="img-fluid"
-<<<<<<< Updated upstream
-                                                src="{{ asset('library/flag-icon-css/flags/4x3/jp.svg') }}"
-=======
                                                 src="{{ asset('assets/library/flag-icon-css/flags/4x3/jp.svg') }}"
->>>>>>> Stashed changes
                                                 alt="Japan Flag">
                                         </div>
                                     </div>
@@ -1700,11 +1260,7 @@
                                                 Jersey
                                             </div>
                                             <img class="img-fluid"
-<<<<<<< Updated upstream
-                                                src="{{ asset('library/flag-icon-css/flags/4x3/je.svg') }}"
-=======
                                                 src="{{ asset('assets/library/flag-icon-css/flags/4x3/je.svg') }}"
->>>>>>> Stashed changes
                                                 alt="Jersey Flag">
                                         </div>
                                     </div>
@@ -1715,11 +1271,7 @@
                                                 Jordan
                                             </div>
                                             <img class="img-fluid"
-<<<<<<< Updated upstream
-                                                src="{{ asset('library/flag-icon-css/flags/4x3/jo.svg') }}"
-=======
                                                 src="{{ asset('assets/library/flag-icon-css/flags/4x3/jo.svg') }}"
->>>>>>> Stashed changes
                                                 alt="Jordan Flag">
                                         </div>
                                     </div>
@@ -1730,11 +1282,7 @@
                                                 Kazakhstan
                                             </div>
                                             <img class="img-fluid"
-<<<<<<< Updated upstream
-                                                src="{{ asset('library/flag-icon-css/flags/4x3/kz.svg') }}"
-=======
                                                 src="{{ asset('assets/library/flag-icon-css/flags/4x3/kz.svg') }}"
->>>>>>> Stashed changes
                                                 alt="Kazakhstan Flag">
                                         </div>
                                     </div>
@@ -1745,11 +1293,7 @@
                                                 Kenya
                                             </div>
                                             <img class="img-fluid"
-<<<<<<< Updated upstream
-                                                src="{{ asset('library/flag-icon-css/flags/4x3/ke.svg') }}"
-=======
                                                 src="{{ asset('assets/library/flag-icon-css/flags/4x3/ke.svg') }}"
->>>>>>> Stashed changes
                                                 alt="Kenya Flag">
                                         </div>
                                     </div>
@@ -1760,11 +1304,7 @@
                                                 Kiribati
                                             </div>
                                             <img class="img-fluid"
-<<<<<<< Updated upstream
-                                                src="{{ asset('library/flag-icon-css/flags/4x3/ki.svg') }}"
-=======
                                                 src="{{ asset('assets/library/flag-icon-css/flags/4x3/ki.svg') }}"
->>>>>>> Stashed changes
                                                 alt="Kiribati Flag">
                                         </div>
                                     </div>
@@ -1775,11 +1315,7 @@
                                                 Kuwait
                                             </div>
                                             <img class="img-fluid"
-<<<<<<< Updated upstream
-                                                src="{{ asset('library/flag-icon-css/flags/4x3/kw.svg') }}"
-=======
                                                 src="{{ asset('assets/library/flag-icon-css/flags/4x3/kw.svg') }}"
->>>>>>> Stashed changes
                                                 alt="Kuwait Flag">
                                         </div>
                                     </div>
@@ -1790,11 +1326,7 @@
                                                 Kyrgyzstan
                                             </div>
                                             <img class="img-fluid"
-<<<<<<< Updated upstream
-                                                src="{{ asset('library/flag-icon-css/flags/4x3/kg.svg') }}"
-=======
                                                 src="{{ asset('assets/library/flag-icon-css/flags/4x3/kg.svg') }}"
->>>>>>> Stashed changes
                                                 alt="Kyrgyzstan Flag">
                                         </div>
                                     </div>
@@ -1805,11 +1337,7 @@
                                                 Laos
                                             </div>
                                             <img class="img-fluid"
-<<<<<<< Updated upstream
-                                                src="{{ asset('library/flag-icon-css/flags/4x3/la.svg') }}"
-=======
                                                 src="{{ asset('assets/library/flag-icon-css/flags/4x3/la.svg') }}"
->>>>>>> Stashed changes
                                                 alt="Laos Flag">
                                         </div>
                                     </div>
@@ -1820,11 +1348,7 @@
                                                 Latvia
                                             </div>
                                             <img class="img-fluid"
-<<<<<<< Updated upstream
-                                                src="{{ asset('library/flag-icon-css/flags/4x3/lv.svg') }}"
-=======
                                                 src="{{ asset('assets/library/flag-icon-css/flags/4x3/lv.svg') }}"
->>>>>>> Stashed changes
                                                 alt="Latvia Flag">
                                         </div>
                                     </div>
@@ -1835,11 +1359,7 @@
                                                 Lebanon
                                             </div>
                                             <img class="img-fluid"
-<<<<<<< Updated upstream
-                                                src="{{ asset('library/flag-icon-css/flags/4x3/lb.svg') }}"
-=======
                                                 src="{{ asset('assets/library/flag-icon-css/flags/4x3/lb.svg') }}"
->>>>>>> Stashed changes
                                                 alt="Lebanon Flag">
                                         </div>
                                     </div>
@@ -1850,11 +1370,7 @@
                                                 Lesotho
                                             </div>
                                             <img class="img-fluid"
-<<<<<<< Updated upstream
-                                                src="{{ asset('library/flag-icon-css/flags/4x3/ls.svg') }}"
-=======
                                                 src="{{ asset('assets/library/flag-icon-css/flags/4x3/ls.svg') }}"
->>>>>>> Stashed changes
                                                 alt="Lesotho Flag">
                                         </div>
                                     </div>
@@ -1865,11 +1381,7 @@
                                                 Liberia
                                             </div>
                                             <img class="img-fluid"
-<<<<<<< Updated upstream
-                                                src="{{ asset('library/flag-icon-css/flags/4x3/lr.svg') }}"
-=======
                                                 src="{{ asset('assets/library/flag-icon-css/flags/4x3/lr.svg') }}"
->>>>>>> Stashed changes
                                                 alt="Liberia Flag">
                                         </div>
                                     </div>
@@ -1880,11 +1392,7 @@
                                                 Libya
                                             </div>
                                             <img class="img-fluid"
-<<<<<<< Updated upstream
-                                                src="{{ asset('library/flag-icon-css/flags/4x3/ly.svg') }}"
-=======
                                                 src="{{ asset('assets/library/flag-icon-css/flags/4x3/ly.svg') }}"
->>>>>>> Stashed changes
                                                 alt="Libya Flag">
                                         </div>
                                     </div>
@@ -1895,11 +1403,7 @@
                                                 Liechtenstein
                                             </div>
                                             <img class="img-fluid"
-<<<<<<< Updated upstream
-                                                src="{{ asset('library/flag-icon-css/flags/4x3/li.svg') }}"
-=======
                                                 src="{{ asset('assets/library/flag-icon-css/flags/4x3/li.svg') }}"
->>>>>>> Stashed changes
                                                 alt="Liechtenstein Flag">
                                         </div>
                                     </div>
@@ -1910,11 +1414,7 @@
                                                 Lithuania
                                             </div>
                                             <img class="img-fluid"
-<<<<<<< Updated upstream
-                                                src="{{ asset('library/flag-icon-css/flags/4x3/lt.svg') }}"
-=======
                                                 src="{{ asset('assets/library/flag-icon-css/flags/4x3/lt.svg') }}"
->>>>>>> Stashed changes
                                                 alt="Lithuania Flag">
                                         </div>
                                     </div>
@@ -1925,11 +1425,7 @@
                                                 Luxembourg
                                             </div>
                                             <img class="img-fluid"
-<<<<<<< Updated upstream
-                                                src="{{ asset('library/flag-icon-css/flags/4x3/lu.svg') }}"
-=======
                                                 src="{{ asset('assets/library/flag-icon-css/flags/4x3/lu.svg') }}"
->>>>>>> Stashed changes
                                                 alt="Luxembourg Flag">
                                         </div>
                                     </div>
@@ -1940,11 +1436,7 @@
                                                 Macau
                                             </div>
                                             <img class="img-fluid"
-<<<<<<< Updated upstream
-                                                src="{{ asset('library/flag-icon-css/flags/4x3/mo.svg') }}"
-=======
                                                 src="{{ asset('assets/library/flag-icon-css/flags/4x3/mo.svg') }}"
->>>>>>> Stashed changes
                                                 alt="Macau Flag">
                                         </div>
                                     </div>
@@ -1955,11 +1447,7 @@
                                                 Madagascar
                                             </div>
                                             <img class="img-fluid"
-<<<<<<< Updated upstream
-                                                src="{{ asset('library/flag-icon-css/flags/4x3/mg.svg') }}"
-=======
                                                 src="{{ asset('assets/library/flag-icon-css/flags/4x3/mg.svg') }}"
->>>>>>> Stashed changes
                                                 alt="Madagascar Flag">
                                         </div>
                                     </div>
@@ -1970,11 +1458,7 @@
                                                 Malawi
                                             </div>
                                             <img class="img-fluid"
-<<<<<<< Updated upstream
-                                                src="{{ asset('library/flag-icon-css/flags/4x3/mw.svg') }}"
-=======
                                                 src="{{ asset('assets/library/flag-icon-css/flags/4x3/mw.svg') }}"
->>>>>>> Stashed changes
                                                 alt="Malawi Flag">
                                         </div>
                                     </div>
@@ -1985,11 +1469,7 @@
                                                 Malaysia
                                             </div>
                                             <img class="img-fluid"
-<<<<<<< Updated upstream
-                                                src="{{ asset('library/flag-icon-css/flags/4x3/my.svg') }}"
-=======
                                                 src="{{ asset('assets/library/flag-icon-css/flags/4x3/my.svg') }}"
->>>>>>> Stashed changes
                                                 alt="Malaysia Flag">
                                         </div>
                                     </div>
@@ -2000,11 +1480,7 @@
                                                 Maldives
                                             </div>
                                             <img class="img-fluid"
-<<<<<<< Updated upstream
-                                                src="{{ asset('library/flag-icon-css/flags/4x3/mv.svg') }}"
-=======
                                                 src="{{ asset('assets/library/flag-icon-css/flags/4x3/mv.svg') }}"
->>>>>>> Stashed changes
                                                 alt="Maldives Flag">
                                         </div>
                                     </div>
@@ -2015,11 +1491,7 @@
                                                 Mali
                                             </div>
                                             <img class="img-fluid"
-<<<<<<< Updated upstream
-                                                src="{{ asset('library/flag-icon-css/flags/4x3/ml.svg') }}"
-=======
                                                 src="{{ asset('assets/library/flag-icon-css/flags/4x3/ml.svg') }}"
->>>>>>> Stashed changes
                                                 alt="Mali Flag">
                                         </div>
                                     </div>
@@ -2030,11 +1502,7 @@
                                                 Malta
                                             </div>
                                             <img class="img-fluid"
-<<<<<<< Updated upstream
-                                                src="{{ asset('library/flag-icon-css/flags/4x3/mt.svg') }}"
-=======
                                                 src="{{ asset('assets/library/flag-icon-css/flags/4x3/mt.svg') }}"
->>>>>>> Stashed changes
                                                 alt="Malta Flag">
                                         </div>
                                     </div>
@@ -2045,11 +1513,7 @@
                                                 Marshall Islands
                                             </div>
                                             <img class="img-fluid"
-<<<<<<< Updated upstream
-                                                src="{{ asset('library/flag-icon-css/flags/4x3/mh.svg') }}"
-=======
                                                 src="{{ asset('assets/library/flag-icon-css/flags/4x3/mh.svg') }}"
->>>>>>> Stashed changes
                                                 alt="Marshall Islands Flag">
                                         </div>
                                     </div>
@@ -2060,11 +1524,7 @@
                                                 Martinique
                                             </div>
                                             <img class="img-fluid"
-<<<<<<< Updated upstream
-                                                src="{{ asset('library/flag-icon-css/flags/4x3/mq.svg') }}"
-=======
                                                 src="{{ asset('assets/library/flag-icon-css/flags/4x3/mq.svg') }}"
->>>>>>> Stashed changes
                                                 alt="Martinique Flag">
                                         </div>
                                     </div>
@@ -2075,11 +1535,7 @@
                                                 Mauritania
                                             </div>
                                             <img class="img-fluid"
-<<<<<<< Updated upstream
-                                                src="{{ asset('library/flag-icon-css/flags/4x3/mr.svg') }}"
-=======
                                                 src="{{ asset('assets/library/flag-icon-css/flags/4x3/mr.svg') }}"
->>>>>>> Stashed changes
                                                 alt="Mauritania Flag">
                                         </div>
                                     </div>
@@ -2090,11 +1546,7 @@
                                                 Mauritius
                                             </div>
                                             <img class="img-fluid"
-<<<<<<< Updated upstream
-                                                src="{{ asset('library/flag-icon-css/flags/4x3/mu.svg') }}"
-=======
                                                 src="{{ asset('assets/library/flag-icon-css/flags/4x3/mu.svg') }}"
->>>>>>> Stashed changes
                                                 alt="Mauritius Flag">
                                         </div>
                                     </div>
@@ -2105,11 +1557,7 @@
                                                 Mayotte
                                             </div>
                                             <img class="img-fluid"
-<<<<<<< Updated upstream
-                                                src="{{ asset('library/flag-icon-css/flags/4x3/yt.svg') }}"
-=======
                                                 src="{{ asset('assets/library/flag-icon-css/flags/4x3/yt.svg') }}"
->>>>>>> Stashed changes
                                                 alt="Mayotte Flag">
                                         </div>
                                     </div>
@@ -2120,11 +1568,7 @@
                                                 Mexico
                                             </div>
                                             <img class="img-fluid"
-<<<<<<< Updated upstream
-                                                src="{{ asset('library/flag-icon-css/flags/4x3/mx.svg') }}"
-=======
                                                 src="{{ asset('assets/library/flag-icon-css/flags/4x3/mx.svg') }}"
->>>>>>> Stashed changes
                                                 alt="Mexico Flag">
                                         </div>
                                     </div>
@@ -2135,11 +1579,7 @@
                                                 Moldova
                                             </div>
                                             <img class="img-fluid"
-<<<<<<< Updated upstream
-                                                src="{{ asset('library/flag-icon-css/flags/4x3/md.svg') }}"
-=======
                                                 src="{{ asset('assets/library/flag-icon-css/flags/4x3/md.svg') }}"
->>>>>>> Stashed changes
                                                 alt="Moldova Flag">
                                         </div>
                                     </div>
@@ -2150,11 +1590,7 @@
                                                 Monaco
                                             </div>
                                             <img class="img-fluid"
-<<<<<<< Updated upstream
-                                                src="{{ asset('library/flag-icon-css/flags/4x3/mc.svg') }}"
-=======
                                                 src="{{ asset('assets/library/flag-icon-css/flags/4x3/mc.svg') }}"
->>>>>>> Stashed changes
                                                 alt="Monaco Flag">
                                         </div>
                                     </div>
@@ -2165,11 +1601,7 @@
                                                 Mongolia
                                             </div>
                                             <img class="img-fluid"
-<<<<<<< Updated upstream
-                                                src="{{ asset('library/flag-icon-css/flags/4x3/mn.svg') }}"
-=======
                                                 src="{{ asset('assets/library/flag-icon-css/flags/4x3/mn.svg') }}"
->>>>>>> Stashed changes
                                                 alt="Mongolia Flag">
                                         </div>
                                     </div>
@@ -2180,11 +1612,7 @@
                                                 Montenegro
                                             </div>
                                             <img class="img-fluid"
-<<<<<<< Updated upstream
-                                                src="{{ asset('library/flag-icon-css/flags/4x3/me.svg') }}"
-=======
                                                 src="{{ asset('assets/library/flag-icon-css/flags/4x3/me.svg') }}"
->>>>>>> Stashed changes
                                                 alt="Montenegro Flag">
                                         </div>
                                     </div>
@@ -2195,11 +1623,7 @@
                                                 Montserrat
                                             </div>
                                             <img class="img-fluid"
-<<<<<<< Updated upstream
-                                                src="{{ asset('library/flag-icon-css/flags/4x3/ms.svg') }}"
-=======
                                                 src="{{ asset('assets/library/flag-icon-css/flags/4x3/ms.svg') }}"
->>>>>>> Stashed changes
                                                 alt="Montserrat Flag">
                                         </div>
                                     </div>
@@ -2210,11 +1634,7 @@
                                                 Morocco
                                             </div>
                                             <img class="img-fluid"
-<<<<<<< Updated upstream
-                                                src="{{ asset('library/flag-icon-css/flags/4x3/ma.svg') }}"
-=======
                                                 src="{{ asset('assets/library/flag-icon-css/flags/4x3/ma.svg') }}"
->>>>>>> Stashed changes
                                                 alt="Morocco Flag">
                                         </div>
                                     </div>
@@ -2225,11 +1645,7 @@
                                                 Mozambique
                                             </div>
                                             <img class="img-fluid"
-<<<<<<< Updated upstream
-                                                src="{{ asset('library/flag-icon-css/flags/4x3/mz.svg') }}"
-=======
                                                 src="{{ asset('assets/library/flag-icon-css/flags/4x3/mz.svg') }}"
->>>>>>> Stashed changes
                                                 alt="Mozambique Flag">
                                         </div>
                                     </div>
@@ -2240,11 +1656,7 @@
                                                 Myanmar
                                             </div>
                                             <img class="img-fluid"
-<<<<<<< Updated upstream
-                                                src="{{ asset('library/flag-icon-css/flags/4x3/mm.svg') }}"
-=======
                                                 src="{{ asset('assets/library/flag-icon-css/flags/4x3/mm.svg') }}"
->>>>>>> Stashed changes
                                                 alt="Myanmar Flag">
                                         </div>
                                     </div>
@@ -2255,11 +1667,7 @@
                                                 Namibia
                                             </div>
                                             <img class="img-fluid"
-<<<<<<< Updated upstream
-                                                src="{{ asset('library/flag-icon-css/flags/4x3/na.svg') }}"
-=======
                                                 src="{{ asset('assets/library/flag-icon-css/flags/4x3/na.svg') }}"
->>>>>>> Stashed changes
                                                 alt="Namibia Flag">
                                         </div>
                                     </div>
@@ -2270,11 +1678,7 @@
                                                 Nauru
                                             </div>
                                             <img class="img-fluid"
-<<<<<<< Updated upstream
-                                                src="{{ asset('library/flag-icon-css/flags/4x3/nr.svg') }}"
-=======
                                                 src="{{ asset('assets/library/flag-icon-css/flags/4x3/nr.svg') }}"
->>>>>>> Stashed changes
                                                 alt="Nauru Flag">
                                         </div>
                                     </div>
@@ -2285,11 +1689,7 @@
                                                 Nepal
                                             </div>
                                             <img class="img-fluid"
-<<<<<<< Updated upstream
-                                                src="{{ asset('library/flag-icon-css/flags/4x3/np.svg') }}"
-=======
                                                 src="{{ asset('assets/library/flag-icon-css/flags/4x3/np.svg') }}"
->>>>>>> Stashed changes
                                                 alt="Nepal Flag">
                                         </div>
                                     </div>
@@ -2300,11 +1700,7 @@
                                                 Netherlands
                                             </div>
                                             <img class="img-fluid"
-<<<<<<< Updated upstream
-                                                src="{{ asset('library/flag-icon-css/flags/4x3/nl.svg') }}"
-=======
                                                 src="{{ asset('assets/library/flag-icon-css/flags/4x3/nl.svg') }}"
->>>>>>> Stashed changes
                                                 alt="Netherlands Flag">
                                         </div>
                                     </div>
@@ -2315,11 +1711,7 @@
                                                 New Caledonia
                                             </div>
                                             <img class="img-fluid"
-<<<<<<< Updated upstream
-                                                src="{{ asset('library/flag-icon-css/flags/4x3/nc.svg') }}"
-=======
                                                 src="{{ asset('assets/library/flag-icon-css/flags/4x3/nc.svg') }}"
->>>>>>> Stashed changes
                                                 alt="New Caledonia Flag">
                                         </div>
                                     </div>
@@ -2330,11 +1722,7 @@
                                                 New Zealand
                                             </div>
                                             <img class="img-fluid"
-<<<<<<< Updated upstream
-                                                src="{{ asset('library/flag-icon-css/flags/4x3/nz.svg') }}"
-=======
                                                 src="{{ asset('assets/library/flag-icon-css/flags/4x3/nz.svg') }}"
->>>>>>> Stashed changes
                                                 alt="New Zealand Flag">
                                         </div>
                                     </div>
@@ -2345,11 +1733,7 @@
                                                 Nicaragua
                                             </div>
                                             <img class="img-fluid"
-<<<<<<< Updated upstream
-                                                src="{{ asset('library/flag-icon-css/flags/4x3/ni.svg') }}"
-=======
                                                 src="{{ asset('assets/library/flag-icon-css/flags/4x3/ni.svg') }}"
->>>>>>> Stashed changes
                                                 alt="Nicaragua Flag">
                                         </div>
                                     </div>
@@ -2360,11 +1744,7 @@
                                                 Niger
                                             </div>
                                             <img class="img-fluid"
-<<<<<<< Updated upstream
-                                                src="{{ asset('library/flag-icon-css/flags/4x3/ne.svg') }}"
-=======
                                                 src="{{ asset('assets/library/flag-icon-css/flags/4x3/ne.svg') }}"
->>>>>>> Stashed changes
                                                 alt="Niger Flag">
                                         </div>
                                     </div>
@@ -2375,11 +1755,7 @@
                                                 Nigeria
                                             </div>
                                             <img class="img-fluid"
-<<<<<<< Updated upstream
-                                                src="{{ asset('library/flag-icon-css/flags/4x3/ng.svg') }}"
-=======
                                                 src="{{ asset('assets/library/flag-icon-css/flags/4x3/ng.svg') }}"
->>>>>>> Stashed changes
                                                 alt="Nigeria Flag">
                                         </div>
                                     </div>
@@ -2390,11 +1766,7 @@
                                                 Niue
                                             </div>
                                             <img class="img-fluid"
-<<<<<<< Updated upstream
-                                                src="{{ asset('library/flag-icon-css/flags/4x3/nu.svg') }}"
-=======
                                                 src="{{ asset('assets/library/flag-icon-css/flags/4x3/nu.svg') }}"
->>>>>>> Stashed changes
                                                 alt="Niue Flag">
                                         </div>
                                     </div>
@@ -2405,11 +1777,7 @@
                                                 Norfolk Island
                                             </div>
                                             <img class="img-fluid"
-<<<<<<< Updated upstream
-                                                src="{{ asset('library/flag-icon-css/flags/4x3/nf.svg') }}"
-=======
                                                 src="{{ asset('assets/library/flag-icon-css/flags/4x3/nf.svg') }}"
->>>>>>> Stashed changes
                                                 alt="Norfolk Island Flag">
                                         </div>
                                     </div>
@@ -2420,11 +1788,7 @@
                                                 North Korea
                                             </div>
                                             <img class="img-fluid"
-<<<<<<< Updated upstream
-                                                src="{{ asset('library/flag-icon-css/flags/4x3/kp.svg') }}"
-=======
                                                 src="{{ asset('assets/library/flag-icon-css/flags/4x3/kp.svg') }}"
->>>>>>> Stashed changes
                                                 alt="North Korea Flag">
                                         </div>
                                     </div>
@@ -2436,11 +1800,7 @@
                                                 Northern Mariana Islands
                                             </div>
                                             <img class="img-fluid"
-<<<<<<< Updated upstream
-                                                src="{{ asset('library/flag-icon-css/flags/4x3/mp.svg') }}"
-=======
                                                 src="{{ asset('assets/library/flag-icon-css/flags/4x3/mp.svg') }}"
->>>>>>> Stashed changes
                                                 alt="Northern Mariana Islands Flag">
                                         </div>
                                     </div>
@@ -2451,11 +1811,7 @@
                                                 Norway
                                             </div>
                                             <img class="img-fluid"
-<<<<<<< Updated upstream
-                                                src="{{ asset('library/flag-icon-css/flags/4x3/no.svg') }}"
-=======
                                                 src="{{ asset('assets/library/flag-icon-css/flags/4x3/no.svg') }}"
->>>>>>> Stashed changes
                                                 alt="Norway Flag">
                                         </div>
                                     </div>
@@ -2466,11 +1822,7 @@
                                                 Oman
                                             </div>
                                             <img class="img-fluid"
-<<<<<<< Updated upstream
-                                                src="{{ asset('library/flag-icon-css/flags/4x3/om.svg') }}"
-=======
                                                 src="{{ asset('assets/library/flag-icon-css/flags/4x3/om.svg') }}"
->>>>>>> Stashed changes
                                                 alt="Oman Flag">
                                         </div>
                                     </div>
@@ -2481,11 +1833,7 @@
                                                 Pakistan
                                             </div>
                                             <img class="img-fluid"
-<<<<<<< Updated upstream
-                                                src="{{ asset('library/flag-icon-css/flags/4x3/pk.svg') }}"
-=======
                                                 src="{{ asset('assets/library/flag-icon-css/flags/4x3/pk.svg') }}"
->>>>>>> Stashed changes
                                                 alt="Pakistan Flag">
                                         </div>
                                     </div>
@@ -2496,11 +1844,7 @@
                                                 Palau
                                             </div>
                                             <img class="img-fluid"
-<<<<<<< Updated upstream
-                                                src="{{ asset('library/flag-icon-css/flags/4x3/pw.svg') }}"
-=======
                                                 src="{{ asset('assets/library/flag-icon-css/flags/4x3/pw.svg') }}"
->>>>>>> Stashed changes
                                                 alt="Palau Flag">
                                         </div>
                                     </div>
@@ -2511,11 +1855,7 @@
                                                 Panama
                                             </div>
                                             <img class="img-fluid"
-<<<<<<< Updated upstream
-                                                src="{{ asset('library/flag-icon-css/flags/4x3/pa.svg') }}"
-=======
                                                 src="{{ asset('assets/library/flag-icon-css/flags/4x3/pa.svg') }}"
->>>>>>> Stashed changes
                                                 alt="Panama Flag">
                                         </div>
                                     </div>
@@ -2526,11 +1866,7 @@
                                                 Papua New Guinea
                                             </div>
                                             <img class="img-fluid"
-<<<<<<< Updated upstream
-                                                src="{{ asset('library/flag-icon-css/flags/4x3/pg.svg') }}"
-=======
                                                 src="{{ asset('assets/library/flag-icon-css/flags/4x3/pg.svg') }}"
->>>>>>> Stashed changes
                                                 alt="Papua New Guinea Flag">
                                         </div>
                                     </div>
@@ -2541,11 +1877,7 @@
                                                 Paraguay
                                             </div>
                                             <img class="img-fluid"
-<<<<<<< Updated upstream
-                                                src="{{ asset('library/flag-icon-css/flags/4x3/py.svg') }}"
-=======
                                                 src="{{ asset('assets/library/flag-icon-css/flags/4x3/py.svg') }}"
->>>>>>> Stashed changes
                                                 alt="Paraguay Flag">
                                         </div>
                                     </div>
@@ -2556,11 +1888,7 @@
                                                 Peru
                                             </div>
                                             <img class="img-fluid"
-<<<<<<< Updated upstream
-                                                src="{{ asset('library/flag-icon-css/flags/4x3/pe.svg') }}"
-=======
                                                 src="{{ asset('assets/library/flag-icon-css/flags/4x3/pe.svg') }}"
->>>>>>> Stashed changes
                                                 alt="Peru Flag">
                                         </div>
                                     </div>
@@ -2571,11 +1899,7 @@
                                                 Philippines
                                             </div>
                                             <img class="img-fluid"
-<<<<<<< Updated upstream
-                                                src="{{ asset('library/flag-icon-css/flags/4x3/ph.svg') }}"
-=======
                                                 src="{{ asset('assets/library/flag-icon-css/flags/4x3/ph.svg') }}"
->>>>>>> Stashed changes
                                                 alt="Philippines Flag">
                                         </div>
                                     </div>
@@ -2586,11 +1910,7 @@
                                                 Pitcairn
                                             </div>
                                             <img class="img-fluid"
-<<<<<<< Updated upstream
-                                                src="{{ asset('library/flag-icon-css/flags/4x3/pn.svg') }}"
-=======
                                                 src="{{ asset('assets/library/flag-icon-css/flags/4x3/pn.svg') }}"
->>>>>>> Stashed changes
                                                 alt="Pitcairn Flag">
                                         </div>
                                     </div>
@@ -2601,11 +1921,7 @@
                                                 Poland
                                             </div>
                                             <img class="img-fluid"
-<<<<<<< Updated upstream
-                                                src="{{ asset('library/flag-icon-css/flags/4x3/pl.svg') }}"
-=======
                                                 src="{{ asset('assets/library/flag-icon-css/flags/4x3/pl.svg') }}"
->>>>>>> Stashed changes
                                                 alt="Poland Flag">
                                         </div>
                                     </div>
@@ -2616,11 +1932,7 @@
                                                 Portugal
                                             </div>
                                             <img class="img-fluid"
-<<<<<<< Updated upstream
-                                                src="{{ asset('library/flag-icon-css/flags/4x3/pt.svg') }}"
-=======
                                                 src="{{ asset('assets/library/flag-icon-css/flags/4x3/pt.svg') }}"
->>>>>>> Stashed changes
                                                 alt="Portugal Flag">
                                         </div>
                                     </div>
@@ -2631,11 +1943,7 @@
                                                 Puerto Rico
                                             </div>
                                             <img class="img-fluid"
-<<<<<<< Updated upstream
-                                                src="{{ asset('library/flag-icon-css/flags/4x3/pr.svg') }}"
-=======
                                                 src="{{ asset('assets/library/flag-icon-css/flags/4x3/pr.svg') }}"
->>>>>>> Stashed changes
                                                 alt="Puerto Rico Flag">
                                         </div>
                                     </div>
@@ -2646,11 +1954,7 @@
                                                 Qatar
                                             </div>
                                             <img class="img-fluid"
-<<<<<<< Updated upstream
-                                                src="{{ asset('library/flag-icon-css/flags/4x3/qa.svg') }}"
-=======
                                                 src="{{ asset('assets/library/flag-icon-css/flags/4x3/qa.svg') }}"
->>>>>>> Stashed changes
                                                 alt="Qatar Flag">
                                         </div>
                                     </div>
@@ -2662,11 +1966,7 @@
                                                 Republic of the Congo
                                             </div>
                                             <img class="img-fluid"
-<<<<<<< Updated upstream
-                                                src="{{ asset('library/flag-icon-css/flags/4x3/cg.svg') }}"
-=======
                                                 src="{{ asset('assets/library/flag-icon-css/flags/4x3/cg.svg') }}"
->>>>>>> Stashed changes
                                                 alt="Republic of the Congo Flag">
                                         </div>
                                     </div>
@@ -2677,11 +1977,7 @@
                                                 Romania
                                             </div>
                                             <img class="img-fluid"
-<<<<<<< Updated upstream
-                                                src="{{ asset('library/flag-icon-css/flags/4x3/ro.svg') }}"
-=======
                                                 src="{{ asset('assets/library/flag-icon-css/flags/4x3/ro.svg') }}"
->>>>>>> Stashed changes
                                                 alt="Romania Flag">
                                         </div>
                                     </div>
@@ -2692,11 +1988,7 @@
                                                 Russia
                                             </div>
                                             <img class="img-fluid"
-<<<<<<< Updated upstream
-                                                src="{{ asset('library/flag-icon-css/flags/4x3/ru.svg') }}"
-=======
                                                 src="{{ asset('assets/library/flag-icon-css/flags/4x3/ru.svg') }}"
->>>>>>> Stashed changes
                                                 alt="Russia Flag">
                                         </div>
                                     </div>
@@ -2707,11 +1999,7 @@
                                                 Rwanda
                                             </div>
                                             <img class="img-fluid"
-<<<<<<< Updated upstream
-                                                src="{{ asset('library/flag-icon-css/flags/4x3/rw.svg') }}"
-=======
                                                 src="{{ asset('assets/library/flag-icon-css/flags/4x3/rw.svg') }}"
->>>>>>> Stashed changes
                                                 alt="Rwanda Flag">
                                         </div>
                                     </div>
@@ -2722,11 +2010,7 @@
                                                 Réunion
                                             </div>
                                             <img class="img-fluid"
-<<<<<<< Updated upstream
-                                                src="{{ asset('library/flag-icon-css/flags/4x3/re.svg') }}"
-=======
                                                 src="{{ asset('assets/library/flag-icon-css/flags/4x3/re.svg') }}"
->>>>>>> Stashed changes
                                                 alt="Réunion Flag">
                                         </div>
                                     </div>
@@ -2738,11 +2022,7 @@
                                                 Saint Barthélemy
                                             </div>
                                             <img class="img-fluid"
-<<<<<<< Updated upstream
-                                                src="{{ asset('library/flag-icon-css/flags/4x3/bl.svg') }}"
-=======
                                                 src="{{ asset('assets/library/flag-icon-css/flags/4x3/bl.svg') }}"
->>>>>>> Stashed changes
                                                 alt="Saint Barthélemy Flag">
                                         </div>
                                     </div>
@@ -2754,11 +2034,7 @@
                                                 Saint Helena, Ascension and Tristan da Cunha
                                             </div>
                                             <img class="img-fluid"
-<<<<<<< Updated upstream
-                                                src="{{ asset('library/flag-icon-css/flags/4x3/sh.svg') }}"
-=======
                                                 src="{{ asset('assets/library/flag-icon-css/flags/4x3/sh.svg') }}"
->>>>>>> Stashed changes
                                                 alt="Saint Helena, Ascension and Tristan da Cunha Flag">
                                         </div>
                                     </div>
@@ -2770,11 +2046,7 @@
                                                 Saint Kitts and Nevis
                                             </div>
                                             <img class="img-fluid"
-<<<<<<< Updated upstream
-                                                src="{{ asset('library/flag-icon-css/flags/4x3/kn.svg') }}"
-=======
                                                 src="{{ asset('assets/library/flag-icon-css/flags/4x3/kn.svg') }}"
->>>>>>> Stashed changes
                                                 alt="Saint Kitts and Nevis Flag">
                                         </div>
                                     </div>
@@ -2785,11 +2057,7 @@
                                                 Saint Lucia
                                             </div>
                                             <img class="img-fluid"
-<<<<<<< Updated upstream
-                                                src="{{ asset('library/flag-icon-css/flags/4x3/lc.svg') }}"
-=======
                                                 src="{{ asset('assets/library/flag-icon-css/flags/4x3/lc.svg') }}"
->>>>>>> Stashed changes
                                                 alt="Saint Lucia Flag">
                                         </div>
                                     </div>
@@ -2800,11 +2068,7 @@
                                                 Saint Martin
                                             </div>
                                             <img class="img-fluid"
-<<<<<<< Updated upstream
-                                                src="{{ asset('library/flag-icon-css/flags/4x3/mf.svg') }}"
-=======
                                                 src="{{ asset('assets/library/flag-icon-css/flags/4x3/mf.svg') }}"
->>>>>>> Stashed changes
                                                 alt="Saint Martin Flag">
                                         </div>
                                     </div>
@@ -2816,11 +2080,7 @@
                                                 Saint Pierre and Miquelon
                                             </div>
                                             <img class="img-fluid"
-<<<<<<< Updated upstream
-                                                src="{{ asset('library/flag-icon-css/flags/4x3/pm.svg') }}"
-=======
                                                 src="{{ asset('assets/library/flag-icon-css/flags/4x3/pm.svg') }}"
->>>>>>> Stashed changes
                                                 alt="Saint Pierre and Miquelon Flag">
                                         </div>
                                     </div>
@@ -2832,11 +2092,7 @@
                                                 Saint Vincent and the Grenadines
                                             </div>
                                             <img class="img-fluid"
-<<<<<<< Updated upstream
-                                                src="{{ asset('library/flag-icon-css/flags/4x3/vc.svg') }}"
-=======
                                                 src="{{ asset('assets/library/flag-icon-css/flags/4x3/vc.svg') }}"
->>>>>>> Stashed changes
                                                 alt="Saint Vincent and the Grenadines Flag">
                                         </div>
                                     </div>
@@ -2847,11 +2103,7 @@
                                                 Samoa
                                             </div>
                                             <img class="img-fluid"
-<<<<<<< Updated upstream
-                                                src="{{ asset('library/flag-icon-css/flags/4x3/ws.svg') }}"
-=======
                                                 src="{{ asset('assets/library/flag-icon-css/flags/4x3/ws.svg') }}"
->>>>>>> Stashed changes
                                                 alt="Samoa Flag">
                                         </div>
                                     </div>
@@ -2862,11 +2114,7 @@
                                                 San Marino
                                             </div>
                                             <img class="img-fluid"
-<<<<<<< Updated upstream
-                                                src="{{ asset('library/flag-icon-css/flags/4x3/sm.svg') }}"
-=======
                                                 src="{{ asset('assets/library/flag-icon-css/flags/4x3/sm.svg') }}"
->>>>>>> Stashed changes
                                                 alt="San Marino Flag">
                                         </div>
                                     </div>
@@ -2878,11 +2126,7 @@
                                                 Sao Tome and Principe
                                             </div>
                                             <img class="img-fluid"
-<<<<<<< Updated upstream
-                                                src="{{ asset('library/flag-icon-css/flags/4x3/st.svg') }}"
-=======
                                                 src="{{ asset('assets/library/flag-icon-css/flags/4x3/st.svg') }}"
->>>>>>> Stashed changes
                                                 alt="Sao Tome and Principe Flag">
                                         </div>
                                     </div>
@@ -2893,11 +2137,7 @@
                                                 Saudi Arabia
                                             </div>
                                             <img class="img-fluid"
-<<<<<<< Updated upstream
-                                                src="{{ asset('library/flag-icon-css/flags/4x3/sa.svg') }}"
-=======
                                                 src="{{ asset('assets/library/flag-icon-css/flags/4x3/sa.svg') }}"
->>>>>>> Stashed changes
                                                 alt="Saudi Arabia Flag">
                                         </div>
                                     </div>
@@ -2908,11 +2148,7 @@
                                                 Senegal
                                             </div>
                                             <img class="img-fluid"
-<<<<<<< Updated upstream
-                                                src="{{ asset('library/flag-icon-css/flags/4x3/sn.svg') }}"
-=======
                                                 src="{{ asset('assets/library/flag-icon-css/flags/4x3/sn.svg') }}"
->>>>>>> Stashed changes
                                                 alt="Senegal Flag">
                                         </div>
                                     </div>
@@ -2923,11 +2159,7 @@
                                                 Serbia
                                             </div>
                                             <img class="img-fluid"
-<<<<<<< Updated upstream
-                                                src="{{ asset('library/flag-icon-css/flags/4x3/rs.svg') }}"
-=======
                                                 src="{{ asset('assets/library/flag-icon-css/flags/4x3/rs.svg') }}"
->>>>>>> Stashed changes
                                                 alt="Serbia Flag">
                                         </div>
                                     </div>
@@ -2938,11 +2170,7 @@
                                                 Seychelles
                                             </div>
                                             <img class="img-fluid"
-<<<<<<< Updated upstream
-                                                src="{{ asset('library/flag-icon-css/flags/4x3/sc.svg') }}"
-=======
                                                 src="{{ asset('assets/library/flag-icon-css/flags/4x3/sc.svg') }}"
->>>>>>> Stashed changes
                                                 alt="Seychelles Flag">
                                         </div>
                                     </div>
@@ -2953,11 +2181,7 @@
                                                 Sierra Leone
                                             </div>
                                             <img class="img-fluid"
-<<<<<<< Updated upstream
-                                                src="{{ asset('library/flag-icon-css/flags/4x3/sl.svg') }}"
-=======
                                                 src="{{ asset('assets/library/flag-icon-css/flags/4x3/sl.svg') }}"
->>>>>>> Stashed changes
                                                 alt="Sierra Leone Flag">
                                         </div>
                                     </div>
@@ -2968,11 +2192,7 @@
                                                 Singapore
                                             </div>
                                             <img class="img-fluid"
-<<<<<<< Updated upstream
-                                                src="{{ asset('library/flag-icon-css/flags/4x3/sg.svg') }}"
-=======
                                                 src="{{ asset('assets/library/flag-icon-css/flags/4x3/sg.svg') }}"
->>>>>>> Stashed changes
                                                 alt="Singapore Flag">
                                         </div>
                                     </div>
@@ -2983,11 +2203,7 @@
                                                 Sint Maarten
                                             </div>
                                             <img class="img-fluid"
-<<<<<<< Updated upstream
-                                                src="{{ asset('library/flag-icon-css/flags/4x3/sx.svg') }}"
-=======
                                                 src="{{ asset('assets/library/flag-icon-css/flags/4x3/sx.svg') }}"
->>>>>>> Stashed changes
                                                 alt="Sint Maarten Flag">
                                         </div>
                                     </div>
@@ -2998,11 +2214,7 @@
                                                 Slovakia
                                             </div>
                                             <img class="img-fluid"
-<<<<<<< Updated upstream
-                                                src="{{ asset('library/flag-icon-css/flags/4x3/sk.svg') }}"
-=======
                                                 src="{{ asset('assets/library/flag-icon-css/flags/4x3/sk.svg') }}"
->>>>>>> Stashed changes
                                                 alt="Slovakia Flag">
                                         </div>
                                     </div>
@@ -3013,11 +2225,7 @@
                                                 Slovenia
                                             </div>
                                             <img class="img-fluid"
-<<<<<<< Updated upstream
-                                                src="{{ asset('library/flag-icon-css/flags/4x3/si.svg') }}"
-=======
                                                 src="{{ asset('assets/library/flag-icon-css/flags/4x3/si.svg') }}"
->>>>>>> Stashed changes
                                                 alt="Slovenia Flag">
                                         </div>
                                     </div>
@@ -3028,11 +2236,7 @@
                                                 Solomon Islands
                                             </div>
                                             <img class="img-fluid"
-<<<<<<< Updated upstream
-                                                src="{{ asset('library/flag-icon-css/flags/4x3/sb.svg') }}"
-=======
                                                 src="{{ asset('assets/library/flag-icon-css/flags/4x3/sb.svg') }}"
->>>>>>> Stashed changes
                                                 alt="Solomon Islands Flag">
                                         </div>
                                     </div>
@@ -3043,11 +2247,7 @@
                                                 Somalia
                                             </div>
                                             <img class="img-fluid"
-<<<<<<< Updated upstream
-                                                src="{{ asset('library/flag-icon-css/flags/4x3/so.svg') }}"
-=======
                                                 src="{{ asset('assets/library/flag-icon-css/flags/4x3/so.svg') }}"
->>>>>>> Stashed changes
                                                 alt="Somalia Flag">
                                         </div>
                                     </div>
@@ -3058,11 +2258,7 @@
                                                 South Africa
                                             </div>
                                             <img class="img-fluid"
-<<<<<<< Updated upstream
-                                                src="{{ asset('library/flag-icon-css/flags/4x3/za.svg') }}"
-=======
                                                 src="{{ asset('assets/library/flag-icon-css/flags/4x3/za.svg') }}"
->>>>>>> Stashed changes
                                                 alt="South Africa Flag">
                                         </div>
                                     </div>
@@ -3074,11 +2270,7 @@
                                                 South Georgia and the South Sandwich Islands
                                             </div>
                                             <img class="img-fluid"
-<<<<<<< Updated upstream
-                                                src="{{ asset('library/flag-icon-css/flags/4x3/gs.svg') }}"
-=======
                                                 src="{{ asset('assets/library/flag-icon-css/flags/4x3/gs.svg') }}"
->>>>>>> Stashed changes
                                                 alt="South Georgia and the South Sandwich Islands Flag">
                                         </div>
                                     </div>
@@ -3089,11 +2281,7 @@
                                                 South Korea
                                             </div>
                                             <img class="img-fluid"
-<<<<<<< Updated upstream
-                                                src="{{ asset('library/flag-icon-css/flags/4x3/kr.svg') }}"
-=======
                                                 src="{{ asset('assets/library/flag-icon-css/flags/4x3/kr.svg') }}"
->>>>>>> Stashed changes
                                                 alt="South Korea Flag">
                                         </div>
                                     </div>
@@ -3104,11 +2292,7 @@
                                                 South Sudan
                                             </div>
                                             <img class="img-fluid"
-<<<<<<< Updated upstream
-                                                src="{{ asset('library/flag-icon-css/flags/4x3/ss.svg') }}"
-=======
                                                 src="{{ asset('assets/library/flag-icon-css/flags/4x3/ss.svg') }}"
->>>>>>> Stashed changes
                                                 alt="South Sudan Flag">
                                         </div>
                                     </div>
@@ -3119,11 +2303,7 @@
                                                 Spain
                                             </div>
                                             <img class="img-fluid"
-<<<<<<< Updated upstream
-                                                src="{{ asset('library/flag-icon-css/flags/4x3/es.svg') }}"
-=======
                                                 src="{{ asset('assets/library/flag-icon-css/flags/4x3/es.svg') }}"
->>>>>>> Stashed changes
                                                 alt="Spain Flag">
                                         </div>
                                     </div>
@@ -3134,11 +2314,7 @@
                                                 Sri Lanka
                                             </div>
                                             <img class="img-fluid"
-<<<<<<< Updated upstream
-                                                src="{{ asset('library/flag-icon-css/flags/4x3/lk.svg') }}"
-=======
                                                 src="{{ asset('assets/library/flag-icon-css/flags/4x3/lk.svg') }}"
->>>>>>> Stashed changes
                                                 alt="Sri Lanka Flag">
                                         </div>
                                     </div>
@@ -3149,11 +2325,7 @@
                                                 State of Palestine
                                             </div>
                                             <img class="img-fluid"
-<<<<<<< Updated upstream
-                                                src="{{ asset('library/flag-icon-css/flags/4x3/ps.svg') }}"
-=======
                                                 src="{{ asset('assets/library/flag-icon-css/flags/4x3/ps.svg') }}"
->>>>>>> Stashed changes
                                                 alt="State of Palestine Flag">
                                         </div>
                                     </div>
@@ -3164,11 +2336,7 @@
                                                 Sudan
                                             </div>
                                             <img class="img-fluid"
-<<<<<<< Updated upstream
-                                                src="{{ asset('library/flag-icon-css/flags/4x3/sd.svg') }}"
-=======
                                                 src="{{ asset('assets/library/flag-icon-css/flags/4x3/sd.svg') }}"
->>>>>>> Stashed changes
                                                 alt="Sudan Flag">
                                         </div>
                                     </div>
@@ -3179,11 +2347,7 @@
                                                 Suriname
                                             </div>
                                             <img class="img-fluid"
-<<<<<<< Updated upstream
-                                                src="{{ asset('library/flag-icon-css/flags/4x3/sr.svg') }}"
-=======
                                                 src="{{ asset('assets/library/flag-icon-css/flags/4x3/sr.svg') }}"
->>>>>>> Stashed changes
                                                 alt="Suriname Flag">
                                         </div>
                                     </div>
@@ -3195,11 +2359,7 @@
                                                 Svalbard and Jan Mayen
                                             </div>
                                             <img class="img-fluid"
-<<<<<<< Updated upstream
-                                                src="{{ asset('library/flag-icon-css/flags/4x3/sj.svg') }}"
-=======
                                                 src="{{ asset('assets/library/flag-icon-css/flags/4x3/sj.svg') }}"
->>>>>>> Stashed changes
                                                 alt="Svalbard and Jan Mayen Flag">
                                         </div>
                                     </div>
@@ -3210,11 +2370,7 @@
                                                 Swaziland
                                             </div>
                                             <img class="img-fluid"
-<<<<<<< Updated upstream
-                                                src="{{ asset('library/flag-icon-css/flags/4x3/sz.svg') }}"
-=======
                                                 src="{{ asset('assets/library/flag-icon-css/flags/4x3/sz.svg') }}"
->>>>>>> Stashed changes
                                                 alt="Swaziland Flag">
                                         </div>
                                     </div>
@@ -3225,11 +2381,7 @@
                                                 Sweden
                                             </div>
                                             <img class="img-fluid"
-<<<<<<< Updated upstream
-                                                src="{{ asset('library/flag-icon-css/flags/4x3/se.svg') }}"
-=======
                                                 src="{{ asset('assets/library/flag-icon-css/flags/4x3/se.svg') }}"
->>>>>>> Stashed changes
                                                 alt="Sweden Flag">
                                         </div>
                                     </div>
@@ -3240,11 +2392,7 @@
                                                 Switzerland
                                             </div>
                                             <img class="img-fluid"
-<<<<<<< Updated upstream
-                                                src="{{ asset('library/flag-icon-css/flags/4x3/ch.svg') }}"
-=======
                                                 src="{{ asset('assets/library/flag-icon-css/flags/4x3/ch.svg') }}"
->>>>>>> Stashed changes
                                                 alt="Switzerland Flag">
                                         </div>
                                     </div>
@@ -3255,11 +2403,7 @@
                                                 Syrian Arab Republic
                                             </div>
                                             <img class="img-fluid"
-<<<<<<< Updated upstream
-                                                src="{{ asset('library/flag-icon-css/flags/4x3/sy.svg') }}"
-=======
                                                 src="{{ asset('assets/library/flag-icon-css/flags/4x3/sy.svg') }}"
->>>>>>> Stashed changes
                                                 alt="Syrian Arab Republic Flag">
                                         </div>
                                     </div>
@@ -3270,11 +2414,7 @@
                                                 Taiwan
                                             </div>
                                             <img class="img-fluid"
-<<<<<<< Updated upstream
-                                                src="{{ asset('library/flag-icon-css/flags/4x3/tw.svg') }}"
-=======
                                                 src="{{ asset('assets/library/flag-icon-css/flags/4x3/tw.svg') }}"
->>>>>>> Stashed changes
                                                 alt="Taiwan Flag">
                                         </div>
                                     </div>
@@ -3285,11 +2425,7 @@
                                                 Tajikistan
                                             </div>
                                             <img class="img-fluid"
-<<<<<<< Updated upstream
-                                                src="{{ asset('library/flag-icon-css/flags/4x3/tj.svg') }}"
-=======
                                                 src="{{ asset('assets/library/flag-icon-css/flags/4x3/tj.svg') }}"
->>>>>>> Stashed changes
                                                 alt="Tajikistan Flag">
                                         </div>
                                     </div>
@@ -3300,11 +2436,7 @@
                                                 Tanzania
                                             </div>
                                             <img class="img-fluid"
-<<<<<<< Updated upstream
-                                                src="{{ asset('library/flag-icon-css/flags/4x3/tz.svg') }}"
-=======
                                                 src="{{ asset('assets/library/flag-icon-css/flags/4x3/tz.svg') }}"
->>>>>>> Stashed changes
                                                 alt="Tanzania Flag">
                                         </div>
                                     </div>
@@ -3315,11 +2447,7 @@
                                                 Thailand
                                             </div>
                                             <img class="img-fluid"
-<<<<<<< Updated upstream
-                                                src="{{ asset('library/flag-icon-css/flags/4x3/th.svg') }}"
-=======
                                                 src="{{ asset('assets/library/flag-icon-css/flags/4x3/th.svg') }}"
->>>>>>> Stashed changes
                                                 alt="Thailand Flag">
                                         </div>
                                     </div>
@@ -3330,11 +2458,7 @@
                                                 Timor-Leste
                                             </div>
                                             <img class="img-fluid"
-<<<<<<< Updated upstream
-                                                src="{{ asset('library/flag-icon-css/flags/4x3/tl.svg') }}"
-=======
                                                 src="{{ asset('assets/library/flag-icon-css/flags/4x3/tl.svg') }}"
->>>>>>> Stashed changes
                                                 alt="Timor-Leste Flag">
                                         </div>
                                     </div>
@@ -3345,11 +2469,7 @@
                                                 Togo
                                             </div>
                                             <img class="img-fluid"
-<<<<<<< Updated upstream
-                                                src="{{ asset('library/flag-icon-css/flags/4x3/tg.svg') }}"
-=======
                                                 src="{{ asset('assets/library/flag-icon-css/flags/4x3/tg.svg') }}"
->>>>>>> Stashed changes
                                                 alt="Togo Flag">
                                         </div>
                                     </div>
@@ -3360,11 +2480,7 @@
                                                 Tokelau
                                             </div>
                                             <img class="img-fluid"
-<<<<<<< Updated upstream
-                                                src="{{ asset('library/flag-icon-css/flags/4x3/tk.svg') }}"
-=======
                                                 src="{{ asset('assets/library/flag-icon-css/flags/4x3/tk.svg') }}"
->>>>>>> Stashed changes
                                                 alt="Tokelau Flag">
                                         </div>
                                     </div>
@@ -3375,11 +2491,7 @@
                                                 Tonga
                                             </div>
                                             <img class="img-fluid"
-<<<<<<< Updated upstream
-                                                src="{{ asset('library/flag-icon-css/flags/4x3/to.svg') }}"
-=======
                                                 src="{{ asset('assets/library/flag-icon-css/flags/4x3/to.svg') }}"
->>>>>>> Stashed changes
                                                 alt="Tonga Flag">
                                         </div>
                                     </div>
@@ -3391,11 +2503,7 @@
                                                 Trinidad and Tobago
                                             </div>
                                             <img class="img-fluid"
-<<<<<<< Updated upstream
-                                                src="{{ asset('library/flag-icon-css/flags/4x3/tt.svg') }}"
-=======
                                                 src="{{ asset('assets/library/flag-icon-css/flags/4x3/tt.svg') }}"
->>>>>>> Stashed changes
                                                 alt="Trinidad and Tobago Flag">
                                         </div>
                                     </div>
@@ -3406,11 +2514,7 @@
                                                 Tunisia
                                             </div>
                                             <img class="img-fluid"
-<<<<<<< Updated upstream
-                                                src="{{ asset('library/flag-icon-css/flags/4x3/tn.svg') }}"
-=======
                                                 src="{{ asset('assets/library/flag-icon-css/flags/4x3/tn.svg') }}"
->>>>>>> Stashed changes
                                                 alt="Tunisia Flag">
                                         </div>
                                     </div>
@@ -3421,11 +2525,7 @@
                                                 Turkey
                                             </div>
                                             <img class="img-fluid"
-<<<<<<< Updated upstream
-                                                src="{{ asset('library/flag-icon-css/flags/4x3/tr.svg') }}"
-=======
                                                 src="{{ asset('assets/library/flag-icon-css/flags/4x3/tr.svg') }}"
->>>>>>> Stashed changes
                                                 alt="Turkey Flag">
                                         </div>
                                     </div>
@@ -3436,11 +2536,7 @@
                                                 Turkmenistan
                                             </div>
                                             <img class="img-fluid"
-<<<<<<< Updated upstream
-                                                src="{{ asset('library/flag-icon-css/flags/4x3/tm.svg') }}"
-=======
                                                 src="{{ asset('assets/library/flag-icon-css/flags/4x3/tm.svg') }}"
->>>>>>> Stashed changes
                                                 alt="Turkmenistan Flag">
                                         </div>
                                     </div>
@@ -3452,11 +2548,7 @@
                                                 Turks and Caicos Islands
                                             </div>
                                             <img class="img-fluid"
-<<<<<<< Updated upstream
-                                                src="{{ asset('library/flag-icon-css/flags/4x3/tc.svg') }}"
-=======
                                                 src="{{ asset('assets/library/flag-icon-css/flags/4x3/tc.svg') }}"
->>>>>>> Stashed changes
                                                 alt="Turks and Caicos Islands Flag">
                                         </div>
                                     </div>
@@ -3467,11 +2559,7 @@
                                                 Tuvalu
                                             </div>
                                             <img class="img-fluid"
-<<<<<<< Updated upstream
-                                                src="{{ asset('library/flag-icon-css/flags/4x3/tv.svg') }}"
-=======
                                                 src="{{ asset('assets/library/flag-icon-css/flags/4x3/tv.svg') }}"
->>>>>>> Stashed changes
                                                 alt="Tuvalu Flag">
                                         </div>
                                     </div>
@@ -3482,11 +2570,7 @@
                                                 Uganda
                                             </div>
                                             <img class="img-fluid"
-<<<<<<< Updated upstream
-                                                src="{{ asset('library/flag-icon-css/flags/4x3/ug.svg') }}"
-=======
                                                 src="{{ asset('assets/library/flag-icon-css/flags/4x3/ug.svg') }}"
->>>>>>> Stashed changes
                                                 alt="Uganda Flag">
                                         </div>
                                     </div>
@@ -3497,11 +2581,7 @@
                                                 Ukraine
                                             </div>
                                             <img class="img-fluid"
-<<<<<<< Updated upstream
-                                                src="{{ asset('library/flag-icon-css/flags/4x3/ua.svg') }}"
-=======
                                                 src="{{ asset('assets/library/flag-icon-css/flags/4x3/ua.svg') }}"
->>>>>>> Stashed changes
                                                 alt="Ukraine Flag">
                                         </div>
                                     </div>
@@ -3512,11 +2592,7 @@
                                                 United Arab Emirates
                                             </div>
                                             <img class="img-fluid"
-<<<<<<< Updated upstream
-                                                src="{{ asset('library/flag-icon-css/flags/4x3/ae.svg') }}"
-=======
                                                 src="{{ asset('assets/library/flag-icon-css/flags/4x3/ae.svg') }}"
->>>>>>> Stashed changes
                                                 alt="United Arab Emirates Flag">
                                         </div>
                                     </div>
@@ -3527,11 +2603,7 @@
                                                 United Kingdom
                                             </div>
                                             <img class="img-fluid"
-<<<<<<< Updated upstream
-                                                src="{{ asset('library/flag-icon-css/flags/4x3/gb.svg') }}"
-=======
                                                 src="{{ asset('assets/library/flag-icon-css/flags/4x3/gb.svg') }}"
->>>>>>> Stashed changes
                                                 alt="United Kingdom Flag">
                                         </div>
                                     </div>
@@ -3543,11 +2615,7 @@
                                                 United States Minor Outlying Islands
                                             </div>
                                             <img class="img-fluid"
-<<<<<<< Updated upstream
-                                                src="{{ asset('library/flag-icon-css/flags/4x3/um.svg') }}"
-=======
                                                 src="{{ asset('assets/library/flag-icon-css/flags/4x3/um.svg') }}"
->>>>>>> Stashed changes
                                                 alt="United States Minor Outlying Islands Flag">
                                         </div>
                                     </div>
@@ -3559,11 +2627,7 @@
                                                 United States of America
                                             </div>
                                             <img class="img-fluid"
-<<<<<<< Updated upstream
-                                                src="{{ asset('library/flag-icon-css/flags/4x3/us.svg') }}"
-=======
                                                 src="{{ asset('assets/library/flag-icon-css/flags/4x3/us.svg') }}"
->>>>>>> Stashed changes
                                                 alt="United States of America Flag">
                                         </div>
                                     </div>
@@ -3574,11 +2638,7 @@
                                                 Uruguay
                                             </div>
                                             <img class="img-fluid"
-<<<<<<< Updated upstream
-                                                src="{{ asset('library/flag-icon-css/flags/4x3/uy.svg') }}"
-=======
                                                 src="{{ asset('assets/library/flag-icon-css/flags/4x3/uy.svg') }}"
->>>>>>> Stashed changes
                                                 alt="Uruguay Flag">
                                         </div>
                                     </div>
@@ -3589,11 +2649,7 @@
                                                 Uzbekistan
                                             </div>
                                             <img class="img-fluid"
-<<<<<<< Updated upstream
-                                                src="{{ asset('library/flag-icon-css/flags/4x3/uz.svg') }}"
-=======
                                                 src="{{ asset('assets/library/flag-icon-css/flags/4x3/uz.svg') }}"
->>>>>>> Stashed changes
                                                 alt="Uzbekistan Flag">
                                         </div>
                                     </div>
@@ -3604,11 +2660,7 @@
                                                 Vanuatu
                                             </div>
                                             <img class="img-fluid"
-<<<<<<< Updated upstream
-                                                src="{{ asset('library/flag-icon-css/flags/4x3/vu.svg') }}"
-=======
                                                 src="{{ asset('assets/library/flag-icon-css/flags/4x3/vu.svg') }}"
->>>>>>> Stashed changes
                                                 alt="Vanuatu Flag">
                                         </div>
                                     </div>
@@ -3620,11 +2672,7 @@
                                                 Venezuela (Bolivarian Republic of)
                                             </div>
                                             <img class="img-fluid"
-<<<<<<< Updated upstream
-                                                src="{{ asset('library/flag-icon-css/flags/4x3/ve.svg') }}"
-=======
                                                 src="{{ asset('assets/library/flag-icon-css/flags/4x3/ve.svg') }}"
->>>>>>> Stashed changes
                                                 alt="Venezuela (Bolivarian Republic of) Flag">
                                         </div>
                                     </div>
@@ -3635,11 +2683,7 @@
                                                 Vietnam
                                             </div>
                                             <img class="img-fluid"
-<<<<<<< Updated upstream
-                                                src="{{ asset('library/flag-icon-css/flags/4x3/vn.svg') }}"
-=======
                                                 src="{{ asset('assets/library/flag-icon-css/flags/4x3/vn.svg') }}"
->>>>>>> Stashed changes
                                                 alt="Vietnam Flag">
                                         </div>
                                     </div>
@@ -3651,11 +2695,7 @@
                                                 Virgin Islands (British)
                                             </div>
                                             <img class="img-fluid"
-<<<<<<< Updated upstream
-                                                src="{{ asset('library/flag-icon-css/flags/4x3/vg.svg') }}"
-=======
                                                 src="{{ asset('assets/library/flag-icon-css/flags/4x3/vg.svg') }}"
->>>>>>> Stashed changes
                                                 alt="Virgin Islands (British) Flag">
                                         </div>
                                     </div>
@@ -3667,11 +2707,7 @@
                                                 Virgin Islands (U.S.)
                                             </div>
                                             <img class="img-fluid"
-<<<<<<< Updated upstream
-                                                src="{{ asset('library/flag-icon-css/flags/4x3/vi.svg') }}"
-=======
                                                 src="{{ asset('assets/library/flag-icon-css/flags/4x3/vi.svg') }}"
->>>>>>> Stashed changes
                                                 alt="Virgin Islands (U.S.) Flag">
                                         </div>
                                     </div>
@@ -3682,11 +2718,7 @@
                                                 Wallis and Futuna
                                             </div>
                                             <img class="img-fluid"
-<<<<<<< Updated upstream
-                                                src="{{ asset('library/flag-icon-css/flags/4x3/wf.svg') }}"
-=======
                                                 src="{{ asset('assets/library/flag-icon-css/flags/4x3/wf.svg') }}"
->>>>>>> Stashed changes
                                                 alt="Wallis and Futuna Flag">
                                         </div>
                                     </div>
@@ -3697,11 +2729,7 @@
                                                 Western Sahara
                                             </div>
                                             <img class="img-fluid"
-<<<<<<< Updated upstream
-                                                src="{{ asset('library/flag-icon-css/flags/4x3/eh.svg') }}"
-=======
                                                 src="{{ asset('assets/library/flag-icon-css/flags/4x3/eh.svg') }}"
->>>>>>> Stashed changes
                                                 alt="Western Sahara Flag">
                                         </div>
                                     </div>
@@ -3712,11 +2740,7 @@
                                                 Yemen
                                             </div>
                                             <img class="img-fluid"
-<<<<<<< Updated upstream
-                                                src="{{ asset('library/flag-icon-css/flags/4x3/ye.svg') }}"
-=======
                                                 src="{{ asset('assets/library/flag-icon-css/flags/4x3/ye.svg') }}"
->>>>>>> Stashed changes
                                                 alt="Yemen Flag">
                                         </div>
                                     </div>
@@ -3727,11 +2751,7 @@
                                                 Zambia
                                             </div>
                                             <img class="img-fluid"
-<<<<<<< Updated upstream
-                                                src="{{ asset('library/flag-icon-css/flags/4x3/zm.svg') }}"
-=======
                                                 src="{{ asset('assets/library/flag-icon-css/flags/4x3/zm.svg') }}"
->>>>>>> Stashed changes
                                                 alt="Zambia Flag">
                                         </div>
                                     </div>
@@ -3742,11 +2762,7 @@
                                                 Zimbabwe
                                             </div>
                                             <img class="img-fluid"
-<<<<<<< Updated upstream
-                                                src="{{ asset('library/flag-icon-css/flags/4x3/zw.svg') }}"
-=======
                                                 src="{{ asset('assets/library/flag-icon-css/flags/4x3/zw.svg') }}"
->>>>>>> Stashed changes
                                                 alt="Zimbabwe Flag">
                                         </div>
                                     </div>

@@ -4,15 +4,8 @@
 
 @push('style')
     <!-- CSS Libraries -->
-<<<<<<< Updated upstream
-    <link rel="stylesheet"
-        href="{{ asset('library/weathericons/css/weather-icons.min.css') }}">
-    <link rel="stylesheet"
-        href="{{ asset('library/weathericons/css/weather-icons-wind.min.css') }}">
-=======
     <link rel="stylesheet" href="{{ asset('assets/library/weathericons/css/weather-icons.min.css') }}">
     <link rel="stylesheet" href="{{ asset('assets/library/weathericons/css/weather-icons-wind.min.css') }}">
->>>>>>> Stashed changes
 @endpush
 
 @section('main')

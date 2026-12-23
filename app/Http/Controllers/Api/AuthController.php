@@ -7,6 +7,7 @@ use App\Http\Controllers\Controller;
 use App\Models\TukangLocation;
 use App\Models\TukangProfile;
 use App\Models\User;
+use App\Services\ReferralService;
 use App\Traits\ImageUploadTrait;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
@@ -31,6 +32,13 @@ class AuthController extends Controller
 
     public function register(Request $request): JsonResponse
     {
+        // Kode referral: rapikan dulu (spasi, huruf besar) sebelum divalidasi.
+        if ($request->filled('referral_code')) {
+            $request->merge([
+                'referral_code' => strtoupper(trim((string) $request->referral_code)),
+            ]);
+        }
+
         $request->validate([
             'name'     => 'required|string|max:255',
             'email'    => 'required|email|unique:users,email',
@@ -38,6 +46,10 @@ class AuthController extends Controller
             'password' => ['required', 'confirmed', Password::min(8)],
             // Terima "partner" dari Flutter, tapi simpan sebagai "tukang"
             'role'     => 'required|in:customer,tukang,partner',
+            // Opsional. Kalau diisi, harus kode milik user yang sudah ada.
+            'referral_code' => 'nullable|string|max:12|exists:users,referral_code',
+        ], [
+            'referral_code.exists' => 'Kode referral tidak valid.',
         ]);
 
         // Normalisasi: "partner" → "tukang"
@@ -51,6 +63,9 @@ class AuthController extends Controller
                 'password' => Hash::make($request->password),
                 'role'     => $role,
             ]);
+
+            // Hubungkan ke pemilik kode (hanya customer; kode sendiri diabaikan).
+            app(ReferralService::class)->attachReferrer($user, $request->referral_code);
 
             // Tukang/Partner → auto buat profile & location
             if ($user->role === 'tukang') {
@@ -316,6 +331,7 @@ class AuthController extends Controller
 
             $data['partner_profile'] = $profile ? [
                 'id'              => $profile->id,
+                'user_id'         => $profile->user_id,
                 'bio'             => $profile->bio,
                 'address'         => $profile->address,
                 'city'            => $profile->city,
@@ -326,8 +342,11 @@ class AuthController extends Controller
                 'is_verified'     => (bool) ($profile->is_verified ?? false),
                 'verified_at'     => $profile->verified_at ?? null,
                 'rating'          => $profile->rating ?? 0,
+                'is_available'    => (bool) ($profile->is_available ?? true),
                 'total_reviews'   => $profile->total_reviews ?? 0,
-                'total_jobs_done' => $profile->total_jobs_done ?? 0,
+                // kolom di DB bernama total_jobs (Flutter membaca total_jobs)
+                'total_jobs'      => $profile->total_jobs ?? 0,
+                'total_jobs_done' => $profile->total_jobs ?? 0, // alias lama
                 'photo_url'       => $profile->photo ? asset($profile->photo) : null,
                 'id_card_url'     => $profile->id_card_photo ? asset($profile->id_card_photo) : null,
             ] : null;

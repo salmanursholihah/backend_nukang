@@ -1,75 +1,195 @@
-@extends('layouts.admin')
+@extends('layouts.app')
 
 @section('title', 'Kategori')
-@section('page-title', 'Kategori Layanan')
-@section('page-subtitle', 'Kelola kategori layanan yang tersedia di platform')
 
-@section('content')
+@section('main')
+    <div class="main-content">
+        <section class="section">
 
-<div class="card">
-    <div class="card-header" style="flex-direction:column; align-items:stretch;">
-        <form method="GET" style="display:flex; gap:10px; flex-wrap:wrap; align-items:center; width:100%; justify-content:space-between;">
-            <div style="display:flex; gap:10px; flex-wrap:wrap;">
-                <input type="text" name="search" value="{{ $filters['search'] ?? '' }}" class="form-control" placeholder="Cari kategori..." style="max-width:240px;">
-                <select name="is_active" class="form-control" style="max-width:170px;" onchange="this.form.submit()">
-                    <option value="">Semua Status</option>
-                    <option value="1" {{ ($filters['is_active'] ?? '')=='1'?'selected':'' }}>Aktif</option>
-                    <option value="0" {{ ($filters['is_active'] ?? '')=='0'?'selected':'' }}>Nonaktif</option>
-                </select>
-                <button type="submit" class="btn btn-primary btn-sm">Cari</button>
+            <div class="section-header">
+                <h1>Kategori</h1>
+                <div class="section-header-breadcrumb">
+                    <div class="breadcrumb-item">
+                        <a href="{{ route('admin.dashboard') }}">Dashboard</a>
+                    </div>
+                    <div class="breadcrumb-item active">Kategori</div>
+                </div>
             </div>
-            <a href="{{ route('admin.categories.create') }}" class="btn btn-primary btn-sm btn-icon">
-                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" /></svg>
-                Tambah Kategori
-            </a>
-        </form>
-    </div>
-    <div class="card-body no-pad">
-        @if($categories->isEmpty())
-            <div class="empty-state">
-                <h4>Belum ada kategori</h4>
-                <p>Tambahkan kategori pertama untuk mengelompokkan layanan.</p>
-            </div>
-        @else
-            <div class="table-wrap">
-                <table class="dash-table">
-                    <thead><tr><th>Kategori</th><th>Jumlah Layanan</th><th>Status</th><th></th></tr></thead>
-                    <tbody>
-                        @foreach($categories as $category)
-                        <tr>
-                            <td>
-                                <div class="cell-user">
-                                    @if($category->image)
-                                        <img src="{{ asset($category->image) }}" alt="" style="width:34px;height:34px;border-radius:8px;object-fit:cover;">
-                                    @else
-                                        <span class="avatar-fallback" style="border-radius:8px;">{{ strtoupper(substr($category->name,0,1)) }}</span>
-                                    @endif
-                                    <div class="name">{{ $category->name }}</div>
+
+            {{-- Alert --}}
+            @if (session('success'))
+                <div class="alert alert-success alert-dismissible fade show">
+                    <i class="fas fa-check-circle mr-2"></i> {{ session('success') }}
+                    <button type="button" class="close" data-dismiss="alert">
+                        <span>&times;</span>
+                    </button>
+                </div>
+            @endif
+
+            @if (session('error'))
+                <div class="alert alert-danger alert-dismissible fade show">
+                    <i class="fas fa-exclamation-circle mr-2"></i> {{ session('error') }}
+                    <button type="button" class="close" data-dismiss="alert">
+                        <span>&times;</span>
+                    </button>
+                </div>
+            @endif
+
+            <div class="section-body">
+                <div class="card">
+
+                    {{-- Header --}}
+                    <div class="card-header">
+                        <h4>Daftar Kategori</h4>
+                        <div class="card-header-action">
+                            <a href="{{ route('admin.categories.create') }}" class="btn btn-primary">
+                                <i class="fas fa-plus"></i> Tambah Kategori
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="card-body">
+
+                        {{-- Filter --}}
+                        <form method="GET" action="{{ route('admin.categories.index') }}" class="mb-4">
+                            <div class="row">
+                                <div class="col-md-4">
+                                    <input type="text" name="search" class="form-control"
+                                        placeholder="Cari nama kategori..." value="{{ request('search') }}">
                                 </div>
-                            </td>
-                            <td>{{ $category->services_count }}</td>
-                            <td>
-                                @if($category->is_active)
-                                    <span class="badge badge-success">Aktif</span>
-                                @else
-                                    <span class="badge badge-danger">Nonaktif</span>
-                                @endif
-                            </td>
-                            <td style="display:flex; gap:6px;">
-                                <a href="{{ route('admin.categories.show', $category->id) }}" class="btn btn-ghost btn-sm">Detail</a>
-                                <a href="{{ route('admin.categories.edit', $category->id) }}" class="btn btn-outline btn-sm">Edit</a>
-                            </td>
-                        </tr>
-                        @endforeach
-                    </tbody>
-                </table>
-            </div>
-            <div class="dash-pagination">
-                <span class="muted" style="color:var(--gray-mid); font-size:0.85rem;">Menampilkan {{ $categories->firstItem() }}–{{ $categories->lastItem() }} dari {{ $categories->total() }}</span>
-                <div class="page-links">{{ $categories->onEachSide(1)->links() }}</div>
-            </div>
-        @endif
-    </div>
-</div>
 
+                                <div class="col-md-3">
+                                    <select name="is_active" class="form-control">
+                                        <option value="">Semua Status</option>
+                                        <option value="1" {{ request('is_active') === '1' ? 'selected' : '' }}>
+                                            Aktif
+                                        </option>
+                                        <option value="0" {{ request('is_active') === '0' ? 'selected' : '' }}>
+                                            Nonaktif
+                                        </option>
+                                    </select>
+                                </div>
+
+                                <div class="col-md-2">
+                                    <button type="submit" class="btn btn-primary btn-block">
+                                        <i class="fas fa-search"></i> Filter
+                                    </button>
+                                </div>
+
+                                <div class="col-md-2">
+                                    <a href="{{ route('admin.categories.index') }}" class="btn btn-secondary btn-block">
+                                        <i class="fas fa-times"></i> Reset
+                                    </a>
+                                </div>
+                            </div>
+                        </form>
+
+                        {{-- Table --}}
+                        <div class="table-responsive">
+                            <table class="table table-striped">
+                                <thead>
+                                    <tr>
+                                        <th>#</th>
+                                        <th>Image</th>
+                                        <th>Nama</th>
+                                        <th>Slug</th>
+                                        <th>Jumlah Service</th>
+                                        <th>Status</th>
+                                        <th>Aksi</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @forelse ($categories as $category)
+                                        <tr>
+                                            <td>{{ $categories->firstItem() + $loop->index }}</td>
+
+                                            {{-- IMAGE FIX --}}
+                                            <td>
+                                                @if ($category->image)
+                                                    <img src="{{ asset('storage/' . $category->image) }}" width="40"
+                                                        height="40" class="rounded" style="object-fit:cover;">
+                                                @else
+                                                    <div class="bg-light rounded d-flex align-items-center justify-content-center"
+                                                        style="width:40px;height:40px;">
+                                                        <i class="fas fa-image text-muted"></i>
+                                                    </div>
+                                                @endif
+                                            </td>
+
+                                            <td>
+                                                <a href="{{ route('admin.categories.show', $category) }}">
+                                                    {{ $category->name }}
+                                                </a>
+                                            </td>
+
+                                            <td>
+                                                <code>{{ $category->slug }}</code>
+                                            </td>
+
+                                            <td>
+                                                <span class="badge badge-info">
+                                                    {{ $category->services_count ?? 0 }} service
+                                                </span>
+                                            </td>
+
+                                            <td>
+                                                <span
+                                                    class="badge badge-{{ $category->is_active ? 'success' : 'danger' }}">
+                                                    {{ $category->is_active ? 'Aktif' : 'Nonaktif' }}
+                                                </span>
+                                            </td>
+
+                                            <td>
+                                                <a href="{{ route('admin.categories.show', $category) }}"
+                                                    class="btn btn-sm btn-info" title="Detail">
+                                                    <i class="fas fa-eye"></i>
+                                                </a>
+
+                                                <a href="{{ route('admin.categories.edit', $category) }}"
+                                                    class="btn btn-sm btn-warning" title="Edit">
+                                                    <i class="fas fa-edit"></i>
+                                                </a>
+
+                                                <form method="POST"
+                                                    action="{{ route('admin.categories.destroy', $category) }}"
+                                                    class="d-inline">
+                                                    @csrf
+                                                    @method('DELETE')
+
+                                                    <button type="submit" class="btn btn-sm btn-danger"
+                                                        onclick="return confirm('Hapus kategori {{ $category->name }}?')">
+                                                        <i class="fas fa-trash"></i>
+                                                    </button>
+                                                </form>
+                                            </td>
+                                        </tr>
+                                    @empty
+                                        <tr>
+                                            <td colspan="7" class="text-center text-muted py-4">
+                                                <i class="fas fa-list fa-2x mb-2 d-block"></i>
+                                                Belum ada kategori
+                                            </td>
+                                        </tr>
+                                    @endforelse
+                                </tbody>
+                            </table>
+                        </div>
+
+                        {{-- Pagination --}}
+                        <div class="d-flex justify-content-between align-items-center mt-3">
+                            <div class="text-muted">
+                                Menampilkan {{ $categories->firstItem() ?? 0 }}–
+                                {{ $categories->lastItem() ?? 0 }}
+                                dari {{ $categories->total() }} kategori
+                            </div>
+
+                            {{ $categories->links() }}
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+        </section>
+    </div>
 @endsection

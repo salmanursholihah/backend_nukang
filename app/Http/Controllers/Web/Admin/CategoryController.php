@@ -7,15 +7,12 @@ use App\Models\Category;
 use App\Traits\ImageUploadTrait;
 use Illuminate\Http\Request;
 use Illuminate\Support\Str;
-use Illuminate\View\View;
-use Illuminate\Http\RedirectResponse;
 
 class CategoryController extends Controller
 {
     use ImageUploadTrait;
 
-    // GET /admin/categories
-    public function index(Request $request): View
+    public function index(Request $request)
     {
         $query = Category::withCount('services');
 
@@ -27,40 +24,17 @@ class CategoryController extends Controller
             $query->where('is_active', (bool) $request->is_active);
         }
 
-        $categories = $query->latest()->paginate($request->get('per_page', 15))->withQueryString();
+        $categories = $query->latest()->paginate(15)->appends(request()->query());
 
-        return view('admin.categories.index', [
-            'categories' => $categories,
-            'filters'    => $request->only(['search', 'is_active']),
-        ]);
+        return view('admin.categories.index', compact('categories'));
     }
 
-    // GET /admin/categories/create
-    public function create(): View
+    public function create()
     {
         return view('admin.categories.create');
     }
 
-    // GET /admin/categories/{category}
-    public function show(Category $category): View
-    {
-        $category->load(['services' => fn($q) => $q->orderBy('name')]);
-
-        return view('admin.categories.show', [
-            'category' => $category,
-        ]);
-    }
-
-    // GET /admin/categories/{category}/edit
-    public function edit(Category $category): View
-    {
-        return view('admin.categories.edit', [
-            'category' => $category,
-        ]);
-    }
-
-    // POST /admin/categories
-    public function store(Request $request): RedirectResponse
+    public function store(Request $request)
     {
         $request->validate([
             'name'      => 'required|string|max:100|unique:categories,name',
@@ -73,31 +47,42 @@ class CategoryController extends Controller
             $imagePath = $this->uploadImage($request->file('image'), 'categories');
         }
 
-        $category = Category::create([
+        Category::create([
             'name'      => $request->name,
             'slug'      => Str::slug($request->name),
             'image'     => $imagePath,
-            'is_active' => $request->input('is_active', true),
+            'is_active' => $request->boolean('is_active', true),
         ]);
 
-        return redirect()->route('admin.categories.show', $category->id)
-            ->with('success', 'Kategori berhasil dibuat.');
+        return redirect()
+            ->route('admin.categories.index')
+            ->with('success', 'Kategori berhasil ditambahkan.');
     }
 
-    // PUT /admin/categories/{category}
-    public function update(Request $request, Category $category): RedirectResponse
+    public function show(Category $category)
+    {
+        $category->load(['services' => fn($q) => $q->orderBy('name')]);
+        return view('admin.categories.show', compact('category'));
+    }
+
+    public function edit(Category $category)
+    {
+        return view('admin.categories.edit', compact('category'));
+    }
+
+    public function update(Request $request, Category $category)
     {
         $request->validate([
-            'name'      => 'sometimes|string|max:100|unique:categories,name,' . $category->id,
+            'name'      => 'required|string|max:100|unique:categories,name,' . $category->id,
             'image'     => 'nullable|image|mimes:jpg,jpeg,png,webp,svg|max:1024',
             'is_active' => 'sometimes|boolean',
         ]);
 
-        $data = $request->only('name', 'is_active');
-
-        if ($request->filled('name')) {
-            $data['slug'] = Str::slug($request->name);
-        }
+        $data = [
+            'name'      => $request->name,
+            'slug'      => Str::slug($request->name),
+            'is_active' => $request->boolean('is_active'),
+        ];
 
         if ($request->hasFile('image')) {
             $data['image'] = $this->replaceImage($request->file('image'), 'categories', $category->image);
@@ -105,12 +90,12 @@ class CategoryController extends Controller
 
         $category->update($data);
 
-        return redirect()->route('admin.categories.show', $category->id)
+        return redirect()
+            ->route('admin.categories.index')
             ->with('success', 'Kategori berhasil diupdate.');
     }
 
-    // DELETE /admin/categories/{category}
-    public function destroy(Category $category): RedirectResponse
+    public function destroy(Category $category)
     {
         if ($category->services()->count() > 0) {
             return back()->with('error', 'Kategori tidak bisa dihapus karena masih memiliki service.');
@@ -119,7 +104,8 @@ class CategoryController extends Controller
         $this->deleteImage($category->image);
         $category->delete();
 
-        return redirect()->route('admin.categories.index')
+        return redirect()
+            ->route('admin.categories.index')
             ->with('success', 'Kategori berhasil dihapus.');
     }
 }

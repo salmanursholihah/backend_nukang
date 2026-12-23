@@ -13,7 +13,5 @@ class VerifyCsrfToken extends Middleware
      */
     protected $except = [
         'api/payment/notification',
-        'api/bca/callback',
-        'webhooks/*',
     ];
 }

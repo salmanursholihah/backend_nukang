@@ -8,15 +8,12 @@ use App\Models\Service;
 use App\Traits\ImageUploadTrait;
 use Illuminate\Http\Request;
 use Illuminate\Support\Str;
-use Illuminate\View\View;
-use Illuminate\Http\RedirectResponse;
 
 class ServiceController extends Controller
 {
     use ImageUploadTrait;
 
-    // GET /admin/services
-    public function index(Request $request): View
+    public function index(Request $request)
     {
         $query = Service::with('category:id,name');
 
@@ -32,46 +29,20 @@ class ServiceController extends Controller
             $query->where('name', 'like', '%' . $request->search . '%');
         }
 
-        $services = $query->latest()->paginate($request->get('per_page', 15))->withQueryString();
+        $services = $query->latest()->paginate(15)->appends(request()->query());
 
-        return view('admin.services.index', [
-            'services'   => $services,
-            'categories' => Category::orderBy('name')->get(),
-            'filters'    => $request->only(['category_id', 'is_active', 'search']),
-        ]);
+        $categories = Category::where('is_active', true)->orderBy('name')->get();
+
+        return view('admin.services.index', compact('services', 'categories'));
     }
 
-    // GET /admin/services/create
-    public function create(): View
+    public function create()
     {
-        return view('admin.services.create', [
-            'categories' => Category::orderBy('name')->get(),
-        ]);
+        $categories = Category::where('is_active', true)->orderBy('name')->get();
+        return view('admin.services.create', compact('categories'));
     }
 
-    // GET /admin/services/{service}
-    public function show(Service $service): View
-    {
-        $service->load('category:id,name,slug');
-
-        return view('admin.services.show', [
-            'service' => $service,
-        ]);
-    }
-
-    // GET /admin/services/{service}/edit
-    public function edit(Service $service): View
-    {
-        $service->load('category:id,name');
-
-        return view('admin.services.edit', [
-            'service'    => $service,
-            'categories' => Category::orderBy('name')->get(),
-        ]);
-    }
-
-    // POST /admin/services
-    public function store(Request $request): RedirectResponse
+    public function store(Request $request)
     {
         $request->validate([
             'category_id'    => 'required|exists:categories,id',
@@ -89,7 +60,7 @@ class ServiceController extends Controller
             $thumbnailPath = $this->uploadImage($request->file('thumbnail'), 'services');
         }
 
-        $service = Service::create([
+        Service::create([
             'category_id'    => $request->category_id,
             'name'           => $request->name,
             'slug'           => Str::slug($request->name),
@@ -98,19 +69,32 @@ class ServiceController extends Controller
             'price_per_unit' => $request->input('price_per_unit'),
             'unit'           => $request->input('unit'),
             'thumbnail'      => $thumbnailPath,
-            'is_active'      => $request->input('is_active', true),
+            'is_active'      => $request->boolean('is_active', true),
         ]);
 
-        return redirect()->route('admin.services.show', $service->id)
-            ->with('success', 'Service berhasil dibuat.');
+        return redirect()
+            ->route('admin.services.index')
+            ->with('success', 'Service berhasil ditambahkan.');
     }
 
-    // PUT /admin/services/{service}
-    public function update(Request $request, Service $service): RedirectResponse
+    public function show(Service $service)
+    {
+        $service->load('category:id,name');
+        return view('admin.services.show', compact('service'));
+    }
+
+    public function edit(Service $service)
+    {
+        $service->load('category:id,name');
+        $categories = Category::where('is_active', true)->orderBy('name')->get();
+        return view('admin.services.edit', compact('service', 'categories'));
+    }
+
+    public function update(Request $request, Service $service)
     {
         $request->validate([
-            'category_id'    => 'sometimes|exists:categories,id',
-            'name'           => 'sometimes|string|max:150|unique:services,name,' . $service->id,
+            'category_id'    => 'required|exists:categories,id',
+            'name'           => 'required|string|max:150|unique:services,name,' . $service->id,
             'description'    => 'nullable|string',
             'base_price'     => 'nullable|numeric|min:0',
             'price_per_unit' => 'nullable|numeric|min:0',
@@ -119,29 +103,39 @@ class ServiceController extends Controller
             'is_active'      => 'sometimes|boolean',
         ]);
 
-        $data = $request->only('category_id', 'name', 'description', 'base_price', 'price_per_unit', 'unit', 'is_active');
-
-        if ($request->filled('name')) {
-            $data['slug'] = Str::slug($request->name);
-        }
+        $data = [
+            'category_id'    => $request->category_id,
+            'name'           => $request->name,
+            'slug'           => Str::slug($request->name),
+            'description'    => $request->description,
+            'base_price'     => $request->input('base_price'),
+            'price_per_unit' => $request->input('price_per_unit'),
+            'unit'           => $request->input('unit'),
+            'is_active'      => $request->boolean('is_active'),
+        ];
 
         if ($request->hasFile('thumbnail')) {
-            $data['thumbnail'] = $this->replaceImage($request->file('thumbnail'), 'services', $service->thumbnail);
+            $data['thumbnail'] = $this->replaceImage(
+                $request->file('thumbnail'),
+                'services',
+                $service->thumbnail
+            );
         }
 
         $service->update($data);
 
-        return redirect()->route('admin.services.show', $service->id)
+        return redirect()
+            ->route('admin.services.index')
             ->with('success', 'Service berhasil diupdate.');
     }
 
-    // DELETE /admin/services/{service}
-    public function destroy(Service $service): RedirectResponse
+    public function destroy(Service $service)
     {
         $this->deleteImage($service->thumbnail);
         $service->delete();
 
-        return redirect()->route('admin.services.index')
+        return redirect()
+            ->route('admin.services.index')
             ->with('success', 'Service berhasil dihapus.');
     }
 }

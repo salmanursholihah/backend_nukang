@@ -4,21 +4,10 @@
 
 @push('style')
     <!-- CSS Libraries -->
-<<<<<<< Updated upstream
-    <link rel="stylesheet"
-        href="{{ asset('library/summernote/dist/summernote-bs4.css') }}">
-    <link rel="stylesheet"
-        href="{{ asset('library/codemirror/lib/codemirror.css') }}">
-    <link rel="stylesheet"
-        href="{{ asset('library/codemirror/theme/duotone-dark.css') }}">
-    <link rel="stylesheet"
-        href="{{ asset('library/selectric/public/selectric.css') }}">
-=======
     <link rel="stylesheet" href="{{ asset('assets/library/summernote/dist/summernote-bs4.css') }}">
     <link rel="stylesheet" href="{{ asset('assets/library/codemirror/lib/codemirror.css') }}">
     <link rel="stylesheet" href="{{ asset('assets/library/codemirror/theme/duotone-dark.css') }}">
     <link rel="stylesheet" href="{{ asset('assets/library/selectric/public/selectric.css') }}">
->>>>>>> Stashed changes
 @endpush
 
 @section('main')
@@ -161,17 +150,10 @@ setTimeout(function() {
 
 @push('scripts')
     <!-- JS Libraies -->
-<<<<<<< Updated upstream
-    <script src="{{ asset('library/summernote/dist/summernote-bs4.js') }}"></script>
-    <script src="{{ asset('library/codemirror/lib/codemirror.js') }}"></script>
-    <script src="{{ asset('library/codemirror/mode/javascript/javascript.js') }}"></script>
-    <script src="{{ asset('library/selectric/public/jquery.selectric.min.js') }}"></script>
-=======
     <script src="{{ asset('assets/library/summernote/dist/summernote-bs4.js') }}"></script>
     <script src="{{ asset('assets/library/codemirror/lib/codemirror.js') }}"></script>
     <script src="{{ asset('assets/library/codemirror/mode/javascript/javascript.js') }}"></script>
     <script src="{{ asset('assets/library/selectric/public/jquery.selectric.min.js') }}"></script>
->>>>>>> Stashed changes
 
     <!-- Page Specific JS File -->
 @endpush

@@ -8,17 +8,19 @@ use App\Models\User;
 use App\Traits\ImageUploadTrait;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
-use Illuminate\View\View;
-use Illuminate\Http\RedirectResponse;
 
 class UserController extends Controller
 {
     use ImageUploadTrait;
 
+    // =========================================================
+    // INDEX — Daftar semua user
     // GET /admin/users
-    public function index(Request $request): View
+    // =========================================================
+
+    public function index(Request $request)
     {
-        $query = User::with('tukangProfile:user_id,rating,total_jobs,is_verified,is_available,city');
+        $query = User::with('tukangProfile:user_id,rating,total_jobs,is_verified,city');
 
         if ($request->filled('role')) {
             $query->where('role', $request->role);
@@ -29,32 +31,46 @@ class UserController extends Controller
         }
 
         if ($request->filled('is_verified')) {
-            $query->whereHas('tukangProfile', fn($q) => $q->where('is_verified', (bool) $request->is_verified));
+            $query->whereHas(
+                'tukangProfile',
+                fn($q) =>
+                $q->where('is_verified', (bool) $request->is_verified)
+            );
         }
 
         if ($request->filled('search')) {
             $search = $request->search;
-            $query->where(fn($q) => $q->where('name', 'like', "%{$search}%")
-                ->orWhere('email', 'like', "%{$search}%")
-                ->orWhere('phone', 'like', "%{$search}%"));
+            $query->where(
+                fn($q) =>
+                $q->where('name', 'like', "%{$search}%")
+                    ->orWhere('email', 'like', "%{$search}%")
+                    ->orWhere('phone', 'like', "%{$search}%")
+            );
         }
 
-        $users = $query->latest()->paginate($request->get('per_page', 15))->withQueryString();
+        $users = $query->latest()->paginate(15)->appends(request()->query());
 
-        return view('admin.users.index', [
-            'users'   => $users,
-            'filters' => $request->only(['role', 'is_active', 'is_verified', 'search']),
-        ]);
+        return view('admin.users.index', compact('users'));
     }
 
+
+    // =========================================================
+    // CREATE — Form tambah user
     // GET /admin/users/create
-    public function create(): View
+    // =========================================================
+
+    public function create()
     {
         return view('admin.users.create');
     }
 
+
+    // =========================================================
+    // STORE — Simpan user baru
     // POST /admin/users
-    public function store(Request $request): RedirectResponse
+    // =========================================================
+
+    public function store(Request $request)
     {
         $request->validate([
             'name'     => 'required|string|max:255',
@@ -76,14 +92,24 @@ class UserController extends Controller
             TukangProfile::create(['user_id' => $user->id]);
         }
 
-        return redirect()->route('admin.users.show', $user->id)
+        return redirect()
+            ->route('admin.users.index')
             ->with('success', 'User berhasil ditambahkan.');
     }
 
+
+    // =========================================================
+    // SHOW — Detail user
     // GET /admin/users/{user}
-    public function show(User $user): View
+    // =========================================================
+
+    public function show(User $user)
     {
-        $user->load(['tukangProfile', 'tukangLocation', 'tukangServices.category']);
+        $user->load([
+            'tukangProfile',
+            'tukangLocation',
+            'tukangServices.category',
+        ]);
 
         // Statistik order
         $orderStats = null;
@@ -103,31 +129,35 @@ class UserController extends Controller
             ];
         }
 
-        return view('admin.users.show', [
-            'user'       => $user,
-            'orderStats' => $orderStats,
-        ]);
+        return view('admin.users.show', compact('user', 'orderStats'));
     }
 
+
+    // =========================================================
+    // EDIT — Form edit user
     // GET /admin/users/{user}/edit
-    public function edit(User $user): View
-    {
-        $user->load(['tukangProfile']);
+    // =========================================================
 
-        return view('admin.users.edit', [
-            'user' => $user,
-        ]);
+    public function edit(User $user)
+    {
+        $user->load('tukangProfile');
+        return view('admin.users.edit', compact('user'));
     }
 
+
+    // =========================================================
+    // UPDATE — Update user
     // PUT /admin/users/{user}
-    public function update(Request $request, User $user): RedirectResponse
+    // =========================================================
+
+    public function update(Request $request, User $user)
     {
         $request->validate([
-            'name'     => 'sometimes|string|max:255',
-            'email'    => 'sometimes|email|unique:users,email,' . $user->id,
-            'phone'    => 'sometimes|string|max:20|unique:users,phone,' . $user->id,
-            'role'     => 'sometimes|in:admin,customer,tukang',
-            'password' => 'sometimes|string|min:8',
+            'name'     => 'required|string|max:255',
+            'email'    => 'required|email|unique:users,email,' . $user->id,
+            'phone'    => 'required|string|max:20|unique:users,phone,' . $user->id,
+            'role'     => 'required|in:admin,customer,tukang',
+            'password' => 'nullable|string|min:8|confirmed',
             'avatar'   => 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048',
         ]);
 
@@ -143,25 +173,37 @@ class UserController extends Controller
 
         $user->update($data);
 
-        return redirect()->route('admin.users.show', $user->id)
+        return redirect()
+            ->route('admin.users.show', $user)
             ->with('success', 'Data user berhasil diupdate.');
     }
 
+
+    // =========================================================
+    // DESTROY — Hapus user (soft delete)
     // DELETE /admin/users/{user}
-    public function destroy(User $user): RedirectResponse
+    // =========================================================
+
+    public function destroy(User $user)
     {
-        if ($user->id === request()->user()->id) {
+        if ($user->id === auth()->id()) {
             return back()->with('error', 'Tidak bisa menghapus akun sendiri.');
         }
 
         $user->delete();
 
-        return redirect()->route('admin.users.index')
+        return redirect()
+            ->route('admin.users.index')
             ->with('success', 'User berhasil dihapus.');
     }
 
+
+    // =========================================================
+    // TOGGLE — Aktif / Nonaktif user
     // PUT /admin/users/{user}/toggle
-    public function toggle(User $user): RedirectResponse
+    // =========================================================
+
+    public function toggle(User $user)
     {
         $user->update(['is_active' => ! $user->is_active]);
 
@@ -170,8 +212,13 @@ class UserController extends Controller
         return back()->with('success', "User berhasil {$status}.");
     }
 
+
+    // =========================================================
+    // VERIFY — Verifikasi tukang
     // PUT /admin/users/{user}/verify
-    public function verify(User $user): RedirectResponse
+    // =========================================================
+
+    public function verify(User $user)
     {
         if (! $user->isTukang()) {
             return back()->with('error', 'User ini bukan tukang.');

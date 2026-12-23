@@ -1,71 +1,198 @@
-@extends('layouts.admin')
+@extends('layouts.app')
 
 @section('title', 'Detail Review')
-@section('page-title', 'Detail Review')
-@section('page-subtitle', 'Order #' . ($review->order->order_number ?? '-'))
 
-@section('content')
+@section('main')
+    <div class="main-content">
+        <section class="section">
 
-<a href="{{ route('admin.reviews.index') }}" style="color:var(--gray-mid); font-size:0.88rem; display:inline-block; margin-bottom:12px;">&larr; Kembali ke daftar review</a>
-
-<div class="card" style="max-width:640px;">
-    <div class="card-body">
-        <div class="cell-user" style="margin-bottom:14px;">
-            @if($review->customer->avatar ?? false)
-                <img src="{{ asset($review->customer->avatar) }}" alt="">
-            @else
-                <span class="avatar-fallback">{{ strtoupper(substr($review->customer->name ?? '?',0,1)) }}</span>
-            @endif
-            <div>
-                <div class="name">{{ $review->customer->name ?? '-' }}</div>
-                <div class="sub">untuk mitra {{ $review->tukang->name ?? '-' }}</div>
+            <div class="section-header">
+                <h1>Detail Review</h1>
+                <div class="section-header-breadcrumb">
+                    <div class="breadcrumb-item"><a href="{{ route('admin.dashboard') }}">Dashboard</a></div>
+                    <div class="breadcrumb-item"><a href="{{ route('admin.reviews.index') }}">Reviews</a></div>
+                    <div class="breadcrumb-item active">Detail</div>
+                </div>
             </div>
-        </div>
 
-        <div class="star-rating" style="margin-bottom:12px;">
-            @for($i=0;$i<5;$i++)
-                <svg fill="{{ $i < $review->rating ? 'currentColor' : 'none' }}" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.196-1.539-1.118l1.519-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.783-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z"/></svg>
-            @endfor
-        </div>
-
-        <p style="color:#4B5563; line-height:1.7;">{{ $review->comment ?? 'Tidak ada komentar.' }}</p>
-
-        <div style="margin-top:14px;">
-            @if($review->is_published)
-                <span class="badge badge-success">Dipublish</span>
-            @else
-                <span class="badge badge-neutral">Disembunyikan</span>
+            @if (session('success'))
+                <div class="alert alert-success alert-dismissible fade show">
+                    <i class="fas fa-check-circle mr-2"></i> {{ session('success') }}
+                    <button type="button" class="close" data-dismiss="alert"><span>&times;</span></button>
+                </div>
             @endif
-        </div>
-    </div>
 
-    <div class="card-body" style="border-top:1px solid #F0F0F0; display:flex; gap:10px;">
-        <form action="{{ route('admin.reviews.unpublish', $review->id) }}" method="POST" style="flex:1;">
-            @csrf @method('PUT')
-            <button type="submit" class="btn btn-outline btn-block">{{ $review->is_published ? 'Sembunyikan' : 'Publish Kembali' }}</button>
-        </form>
-        <form action="{{ route('admin.reviews.destroy', $review->id) }}" method="POST" style="flex:1;" onsubmit="return confirm('Hapus review ini secara permanen?');">
-            @csrf @method('DELETE')
-            <button type="submit" class="btn btn-danger btn-block">Hapus Review</button>
-        </form>
-    </div>
-</div>
+            <div class="section-body">
+                <div class="row">
 
-@if($review->order)
-<div class="card" style="max-width:640px;">
-    <div class="card-header"><h3>Order Terkait</h3></div>
-    <div class="card-body">
-        <div class="form-group">
-            <div class="form-hint">No. Order</div>
-            <div class="cell-strong">{{ $review->order->order_number }}</div>
-        </div>
-        <div class="form-group" style="margin-bottom:0;">
-            <div class="form-hint">Tgl Servis</div>
-            <div>{{ optional($review->order->service_date)->format('d M Y') ?? '-' }}</div>
-        </div>
-        <a href="{{ route('admin.orders.show', $review->order->id) }}" class="btn btn-outline btn-sm" style="margin-top:12px;">Lihat Detail Order</a>
-    </div>
-</div>
-@endif
+                    {{-- Kiri --}}
+                    <div class="col-md-4">
 
+                        {{-- Rating --}}
+                        <div class="card">
+                            <div class="card-header">
+                                <h4>Rating</h4>
+                            </div>
+                            <div class="card-body text-center">
+                                <div class="mb-2">
+                                    @for ($i = 1; $i <= 5; $i++)
+                                        <i
+                                            class="fas fa-star fa-2x {{ $i <= $review->rating ? 'text-warning' : 'text-muted' }}"></i>
+                                    @endfor
+                                </div>
+                                <div class="h2 font-weight-bold">{{ $review->rating }}<span class="text-muted h5">/5</span>
+                                </div>
+                                <div class="mt-2">
+                                    <span class="badge badge-{{ $review->is_published ? 'success' : 'secondary' }}"
+                                        style="font-size:.85rem;padding:.4rem .8rem;">
+                                        {{ $review->is_published ? 'Published' : 'Hidden' }}
+                                    </span>
+                                </div>
+                                <small class="text-muted d-block mt-2">
+                                    {{ $review->created_at->format('d M Y H:i') }}
+                                </small>
+
+                                {{-- Tags --}}
+                                @if ($review->tags && count($review->tags) > 0)
+                                    <div class="mt-3">
+                                        @foreach ($review->tags as $tag)
+                                            <span class="badge badge-light border mr-1 mb-1">{{ $tag }}</span>
+                                        @endforeach
+                                    </div>
+                                @endif
+
+                                {{-- Actions --}}
+                                <div class="mt-4">
+                                    <form method="POST" action="{{ route('admin.reviews.unpublish', $review) }}"
+                                        class="mb-2">
+                                        @csrf @method('PUT')
+                                        <button type="submit"
+                                            class="btn btn-{{ $review->is_published ? 'secondary' : 'success' }} btn-block"
+                                            onclick="return confirm('{{ $review->is_published ? 'Sembunyikan' : 'Publish' }} review ini?')">
+                                            <i class="fas fa-{{ $review->is_published ? 'eye-slash' : 'eye' }}"></i>
+                                            {{ $review->is_published ? 'Sembunyikan' : 'Publish' }}
+                                        </button>
+                                    </form>
+                                    <form method="POST" action="{{ route('admin.reviews.destroy', $review) }}">
+                                        @csrf @method('DELETE')
+                                        <button type="submit" class="btn btn-danger btn-block"
+                                            onclick="return confirm('Hapus review ini permanen? Aksi ini tidak bisa dibatalkan.')">
+                                            <i class="fas fa-trash"></i> Hapus Permanen
+                                        </button>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+
+                        {{-- Customer --}}
+                        <div class="card">
+                            <div class="card-header">
+                                <h4>Customer</h4>
+                            </div>
+                            <div class="card-body">
+                                <div class="d-flex align-items-center">
+                                    @if ($review->customer?->avatar)
+                                        <img src="{{ asset($review->customer->avatar) }}" class="rounded-circle mr-2"
+                                            width="40" height="40" style="object-fit:cover;">
+                                    @else
+                                        <div class="rounded-circle bg-primary text-white d-flex align-items-center justify-content-center mr-2"
+                                            style="width:40px;height:40px;">
+                                            {{ strtoupper(substr($review->customer?->name ?? 'C', 0, 1)) }}
+                                        </div>
+                                    @endif
+                                    <div>
+                                        <strong>{{ $review->customer?->name ?? '-' }}</strong><br>
+                                        <small class="text-muted">{{ $review->customer?->email }}</small>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        {{-- Tukang --}}
+                        <div class="card">
+                            <div class="card-header">
+                                <h4>Tukang Direview</h4>
+                            </div>
+                            <div class="card-body">
+                                <div class="d-flex align-items-center">
+                                    <div class="rounded-circle bg-warning text-white d-flex align-items-center justify-content-center mr-2"
+                                        style="width:40px;height:40px;">
+                                        {{ strtoupper(substr($review->tukang?->name ?? 'T', 0, 1)) }}
+                                    </div>
+                                    <div>
+                                        <strong>{{ $review->tukang?->name ?? '-' }}</strong><br>
+                                        <small class="text-muted">{{ $review->tukang?->email }}</small>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    {{-- Kanan --}}
+                    <div class="col-md-8">
+
+                        {{-- Komentar --}}
+                        <div class="card">
+                            <div class="card-header">
+                                <h4>Komentar</h4>
+                            </div>
+                            <div class="card-body">
+                                @if ($review->comment)
+                                    <blockquote class="blockquote">
+                                        <p class="mb-0">{{ $review->comment }}</p>
+                                        <footer class="blockquote-footer mt-2">
+                                            {{ $review->customer?->name }} &mdash;
+                                            <cite>{{ $review->created_at->format('d M Y') }}</cite>
+                                        </footer>
+                                    </blockquote>
+                                @else
+                                    <p class="text-muted text-center py-3">
+                                        <i class="fas fa-comment-slash fa-2x d-block mb-2"></i>
+                                        Tidak ada komentar
+                                    </p>
+                                @endif
+                            </div>
+                        </div>
+
+                        {{-- Order Terkait --}}
+                        @if ($review->order)
+                            <div class="card">
+                                <div class="card-header">
+                                    <h4>Order Terkait</h4>
+                                </div>
+                                <div class="card-body">
+                                    <table class="table table-sm table-borderless">
+                                        <tr>
+                                            <th width="160">No. Order</th>
+                                            <td>
+                                                <a href="{{ route('admin.orders.show', $review->order) }}">
+                                                    {{ $review->order->order_number }}
+                                                </a>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <th>Tgl Servis</th>
+                                            <td>{{ $review->order->service_date?->format('d M Y') ?? '-' }}</td>
+                                        </tr>
+                                    </table>
+                                    <a href="{{ route('admin.orders.show', $review->order) }}"
+                                        class="btn btn-primary btn-sm">
+                                        <i class="fas fa-eye"></i> Lihat Detail Order
+                                    </a>
+                                </div>
+                            </div>
+                        @endif
+
+                        <a href="{{ route('admin.reviews.index') }}" class="btn btn-secondary">
+                            <i class="fas fa-arrow-left"></i> Kembali
+                        </a>
+
+                    </div>
+
+                </div>
+            </div>
+
+        </section>
+    </div>
 @endsection

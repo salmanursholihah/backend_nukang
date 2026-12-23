@@ -4,12 +4,7 @@
 
 @push('style')
     <!-- CSS Libraries -->
-<<<<<<< Updated upstream
-    <link rel="stylesheet"
-        href="{{ asset('library/dropzone/dist/dropzone.css') }}">
-=======
     <link rel="stylesheet" href="{{ asset('assets/library/dropzone/dist/dropzone.css') }}">
->>>>>>> Stashed changes
 @endpush
 
 @section('main')
@@ -58,11 +53,7 @@
 
 @push('scripts')
     <!-- JS Libraies -->
-<<<<<<< Updated upstream
-    <script src="{{ asset('library/dropzone/dist/min/dropzone.min.js') }}"></script>
-=======
     <script src="{{ asset('assets/library/dropzone/dist/min/dropzone.min.js') }}"></script>
->>>>>>> Stashed changes
 
     <!-- Page Specific JS File -->
     <script src="{{ asset('js/page/components-multiple-upload.js') }}"></script>

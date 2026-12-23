@@ -4,12 +4,7 @@
 
 @push('style')
     <!-- CSS Libraries -->
-<<<<<<< Updated upstream
-    <link rel="stylesheet"
-        href="{{ asset('library/prismjs/themes/prism.min.css') }}">
-=======
     <link rel="stylesheet" href="{{ asset('assets/library/prismjs/themes/prism.min.css') }}">
->>>>>>> Stashed changes
 @endpush
 
 @section('main')

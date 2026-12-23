@@ -507,11 +507,7 @@
 
 @push('scripts')
     <!-- JS Libraies -->
-<<<<<<< Updated upstream
-    <script src="{{ asset('library/jquery-ui-dist/jquery-ui.min.js') }}"></script>
-=======
     <script src="{{ asset('assets/library/jquery-ui-dist/jquery-ui.min.js') }}"></script>
->>>>>>> Stashed changes
 
     <!-- Page Specific JS File -->
     <script src="{{ asset('js/page/components-table.js') }}"></script>

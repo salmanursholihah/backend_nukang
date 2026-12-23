@@ -76,11 +76,7 @@
 
 @push('scripts')
     <!-- JS Libraies -->
-<<<<<<< Updated upstream
-    <script src="{{ asset('library/chart.js/dist/Chart.min.js') }}"></script>
-=======
     <script src="{{ asset('assets/library/chart.js/dist/Chart.min.js') }}"></script>
->>>>>>> Stashed changes
 
     <!-- Page Specific JS File -->
     <script src="{{ asset('js/page/modules-chartjs.js') }}"></script>

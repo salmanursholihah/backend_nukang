@@ -9,6 +9,7 @@ use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
 use App\Models\ReviewMedia;
+use App\Models\UserNotification;
 
 class ReviewController extends Controller
 {
@@ -109,6 +110,23 @@ class ReviewController extends Controller
                 'file_url'  => $url,
                 'type'      => $type,
             ]);
+        }
+
+        try {
+            UserNotification::send(
+                userId: $order->tukang_id,
+                title: 'Ulasan Baru',
+                body: 'Customer memberi ulasan ' . $request->rating . ' bintang untuk order ' . $order->order_number . '.',
+                type: 'review',
+                notifiable: $review,
+                data: [
+                    'order_id'  => $order->id,
+                    'review_id' => $review->id,
+                    'rating'    => (int) $request->rating,
+                ],
+            );
+        } catch (\Throwable $e) {
+            \Log::warning('[Review] Gagal kirim notifikasi ke tukang: ' . $e->getMessage());
         }
 
         return response()->json([

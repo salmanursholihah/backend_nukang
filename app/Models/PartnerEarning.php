@@ -14,7 +14,6 @@ class PartnerEarning extends Model
         'order_amount' => 'decimal:2',
         'platform_fee' => 'decimal:2',
         'amount'       => 'decimal:2',
-        'paid_amount'  => 'decimal:2',
         'settled_at'   => 'datetime',
     ];
 
@@ -27,8 +26,4 @@ class PartnerEarning extends Model
     {
         return $this->belongsTo(Order::class);
     }
-
-public function getRemainingAmountAttribute(): float
-{
-    return (float) $this->amount - (float) $this->paid_amount;    
-}}
+}

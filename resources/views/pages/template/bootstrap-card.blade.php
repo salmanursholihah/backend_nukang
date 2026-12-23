@@ -4,12 +4,7 @@
 
 @push('style')
     <!-- CSS Libraries -->
-<<<<<<< Updated upstream
-    <link rel="stylesheet"
-        href="{{ asset('library/chocolat/dist/css/chocolat.css') }}">
-=======
     <link rel="stylesheet" href="{{ asset('assets/library/chocolat/dist/css/chocolat.css') }}">
->>>>>>> Stashed changes
 @endpush
 
 @section('main')

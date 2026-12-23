@@ -78,11 +78,7 @@
 
 @push('scripts')
     <!-- JS Libraies -->
-<<<<<<< Updated upstream
-    <script src="{{ asset('library/jquery-sparkline/jquery.sparkline.min.js') }}"></script>
-=======
     <script src="{{ asset('assets/library/jquery-sparkline/jquery.sparkline.min.js') }}"></script>
->>>>>>> Stashed changes
 
     <!-- Page Specific JS File -->
     <script src="{{ asset('js/page/modules-sparkline.js') }}"></script>

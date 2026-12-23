@@ -1,82 +1,178 @@
-@extends('layouts.admin')
+@extends('layouts.app')
 
-@section('title', 'Layanan')
-@section('page-title', 'Layanan')
-@section('page-subtitle', 'Kelola daftar layanan yang tersedia di platform')
+@section('title', 'Services')
 
-@section('content')
+@section('main')
+    <div class="main-content">
+        <section class="section">
 
-<div class="card">
-    <div class="card-header" style="flex-direction:column; align-items:stretch;">
-        <form method="GET" style="display:flex; gap:10px; flex-wrap:wrap; align-items:center; width:100%; justify-content:space-between;">
-            <div style="display:flex; gap:10px; flex-wrap:wrap;">
-                <input type="text" name="search" value="{{ $filters['search'] ?? '' }}" class="form-control" placeholder="Cari layanan..." style="max-width:220px;">
-                <select name="category_id" class="form-control" style="max-width:190px;" onchange="this.form.submit()">
-                    <option value="">Semua Kategori</option>
-                    @foreach($categories as $cat)
-                        <option value="{{ $cat->id }}" {{ ($filters['category_id'] ?? '')==$cat->id?'selected':'' }}>{{ $cat->name }}</option>
-                    @endforeach
-                </select>
-                <select name="is_active" class="form-control" style="max-width:160px;" onchange="this.form.submit()">
-                    <option value="">Semua Status</option>
-                    <option value="1" {{ ($filters['is_active'] ?? '')=='1'?'selected':'' }}>Aktif</option>
-                    <option value="0" {{ ($filters['is_active'] ?? '')=='0'?'selected':'' }}>Nonaktif</option>
-                </select>
-                <button type="submit" class="btn btn-primary btn-sm">Cari</button>
+            <div class="section-header">
+                <h1>Services</h1>
+                <div class="section-header-breadcrumb">
+                    <div class="breadcrumb-item"><a href="{{ route('admin.dashboard') }}">Dashboard</a></div>
+                    <div class="breadcrumb-item active">Services</div>
+                </div>
             </div>
-            <a href="{{ route('admin.services.create') }}" class="btn btn-primary btn-sm btn-icon">
-                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" /></svg>
-                Tambah Layanan
-            </a>
-        </form>
-    </div>
-    <div class="card-body no-pad">
-        @if($services->isEmpty())
-            <div class="empty-state">
-                <h4>Belum ada layanan</h4>
-                <p>Tambahkan layanan pertama untuk kategori yang tersedia.</p>
-            </div>
-        @else
-            <div class="table-wrap">
-                <table class="dash-table">
-                    <thead><tr><th>Layanan</th><th>Kategori</th><th>Harga Dasar</th><th>Status</th><th></th></tr></thead>
-                    <tbody>
-                        @foreach($services as $service)
-                        <tr>
-                            <td>
-                                <div class="cell-user">
-                                    @if($service->thumbnail)
-                                        <img src="{{ asset($service->thumbnail) }}" alt="" style="width:34px;height:34px;border-radius:8px;object-fit:cover;">
-                                    @else
-                                        <span class="avatar-fallback" style="border-radius:8px;">{{ strtoupper(substr($service->name,0,1)) }}</span>
-                                    @endif
-                                    <div class="name">{{ $service->name }}</div>
+
+            @if (session('success'))
+                <div class="alert alert-success alert-dismissible fade show">
+                    <i class="fas fa-check-circle mr-2"></i> {{ session('success') }}
+                    <button type="button" class="close" data-dismiss="alert"><span>&times;</span></button>
+                </div>
+            @endif
+            @if (session('error'))
+                <div class="alert alert-danger alert-dismissible fade show">
+                    <i class="fas fa-exclamation-circle mr-2"></i> {{ session('error') }}
+                    <button type="button" class="close" data-dismiss="alert"><span>&times;</span></button>
+                </div>
+            @endif
+
+            <div class="section-body">
+                <div class="card">
+                    <div class="card-header">
+                        <h4>Daftar Services</h4>
+                        <div class="card-header-action">
+                            <a href="{{ route('admin.services.create') }}" class="btn btn-primary">
+                                <i class="fas fa-plus"></i> Tambah Service
+                            </a>
+                        </div>
+                    </div>
+                    <div class="card-body">
+
+                        {{-- Filter --}}
+                        <form method="GET" action="{{ route('admin.services.index') }}" class="mb-4">
+                            <div class="row">
+                                <div class="col-md-3">
+                                    <select name="category_id" class="form-control">
+                                        <option value="">Semua Kategori</option>
+                                        @foreach ($categories as $cat)
+                                            <option value="{{ $cat->id }}"
+                                                {{ request('category_id') == $cat->id ? 'selected' : '' }}>
+                                                {{ $cat->name }}
+                                            </option>
+                                        @endforeach
+                                    </select>
                                 </div>
-                            </td>
-                            <td>{{ $service->category->name ?? '-' }}</td>
-                            <td>Rp {{ number_format($service->base_price ?? 0,0,',','.') }}</td>
-                            <td>
-                                @if($service->is_active)
-                                    <span class="badge badge-success">Aktif</span>
-                                @else
-                                    <span class="badge badge-danger">Nonaktif</span>
-                                @endif
-                            </td>
-                            <td style="display:flex; gap:6px;">
-                                <a href="{{ route('admin.services.show', $service->id) }}" class="btn btn-ghost btn-sm">Detail</a>
-                                <a href="{{ route('admin.services.edit', $service->id) }}" class="btn btn-outline btn-sm">Edit</a>
-                            </td>
-                        </tr>
-                        @endforeach
-                    </tbody>
-                </table>
-            </div>
-            <div class="dash-pagination">
-                <span class="muted" style="color:var(--gray-mid); font-size:0.85rem;">Menampilkan {{ $services->firstItem() }}–{{ $services->lastItem() }} dari {{ $services->total() }}</span>
-                <div class="page-links">{{ $services->onEachSide(1)->links() }}</div>
-            </div>
-        @endif
-    </div>
-</div>
+                                <div class="col-md-2">
+                                    <select name="is_active" class="form-control">
+                                        <option value="">Semua Status</option>
+                                        <option value="1" {{ request('is_active') === '1' ? 'selected' : '' }}>Aktif
+                                        </option>
+                                        <option value="0" {{ request('is_active') === '0' ? 'selected' : '' }}>Nonaktif
+                                        </option>
+                                    </select>
+                                </div>
+                                <div class="col-md-4">
+                                    <input type="text" name="search" class="form-control"
+                                        placeholder="Cari nama service..." value="{{ request('search') }}">
+                                </div>
+                                <div class="col-md-1">
+                                    <button type="submit" class="btn btn-primary btn-block">
+                                        <i class="fas fa-search"></i>
+                                    </button>
+                                </div>
+                                <div class="col-md-1">
+                                    <a href="{{ route('admin.services.index') }}" class="btn btn-secondary btn-block">
+                                        <i class="fas fa-times"></i>
+                                    </a>
+                                </div>
+                            </div>
+                        </form>
 
+                        {{-- Table --}}
+                        <div class="table-responsive">
+                            <table class="table table-striped">
+                                <thead>
+                                    <tr>
+                                        <th>#</th>
+                                        <th>Thumbnail</th>
+                                        <th>Nama Service</th>
+                                        <th>Kategori</th>
+                                        <th>Harga Dasar</th>
+                                        <th>Satuan</th>
+                                        <th>Status</th>
+                                        <th>Aksi</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @forelse ($services as $service)
+                                        <tr>
+                                            <td>{{ $services->firstItem() + $loop->index }}</td>
+                                            <td>
+                                                @if ($service->thumbnail)
+                                                    <img src="{{ asset($service->thumbnail) }}" width="50"
+                                                        height="50" class="rounded" style="object-fit:cover;">
+                                                @else
+                                                    <div class="bg-light rounded d-flex align-items-center justify-content-center"
+                                                        style="width:50px;height:50px;">
+                                                        <i class="fas fa-tools text-muted"></i>
+                                                    </div>
+                                                @endif
+                                            </td>
+                                            <td>
+                                                <a href="{{ route('admin.services.show', $service) }}">
+                                                    {{ $service->name }}
+                                                </a>
+                                            </td>
+                                            <td>
+                                                <span class="badge badge-light border">
+                                                    {{ $service->category?->name ?? '-' }}
+                                                </span>
+                                            </td>
+                                            <td>
+                                                {{ $service->base_price ? 'Rp ' . number_format($service->base_price, 0, ',', '.') : '-' }}
+                                            </td>
+                                            <td>{{ $service->unit ?? '-' }}</td>
+                                            <td>
+                                                <span class="badge badge-{{ $service->is_active ? 'success' : 'danger' }}">
+                                                    {{ $service->is_active ? 'Aktif' : 'Nonaktif' }}
+                                                </span>
+                                            </td>
+                                            <td>
+                                                <a href="{{ route('admin.services.show', $service) }}"
+                                                    class="btn btn-sm btn-info" title="Detail">
+                                                    <i class="fas fa-eye"></i>
+                                                </a>
+                                                <a href="{{ route('admin.services.edit', $service) }}"
+                                                    class="btn btn-sm btn-warning" title="Edit">
+                                                    <i class="fas fa-edit"></i>
+                                                </a>
+                                                <form method="POST"
+                                                    action="{{ route('admin.services.destroy', $service) }}"
+                                                    class="d-inline">
+                                                    @csrf @method('DELETE')
+                                                    <button type="submit" class="btn btn-sm btn-danger" title="Hapus"
+                                                        onclick="return confirm('Hapus service {{ $service->name }}?')">
+                                                        <i class="fas fa-trash"></i>
+                                                    </button>
+                                                </form>
+                                            </td>
+                                        </tr>
+                                    @empty
+                                        <tr>
+                                            <td colspan="8" class="text-center text-muted py-4">
+                                                <i class="fas fa-tools fa-2x mb-2 d-block"></i>
+                                                Belum ada service
+                                            </td>
+                                        </tr>
+                                    @endforelse
+                                </tbody>
+                            </table>
+                        </div>
+
+                        {{-- Pagination --}}
+                        <div class="d-flex justify-content-between align-items-center mt-3">
+                            <div class="text-muted">
+                                Menampilkan {{ $services->firstItem() ?? 0 }}–{{ $services->lastItem() ?? 0 }}
+                                dari {{ $services->total() }} service
+                            </div>
+                            {{ $services->links() }}
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+        </section>
+    </div>
 @endsection

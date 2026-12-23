@@ -419,6 +419,40 @@ class ChatController extends Controller
     }
 
     // ============================================================
+    // SUPPORT ADMIN
+    // GET /api/chat/support
+    //
+    // Mengembalikan admin aktif yang melayani bantuan, supaya customer dan
+    // tukang bisa membuka chat dengan admin lewat POST /chat/conversations.
+    // (listUsers sengaja tidak menampilkan admin ke customer.)
+    // ============================================================
+    public function supportAdmin(Request $request): JsonResponse
+    {
+        $admin = User::where('role', 'admin')
+            ->where('is_active', true)
+            ->where('id', '!=', $request->user()->id)
+            ->orderBy('id')
+            ->first(['id', 'name', 'avatar', 'role']);
+
+        if (!$admin) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Admin belum tersedia. Coba lagi nanti.',
+            ], 404);
+        }
+
+        return response()->json([
+            'success' => true,
+            'data'    => [
+                'id'     => $admin->id,
+                'name'   => $admin->name,
+                'avatar' => $admin->avatar ? Storage::url($admin->avatar) : null,
+                'role'   => $admin->role,
+            ],
+        ]);
+    }
+
+    // ============================================================
     // PRIVATE HELPERS
     // ============================================================
 

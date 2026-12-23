@@ -65,17 +65,9 @@ class SurveyRequestObserver
         // Status: on_survey/accepted → survey_priced
         // Notif ke: CUSTOMER
         elseif ($newStatus === 'survey_priced') {
-            $this->sendToCustomer($survey, [
-                'title' => 'Estimasi Harga Tersedia 📋',
-                'body'  => 'Tukang telah mengirimkan estimasi harga survey. Silakan cek dan setujui.',
-                'type'  => 'survey_priced',
-                'data'  => [
-                    'type'            => 'survey_priced',
-                    'notifiable_id'   => $survey->id,
-                    'survey_id'       => $survey->id,
-                    'estimated_price' => (string) ($survey->estimated_price ?? 0),
-                ],
-            ]);
+            // Notifikasi estimasi sudah dikirim oleh JobSurveyController::setPrice
+            // ("Laporan Survey Tersedia", berisi rincian jasa). Tidak dikirim lagi
+            // di sini supaya customer tidak menerima dua notifikasi yang sama.
         }
 
         // ── Payment survey berhasil ─────────────────────────────────

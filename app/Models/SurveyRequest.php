@@ -53,4 +53,9 @@ class SurveyRequest extends Model
     {
         return $this->payments()->where('status', 'pending')->latest()->first();
     }
+
+    public function progressReports()
+    {
+        return $this->hasMany(SurveyProgressReport::class, 'survey_request_id');
+    }
 }

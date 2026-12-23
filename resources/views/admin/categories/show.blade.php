@@ -1,72 +1,140 @@
-@extends('layouts.admin')
+@extends('layouts.app')
 
 @section('title', 'Detail Kategori')
-@section('page-title', $category->name)
-@section('page-subtitle', $category->services->count() . ' layanan dalam kategori ini')
 
-@section('content')
+@section('main')
+    <div class="main-content">
+        <section class="section">
 
-<a href="{{ route('admin.categories.index') }}" style="color:var(--gray-mid); font-size:0.88rem; display:inline-block; margin-bottom:12px;">&larr; Kembali ke daftar kategori</a>
-
-<div class="card">
-    <div class="card-body" style="display:flex; gap:20px; align-items:center; flex-wrap:wrap;">
-        @if($category->image)
-            <img src="{{ asset($category->image) }}" alt="" style="width:84px;height:84px;border-radius:var(--radius-sm);object-fit:cover;">
-        @else
-            <div class="avatar-fallback" style="width:84px;height:84px;border-radius:var(--radius-sm);font-size:1.6rem;">{{ strtoupper(substr($category->name,0,1)) }}</div>
-        @endif
-        <div style="flex:1; min-width:200px;">
-            <h2 style="font-size:1.25rem;">{{ $category->name }}</h2>
-            <p style="color:var(--gray-mid); font-size:0.85rem; margin-top:2px;">Slug: {{ $category->slug }}</p>
-            @if($category->is_active)
-                <span class="badge badge-success" style="margin-top:8px;">Aktif</span>
-            @else
-                <span class="badge badge-danger" style="margin-top:8px;">Nonaktif</span>
-            @endif
-            <p style="color:var(--gray-mid); font-size:0.8rem; margin-top:8px;">Dibuat: {{ $category->created_at->format('d M Y') }}</p>
-        </div>
-        <div style="display:flex; gap:8px;">
-            <a href="{{ route('admin.categories.edit', $category->id) }}" class="btn btn-outline btn-sm">Edit</a>
-            <form action="{{ route('admin.categories.destroy', $category->id) }}" method="POST" onsubmit="return confirm('Hapus kategori ini?');">
-                @csrf @method('DELETE')
-                <button type="submit" class="btn btn-danger btn-sm">Hapus</button>
-            </form>
-        </div>
-    </div>
-</div>
-
-<div class="card">
-    <div class="card-header"><h3>Layanan dalam Kategori Ini</h3></div>
-    <div class="card-body no-pad">
-        @if($category->services->isEmpty())
-            <div class="empty-state">
-                <h4>Belum ada layanan</h4>
-                <p>Tambahkan layanan baru dan pilih kategori ini.</p>
+            <div class="section-header">
+                <h1>Detail Kategori</h1>
+                <div class="section-header-breadcrumb">
+                    <div class="breadcrumb-item"><a href="{{ route('admin.dashboard') }}">Dashboard</a></div>
+                    <div class="breadcrumb-item"><a href="{{ route('admin.categories.index') }}">Kategori</a></div>
+                    <div class="breadcrumb-item active">Detail</div>
+                </div>
             </div>
-        @else
-            <div class="table-wrap">
-                <table class="dash-table">
-                    <thead><tr><th>Layanan</th><th>Harga Dasar</th><th>Status</th><th></th></tr></thead>
-                    <tbody>
-                        @foreach($category->services as $service)
-                        <tr>
-                            <td class="cell-strong">{{ $service->name }}</td>
-                            <td>Rp {{ number_format($service->base_price ?? 0,0,',','.') }}</td>
-                            <td>
-                                @if($service->is_active)
-                                    <span class="badge badge-success">Aktif</span>
+
+            <div class="section-body">
+                <div class="row">
+
+                    {{-- Info Kategori --}}
+                    <div class="col-md-4">
+                        <div class="card">
+                            <div class="card-body text-center">
+                                @if ($category->icon)
+                                    <img src="{{ asset($category->icon) }}" class="rounded mb-3"
+                                        style="width:100px;height:100px;object-fit:cover;">
                                 @else
-                                    <span class="badge badge-danger">Nonaktif</span>
+                                    <div class="bg-light rounded d-flex align-items-center justify-content-center mx-auto mb-3"
+                                        style="width:100px;height:100px;">
+                                        <i class="fas fa-list fa-3x text-muted"></i>
+                                    </div>
                                 @endif
-                            </td>
-                            <td><a href="{{ route('admin.services.show', $service->id) }}" class="btn btn-ghost btn-sm">Detail</a></td>
-                        </tr>
-                        @endforeach
-                    </tbody>
-                </table>
-            </div>
-        @endif
-    </div>
-</div>
 
+                                <h5>{{ $category->name }}</h5>
+                                <code class="text-muted">{{ $category->slug }}</code>
+                                <div class="mt-2">
+                                    <span class="badge badge-{{ $category->is_active ? 'success' : 'danger' }}">
+                                        {{ $category->is_active ? 'Aktif' : 'Nonaktif' }}
+                                    </span>
+                                    <span class="badge badge-info ml-1">
+                                        {{ $category->services->count() }} service
+                                    </span>
+                                </div>
+                                <p class="text-muted small mt-2">
+                                    Dibuat: {{ $category->created_at->format('d M Y') }}
+                                </p>
+
+                                <div class="mt-3">
+                                    <a href="{{ route('admin.categories.edit', $category) }}"
+                                        class="btn btn-warning btn-sm">
+                                        <i class="fas fa-edit"></i> Edit
+                                    </a>
+                                    <form method="POST" action="{{ route('admin.categories.destroy', $category) }}"
+                                        class="d-inline">
+                                        @csrf @method('DELETE')
+                                        <button type="submit" class="btn btn-danger btn-sm"
+                                            onclick="return confirm('Hapus kategori ini?')">
+                                            <i class="fas fa-trash"></i> Hapus
+                                        </button>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    {{-- Daftar Services --}}
+                    <div class="col-md-8">
+                        <div class="card">
+                            <div class="card-header">
+                                <h4>Services dalam Kategori Ini</h4>
+                                <div class="card-header-action">
+                                    <a href="{{ route('admin.services.create') }}" class="btn btn-primary btn-sm">
+                                        <i class="fas fa-plus"></i> Tambah Service
+                                    </a>
+                                </div>
+                            </div>
+                            <div class="card-body p-0">
+                                <div class="table-responsive">
+                                    <table class="table table-striped mb-0">
+                                        <thead>
+                                            <tr>
+                                                <th>#</th>
+                                                <th>Nama Service</th>
+                                                <th>Harga Dasar</th>
+                                                <th>Satuan</th>
+                                                <th>Status</th>
+                                                <th>Aksi</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            @forelse ($category->services as $service)
+                                                <tr>
+                                                    <td>{{ $loop->iteration }}</td>
+                                                    <td>{{ $service->name }}</td>
+                                                    <td>
+                                                        {{ $service->base_price ? 'Rp ' . number_format($service->base_price, 0, ',', '.') : '-' }}
+                                                    </td>
+                                                    <td>{{ $service->unit ?? '-' }}</td>
+                                                    <td>
+                                                        <span
+                                                            class="badge badge-{{ $service->is_active ? 'success' : 'danger' }}">
+                                                            {{ $service->is_active ? 'Aktif' : 'Nonaktif' }}
+                                                        </span>
+                                                    </td>
+                                                    <td>
+                                                        <a href="{{ route('admin.services.show', $service) }}"
+                                                            class="btn btn-sm btn-info">
+                                                            <i class="fas fa-eye"></i>
+                                                        </a>
+                                                        <a href="{{ route('admin.services.edit', $service) }}"
+                                                            class="btn btn-sm btn-warning">
+                                                            <i class="fas fa-edit"></i>
+                                                        </a>
+                                                    </td>
+                                                </tr>
+                                            @empty
+                                                <tr>
+                                                    <td colspan="6" class="text-center text-muted py-4">
+                                                        Belum ada service di kategori ini
+                                                    </td>
+                                                </tr>
+                                            @endforelse
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+
+                        <a href="{{ route('admin.categories.index') }}" class="btn btn-secondary">
+                            <i class="fas fa-arrow-left"></i> Kembali
+                        </a>
+                    </div>
+
+                </div>
+            </div>
+
+        </section>
+    </div>
 @endsection

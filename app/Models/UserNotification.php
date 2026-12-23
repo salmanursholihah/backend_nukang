@@ -102,58 +102,21 @@ class UserNotification extends Model
         mixed  $refId,
         array  $extra = [],
     ): void {
-        $serverKey = config('services.fcm.server_key');
-        if (! $serverKey) {
-            Log::warning('FCM server_key belum dikonfigurasi di services.fcm');
-            return;
-        }
-
-        // ✅ FIX: Konversi nilai ke string dengan benar per tipe data
-        // - scalar (int, float, bool, string) → (string) langsung
-        // - array/object → json_encode (bukan 'Array' literal)
-        // - null → '' (string kosong)
-        $fcmData = [];
-        foreach ($extra as $key => $value) {
-            if (is_array($value) || is_object($value)) {
-                // nested array seperti survey_services → JSON string
-                $fcmData[$key] = json_encode($value);
-            } elseif (is_null($value)) {
-                $fcmData[$key] = '';
-            } else {
-                // int, float, bool, string → string
-                $fcmData[$key] = (string) $value;
-            }
-        }
-
-        $payload = [
-            'to'           => $token,
-            'notification' => [
-                'title' => $title,
-                'body'  => $body,
-                'sound' => 'default',
-            ],
-            // ✅ data payload: semua string, nested array sudah di-encode JSON
-            'data' => array_merge([
+        // Semua nilai data dikonversi ke string di FcmV1Service (array → JSON).
+        $result = \App\Services\FcmV1Service::send(
+            token: $token,
+            title: $title,
+            body:  $body,
+            data:  array_merge([
                 'type'            => $type,
                 'notification_id' => (string) $notifId,
                 'notifiable_id'   => (string) $refId,
-            ], $fcmData),
-        ];
+            ], $extra),
+        );
 
-        try {
-            $client = new \GuzzleHttp\Client(['timeout' => 5]);
-            $client->post('https://fcm.googleapis.com/fcm/send', [
-                'headers' => [
-                    'Authorization' => 'key=' . $serverKey,
-                    'Content-Type'  => 'application/json',
-                ],
-                'json' => $payload,
-            ]);
-        } catch (\Throwable $e) {
-            Log::error('FCM send error: ' . $e->getMessage(), [
-                'user_token' => substr($token, 0, 10) . '...',
-                'type'       => $type,
-            ]);
+        // Token sudah tidak valid (app di-uninstall / login ulang) → bersihkan agar tidak dicoba terus.
+        if ($result === \App\Services\FcmV1Service::INVALID_TOKEN) {
+            User::where('fcm_token', $token)->update(['fcm_token' => null]);
         }
     }
 }

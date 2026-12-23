@@ -1,4 +1,4 @@
-@extends('layouts.admin')
+@extends('layouts.app')
 
 @section('title', 'Category Management')
 
@@ -12,9 +12,9 @@
     <div class="section-body">
 
         @if(session('success'))
-        <div class="alert alert-success">
-            {{ session('success') }}
-        </div>
+            <div class="alert alert-success">
+                {{ session('success') }}
+            </div>
         @endif
 
         <div class="card">
@@ -45,34 +45,35 @@
 
                         <tbody>
                             @forelse($categories as $index => $category)
-                            <tr>
-                                <td>{{ $categories->firstItem() + $index }}</td>
-                                <td>{{ $category->name }}</td>
-                                <td>{{ $category->icon }}</td>
-                                <td>
+                                <tr>
+                                    <td>{{ $categories->firstItem() + $index }}</td>
+                                    <td>{{ $category->name }}</td>
+                                    <td>{{ $category->icon }}</td>
+                                    <td>
 
-                                    <a href="{{ route('categories.edit', $category->id) }}"
-                                        class="btn btn-warning btn-sm">
-                                        Edit
-                                    </a>
+                                        <a href="{{ route('categories.edit', $category->id) }}"
+                                           class="btn btn-warning btn-sm">
+                                            Edit
+                                        </a>
 
-                                    <form action="{{ route('categories.destroy', $category->id) }}" method="POST"
-                                        style="display:inline-block;">
-                                        @csrf
-                                        @method('DELETE')
+                                        <form action="{{ route('categories.destroy', $category->id) }}"
+                                              method="POST"
+                                              style="display:inline-block;">
+                                            @csrf
+                                            @method('DELETE')
 
-                                        <button class="btn btn-danger btn-sm"
-                                            onclick="return confirm('Delete category?')">
-                                            Delete
-                                        </button>
-                                    </form>
+                                            <button class="btn btn-danger btn-sm"
+                                                onclick="return confirm('Delete category?')">
+                                                Delete
+                                            </button>
+                                        </form>
 
-                                </td>
-                            </tr>
+                                    </td>
+                                </tr>
                             @empty
-                            <tr>
-                                <td colspan="4" class="text-center">No Data</td>
-                            </tr>
+                                <tr>
+                                    <td colspan="4" class="text-center">No Data</td>
+                                </tr>
                             @endforelse
                         </tbody>
 
